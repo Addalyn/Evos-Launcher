@@ -14,7 +14,6 @@ import {
   Download,
   EmojiEvents,
   Explore,
-  Forum,
   GitHub,
   History,
   Home,
