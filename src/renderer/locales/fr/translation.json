@@ -24,7 +24,11 @@
     "Block": "Bloquer",
     "Unblock": "Débloquer",
     "tournament": "Tournoi",
-    "tournamentAdmin": "Admin du Tournoi"
+    "tournamentAdmin": "Admin du Tournoi",
+    "quests": "Quêtes",
+    "viewQuests": "Voir les Quêtes",
+    "roguesOverview": "Aperçu",
+    "roguesLogs": "Journaux et Sauvegardes"
   },
   "tournament": {
     "title": "Tournois",
@@ -205,7 +209,6 @@
     "of": "de"
   },
   "titles": {
-    "-1": "",
     "5": "Ancien",
     "6": "Cleptomane",
     "7": "Maestro de la chasse",
@@ -350,6 +353,7 @@
     "147": "Assassin nocturne",
     "148": "Ultime déchéance",
     "149": "Le collectionneur",
+    "-1": "",
     "mentorDev": "Développeur/Mentor",
     "mentor": "Mentor"
   },
@@ -398,7 +402,42 @@
     "chatTab": "Chat",
     "generalNotificationsLabel": "Recevoir des notifications pour le chat général",
     "disableAllNotificationsLabel": "Désactiver toutes les notifications de chat",
-    "hideReadyCheckBarLabel": "Masquer la barre d'intérêt du matchmaking"
+    "hideReadyCheckBarLabel": "Masquer la barre d'intérêt du matchmaking",
+    "appearance": "Apparence",
+    "language": "Langue",
+    "account": "Compte",
+    "gamePath": "Chemin du Jeu",
+    "server": "Serveur",
+    "advanced": "Avancé",
+    "branch": "Branche",
+    "dangerZone": "Zone de Danger",
+    "runAs": "Exécuter Avec",
+    "runAsPlaceholder": "Commande pour lancer le jeu (ex. wine)",
+    "rogues": {
+      "gamePathTitle": "Exécutable d'Atlas Rogues",
+      "selectExeHint": "Sélectionnez l'exécutable d'Atlas Rogues (.exe) pour activer le lancement depuis le launcher.",
+      "exePathLabel": "Chemin d'Atlas Rogues",
+      "exePathPlaceholder": "Aucun exécutable sélectionné",
+      "selectExeButton": "Sélectionner l'Exécutable Atlas Rogues",
+      "clearButton": "Effacer",
+      "launchConfigTitle": "Serveur et Arguments de Lancement",
+      "serverIpLabel": "Serveur (Hôte:Port)",
+      "serverIpPlaceholder": "rouges.evos.live:6051",
+      "usernameLabel": "Nom d'utilisateur",
+      "usernamePlaceholder": "Nom d'utilisateur",
+      "passwordLabel": "Mot de passe",
+      "passwordPlaceholder": "Mot de passe",
+      "togglePassword": "Afficher/masquer le mot de passe",
+      "launchArgsLabel": "Arguments de Lancement Supplémentaires",
+      "launchArgsPlaceholder": "ex. -windowed -nolog",
+      "certTitle": "Certificat TLS du Serveur",
+      "certDescription": "Installe atlasrogues.cer dans le magasin Autorités de certification racines de confiance de l'utilisateur actuel.",
+      "logsFolderTitle": "Dossier des Journaux et Sauvegardes",
+      "logsFolderLabel": "Répertoire Personnalisé des Journaux / Sauvegardes (Optionnel)",
+      "logsFolderPlaceholder": "Détecté automatiquement depuis le dossier de l'exécutable",
+      "selectLogsFolder": "Sélectionner le Dossier Journaux/Sauvegardes",
+      "resetAuto": "Réinitialiser en Auto"
+    }
   },
   "maps": {
     "map": "Map",
@@ -776,5 +815,53 @@
     "emptyState": "Aucun joueur intéressé pour le moment. Utilisez le bouton ci-dessus pour commencer !",
     "notificationTitle": "Matchmaking Prêt !",
     "notificationBody": "{{count}} joueurs sont maintenant intéressés pour jouer !"
-  }
+  },
+  "games": {
+    "atlasReactor": "Atlas Reactor",
+    "atlasRogues": "Atlas Rogues",
+    "switcherLabel": "Sélecteur de Jeu",
+    "evosLauncher": "EVOS LAUNCHER"
+  },
+  "rogues": {
+    "play": "Jouer à Atlas Rogues",
+    "kill": "Fermer Atlas Rogues",
+    "errorExe": "Sélectionnez d'abord l'exécutable d'Atlas Rogues dans les Paramètres",
+    "statusReady": "Prêt à Jouer",
+    "statusRunning": "En Cours",
+    "statusNotConfigured": "Non Configuré",
+    "overviewSubtitle": "Gérez votre installation d'Atlas Rogues, votre connexion à un serveur personnalisé, vos arguments de lancement et vos journaux séparément d'Atlas Reactor.",
+    "configureNow": "Configurer le Jeu",
+    "openSettings": "Ouvrir les Paramètres",
+    "setupHint": "Sélectionnez l'exécutable d'Atlas Rogues dans les Paramètres pour activer le lancement depuis la barre supérieure.",
+    "exeLabel": "Exécutable du Jeu",
+    "notSet": "Pas encore défini",
+    "serverLabel": "IP du Serveur Personnalisé",
+    "usernameSummary": "Utilisateur",
+    "directLaunch": "Lancement direct (sans paramètre de serveur)",
+    "launchArgsLabel": "Arguments de Lancement",
+    "noArgs": "Aucun",
+    "newsTitle": "Statut et Actualités d'Atlas Rogues",
+    "newsPlaceholder": "Cet espace est réservé au statut du serveur en direct, aux notes de mise à jour et aux annonces d'Atlas Rogues. Le statut du lobby, les statistiques et les cartes de joueur d'Atlas Reactor restent totalement séparés dans l'onglet Atlas Reactor.",
+    "logsTitle": "Journaux et Sauvegardes d'Atlas Rogues",
+    "logsNoFolder": "Sélectionnez un exécutable Atlas Rogues ou choisissez un dossier de journaux/sauvegardes.",
+    "chooseLogsFolder": "Choisir un Dossier",
+    "resetLogsFolder": "Auto",
+    "refresh": "Actualiser",
+    "logsHint": "Aucun dossier sélectionné pour le moment. Choisissez ci-dessus votre répertoire de journaux ou sauvegardes Atlas Rogues, ou configurez l'exécutable dans les Paramètres.",
+    "logsFolderColumn": "Dossier",
+    "noLogFiles": "Aucun fichier journal ou de sauvegarde trouvé dans ce dossier.",
+    "cert": {
+      "installedBadge": "Certificat Approuvé",
+      "missingBadge": "Certificat Requis",
+      "checking": "Vérification...",
+      "manualOnly": "Configuration Manuelle",
+      "installing": "Installation...",
+      "installButton": "Installer le Certificat",
+      "uninstallButton": "Supprimer le Certificat",
+      "downloadManual": "Télécharger .cer",
+      "requiredBanner": "Atlas Rogues nécessite d'approuver une fois le certificat TLS du serveur (atlasrogues.cer) sur votre PC.",
+      "linuxNote": "Atlas Rogues nécessite d'approuver atlasrogues.cer dans votre magasin de certificats système/Wine."
+    }
+  },
+  "GroupChatRoom": "Chat de Groupe"
 }

@@ -24,7 +24,11 @@
     "Block": "Blokkeren",
     "Unblock": "Deblokkeren",
     "tournament": "Toernooi",
-    "tournamentAdmin": "Toernooi Admin"
+    "tournamentAdmin": "Toernooi Admin",
+    "quests": "Quests",
+    "viewQuests": "Quests bekijken",
+    "roguesOverview": "Overzicht",
+    "roguesLogs": "Logs & Saves"
   },
   "tournament": {
     "title": "Toernooien",
@@ -205,7 +209,6 @@
     "of": "van"
   },
   "titles": {
-    "-1": "",
     "5": "O.G.",
     "6": "Kleptomaniac",
     "7": "Master of the Hunt",
@@ -350,6 +353,7 @@
     "147": "Night Assassin",
     "148": "Final Demise",
     "149": "The Collector",
+    "-1": "",
     "mentorDev": "Developer/Mentor",
     "mentor": "Mentor"
   },
@@ -398,7 +402,42 @@
     "chatTab": "Chat",
     "generalNotificationsLabel": "Ontvang meldingen voor algemene chat",
     "disableAllNotificationsLabel": "Alle chatmeldingen uitschakelen",
-    "hideReadyCheckBarLabel": "Matchmaking-interesselijst verbergen"
+    "hideReadyCheckBarLabel": "Matchmaking-interesselijst verbergen",
+    "appearance": "Uiterlijk",
+    "language": "Taal",
+    "account": "Account",
+    "gamePath": "Spelpad",
+    "server": "Server",
+    "advanced": "Geavanceerd",
+    "branch": "Branch",
+    "dangerZone": "Gevarenzone",
+    "runAs": "Uitvoeren Als",
+    "runAsPlaceholder": "Commando om het spel te starten (bijv. wine)",
+    "rogues": {
+      "gamePathTitle": "Atlas Rogues Uitvoerbaar Bestand",
+      "selectExeHint": "Selecteer het Atlas Rogues-bestand (.exe) om het spel vanuit de launcher te kunnen starten.",
+      "exePathLabel": "Atlas Rogues Pad",
+      "exePathPlaceholder": "Geen bestand geselecteerd",
+      "selectExeButton": "Selecteer Atlas Rogues-bestand",
+      "clearButton": "Wissen",
+      "launchConfigTitle": "Server & Opstartargumenten",
+      "serverIpLabel": "Server (Host:Poort)",
+      "serverIpPlaceholder": "rouges.evos.live:6051",
+      "usernameLabel": "Gebruikersnaam",
+      "usernamePlaceholder": "Gebruikersnaam",
+      "passwordLabel": "Wachtwoord",
+      "passwordPlaceholder": "Wachtwoord",
+      "togglePassword": "Wachtwoord tonen/verbergen",
+      "launchArgsLabel": "Extra Opstartargumenten",
+      "launchArgsPlaceholder": "bijv. -windowed -nolog",
+      "certTitle": "Server TLS-certificaat",
+      "certDescription": "Installeert atlasrogues.cer in de opslag Vertrouwde basiscertificeringsinstanties van de huidige gebruiker.",
+      "logsFolderTitle": "Logs & Saves Map",
+      "logsFolderLabel": "Aangepaste Logs- / Saves-map (Optioneel)",
+      "logsFolderPlaceholder": "Automatisch gedetecteerd vanuit de spelmap",
+      "selectLogsFolder": "Selecteer Logs/Saves-map",
+      "resetAuto": "Herstellen naar Auto"
+    }
   },
   "maps": {
     "map": "Map",
@@ -776,5 +815,53 @@
     "emptyState": "Er zijn momenteel geen spelers geïnteresseerd. Gebruik de schakelaar hierboven om te beginnen!",
     "notificationTitle": "Matchmaking Gereed!",
     "notificationBody": "{{count}} spelers hebben nu interesse om te spelen!"
-  }
+  },
+  "games": {
+    "atlasReactor": "Atlas Reactor",
+    "atlasRogues": "Atlas Rogues",
+    "switcherLabel": "Spelkiezer",
+    "evosLauncher": "EVOS LAUNCHER"
+  },
+  "rogues": {
+    "play": "Speel Atlas Rogues",
+    "kill": "Sluit Atlas Rogues",
+    "errorExe": "Selecteer eerst het uitvoerbare bestand van Atlas Rogues in Instellingen",
+    "statusReady": "Klaar om te Spelen",
+    "statusRunning": "Actief",
+    "statusNotConfigured": "Niet Geconfigureerd",
+    "overviewSubtitle": "Beheer je Atlas Rogues-installatie, aangepaste serververbinding, opstartargumenten en logs los van Atlas Reactor.",
+    "configureNow": "Spel Configureren",
+    "openSettings": "Instellingen Openen",
+    "setupHint": "Selecteer het uitvoerbare bestand van Atlas Rogues in Instellingen om het spel vanaf de bovenste balk te starten.",
+    "exeLabel": "Spelbestand",
+    "notSet": "Nog niet ingesteld",
+    "serverLabel": "Aangepast Server-IP",
+    "usernameSummary": "Gebruiker",
+    "directLaunch": "Direct starten (geen server-vlag)",
+    "launchArgsLabel": "Opstartargumenten",
+    "noArgs": "Geen",
+    "newsTitle": "Atlas Rogues Status & Nieuws",
+    "newsPlaceholder": "Deze ruimte is gereserveerd voor live serverstatus, patchnotes en aankondigingen van Atlas Rogues. Je Atlas Reactor-lobbystatus, statistieken en spelerskaarten blijven volledig gescheiden op het Atlas Reactor-tabblad.",
+    "logsTitle": "Atlas Rogues Logs & Saves",
+    "logsNoFolder": "Selecteer een Atlas Rogues-spelbestand of kies een map voor logs/saves.",
+    "chooseLogsFolder": "Map Kiezen",
+    "resetLogsFolder": "Auto",
+    "refresh": "Vernieuwen",
+    "logsHint": "Nog geen map geselecteerd. Kies hierboven je Atlas Rogues logs- of saves-map, of stel het spelbestand in bij Instellingen.",
+    "logsFolderColumn": "Map",
+    "noLogFiles": "Geen log- of savebestanden gevonden in deze map.",
+    "cert": {
+      "installedBadge": "Certificaat Vertrouwd",
+      "missingBadge": "Certificaat Vereist",
+      "checking": "Controleren...",
+      "manualOnly": "Handmatige Installatie",
+      "installing": "Installeren...",
+      "installButton": "Certificaat Installeren",
+      "uninstallButton": "Certificaat Verwijderen",
+      "downloadManual": "Download .cer",
+      "requiredBanner": "Voor Atlas Rogues moet het TLS-certificaat van de server (atlasrogues.cer) eenmalig worden vertrouwd op je pc.",
+      "linuxNote": "Voor Atlas Rogues moet atlasrogues.cer worden vertrouwd in je systeem-/Wine-certificaatopslag."
+    }
+  },
+  "GroupChatRoom": "Groepschat"
 }

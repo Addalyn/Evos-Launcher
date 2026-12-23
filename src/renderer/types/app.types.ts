@@ -19,6 +19,12 @@ export interface PageProps {
 }
 
 /**
+ * Supported game identifiers in the multi-game launcher
+ * @typedef {'atlas-reactor' | 'atlas-rogues'} GameId
+ */
+export type GameId = 'atlas-reactor' | 'atlas-rogues';
+
+/**
  * Material-UI theme palette mode
  * @typedef {'light' | 'dark'} PaletteMode
  */

@@ -32,6 +32,8 @@ import PreviousGamesPage from '../components/pages/PreviousGamesPage';
 
 import RegisterPage from '../components/pages/RegisterPage';
 import ReplaysPage from '../components/pages/ReplaysPage';
+import RoguesHomePage from '../components/pages/RoguesHomePage';
+import RoguesLogsPage from '../components/pages/RoguesLogsPage';
 import SettingsPage from '../components/pages/SettingsPage';
 import StatsPage from '../components/pages/StatsPage';
 import StatusPage from '../components/pages/StatusPage';
@@ -51,7 +53,7 @@ import QuestsPage from 'renderer/components/pages/QuestsPage';
  * @returns {React.ReactElement} The wrapped page content
  */
 function StandardLayout({ children }: { children: React.ReactNode }) {
-  const { activeUser } = EvosStore();
+  const { activeUser, activeGame } = EvosStore();
 
   const isAuthenticated = useCallback(() => {
     return (
@@ -69,7 +71,7 @@ function StandardLayout({ children }: { children: React.ReactNode }) {
         <NotificationMessage />
         <AdminMessage />
         <VersionUpdater />
-        <BranchUpdater />
+        {activeGame === 'atlas-reactor' && <BranchUpdater />}
         <ChatWidget />
         {children}
       </Box>
@@ -254,6 +256,19 @@ const allRoutes = [
     element: <ChatPage />,
     layout: 'minimal',
     title: 'chat',
+  },
+  {
+    path: '/rogues',
+    element: <RoguesHomePage />,
+    layout: 'standard',
+    title: 'Atlas Rogues',
+  },
+  {
+    path: '/rogues/logs',
+    element: <RoguesLogsPage />,
+    layout: 'standard',
+    title: 'Atlas Rogues Logs',
+    electronOnly: true,
   },
 ];
 

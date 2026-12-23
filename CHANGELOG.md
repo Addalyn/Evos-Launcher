@@ -1,5 +1,27 @@
 # Evos Launcher Changelog
 
+# [4.1.0] - 2026-12-23
+
+## Features & Improvements
+
+- **Multi-Game Support & Game Switcher Rail**:
+  - Added a far-left vertical game switcher rail (`GameRail`) to switch seamlessly between **Atlas Reactor** and **Atlas Rogues**.
+  - Added game-specific navigation menus, active game drawer headers, top-bar branding, dynamic window titles, and contextual route switching while keeping shared pages (`Chat`, `Settings`, `Discord`, `Changelog`, `About`) accessible from both games.
+  - Hid Atlas Reactor-only elements (`BranchSelector`, `BranchUpdater`, unsupported-branch prompts, and Atlas Reactor Server/Game/Branch settings tabs) when in the Atlas Rogues workspace.
+- **Atlas Rogues Workspace & Launching**:
+  - Added dedicated **Atlas Rogues Overview** (`/rogues`) and **Logs & Saves** (`/rogues/logs`) pages, plus a dedicated **Atlas Rogues** tab in Settings.
+  - Added independent Atlas Rogues launch support with separate executable selection, server configuration (defaulting to `rouges.evos.live:6051`), Platform Username & masked Password fields, Linux `Run As` support, and additional custom launch arguments.
+  - Automatically ensures `..\Config\AtlasRoguesConfig.local.json` exists with `AllowRequestTickets` and `AllowFakeTickets` enabled before launching Atlas Rogues.
+  - Restricted Atlas Rogues launching and Overview access to logged-in launcher accounts, using a lightweight `SimpleUserBadge` account switcher instead of Atlas Reactor `Player` cards or lobby APIs.
+  - Added a dedicated Atlas Rogues Logs & Saves viewer supporting both flat files and nested subfolders, automatic `Live\Logs` detection from `Win64`, and custom folder selection.
+- **1-Click Atlas Rogues TLS Certificate Management**:
+  - Added automatic checking, 1-click Windows installation (`Cert:\CurrentUser\Root`, no administrator privileges required), and removal of `atlasrogues.cer` via PowerShell (`certService.ts`), with a banner on the Overview page and status controls in Settings.
+  - Added manual `.cer` download fallback for non-Windows (Linux/Wine) platforms.
+- **Localization & Documentation**:
+  - Synced and translated all new Atlas Rogues and previously missing localization keys across all 10 supported languages (`en`, `br`, `de`, `es`, `fr`, `it`, `nl`, `ru`, `tr`, `zh`).
+  - Rewrote `README.md` with full setup instructions, multi-game architecture documentation, and Atlas Rogues certificate/launch guides.
+  - Updated splash screen version badge to `v4.1.0`.
+
 # [4.0.1] - 2026-11-13
 
 ## Features & Improvements

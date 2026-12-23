@@ -24,7 +24,11 @@
     "Block": "屏蔽",
     "Unblock": "取消屏蔽",
     "tournament": "锦标赛",
-    "tournamentAdmin": "锦标赛管理员"
+    "tournamentAdmin": "锦标赛管理员",
+    "quests": "任务",
+    "viewQuests": "查看任务",
+    "roguesOverview": "概览",
+    "roguesLogs": "日志与存档"
   },
   "tournament": {
     "title": "锦标赛",
@@ -188,7 +192,8 @@
     "start": "下载或修复Atlas Reactor",
     "checkingfiles": "核验文件中",
     "downloading": "下载中",
-    "to": "至"
+    "to": "至",
+    "megaBytes": "MB"
   },
   "logs": {
     "title": "游戏日志",
@@ -248,10 +253,44 @@
     "chatTab": "聊天",
     "generalNotificationsLabel": "接收普通聊天通知",
     "disableAllNotificationsLabel": "禁用所有聊天通知",
-    "hideReadyCheckBarLabel": "隐藏比赛意向栏"
+    "hideReadyCheckBarLabel": "隐藏比赛意向栏",
+    "appearance": "外观",
+    "language": "语言",
+    "account": "账号",
+    "gamePath": "游戏路径",
+    "server": "服务器",
+    "advanced": "高级",
+    "branch": "分支",
+    "dangerZone": "危险区域",
+    "runAs": "运行方式",
+    "runAsPlaceholder": "启动游戏的命令（例如 wine）",
+    "rogues": {
+      "gamePathTitle": "Atlas Rogues 可执行文件",
+      "selectExeHint": "选择 Atlas Rogues 可执行文件（.exe）以启用通过启动器启动游戏。",
+      "exePathLabel": "Atlas Rogues 路径",
+      "exePathPlaceholder": "未选择可执行文件",
+      "selectExeButton": "选择 Atlas Rogues 可执行文件",
+      "clearButton": "清除",
+      "launchConfigTitle": "服务器与启动参数",
+      "serverIpLabel": "服务器（主机:端口）",
+      "serverIpPlaceholder": "rouges.evos.live:6051",
+      "usernameLabel": "用户名",
+      "usernamePlaceholder": "用户名",
+      "passwordLabel": "密码",
+      "passwordPlaceholder": "密码",
+      "togglePassword": "切换密码可见性",
+      "launchArgsLabel": "附加启动参数",
+      "launchArgsPlaceholder": "例如 -windowed -nolog",
+      "certTitle": "服务器 TLS 证书",
+      "certDescription": "将 atlasrogues.cer 安装到当前用户的“受信任的根证书颁发机构”存储中。",
+      "logsFolderTitle": "日志与存档文件夹",
+      "logsFolderLabel": "自定义日志 / 存档目录（可选）",
+      "logsFolderPlaceholder": "根据游戏可执行文件目录自动检测",
+      "selectLogsFolder": "选择日志/存档文件夹",
+      "resetAuto": "重置为自动"
+    }
   },
   "titles": {
-    "-1": "",
     "5": "O.G.",
     "6": "Kleptomaniac",
     "7": "Master of the Hunt",
@@ -396,6 +435,7 @@
     "147": "Night Assassin",
     "148": "Final Demise",
     "149": "The Collector",
+    "-1": "",
     "mentorDev": "Developer/Mentor",
     "mentor": "Mentor"
   },
@@ -418,7 +458,10 @@
     "Reactor_Deathmatch": "Omni Reactor Core",
     "Hexcelence_Deathmatch": "Hexcelence",
     "SkywaySnow_Deathmatch": "Christmas Cloudspire",
-    "Unknown Map": "未知地图"
+    "Unknown Map": "未知地图",
+    "Skyway_Deathmatch": "Cloudspire",
+    "RobotFactory_Deathmatch": "Hyperforge",
+    "Casino01_Deathmatch": "Hexcelence"
   },
   "roles": {
     "Frontline": "Frontline",
@@ -776,5 +819,52 @@
     "emptyState": "目前没有感兴趣的玩家。使用上方的开关开始！",
     "notificationTitle": "对局就绪！",
     "notificationBody": "{{count}} 名玩家现在有兴趣参加对局！"
+  },
+  "games": {
+    "atlasReactor": "Atlas Reactor",
+    "atlasRogues": "Atlas Rogues",
+    "switcherLabel": "游戏切换",
+    "evosLauncher": "EVOS LAUNCHER"
+  },
+  "rogues": {
+    "play": "启动 Atlas Rogues",
+    "kill": "关闭 Atlas Rogues",
+    "errorExe": "请先在设置中选择 Atlas Rogues 可执行文件",
+    "statusReady": "准备就绪",
+    "statusRunning": "运行中",
+    "statusNotConfigured": "未配置",
+    "overviewSubtitle": "独立于 Atlas Reactor 管理您的 Atlas Rogues 安装、自定义服务器连接、启动参数和日志。",
+    "configureNow": "配置游戏",
+    "openSettings": "打开设置",
+    "setupHint": "请在设置中选择 Atlas Rogues 可执行文件，以启用顶部栏启动按钮。",
+    "exeLabel": "游戏可执行文件",
+    "notSet": "尚未设置",
+    "serverLabel": "自定义服务器地址",
+    "usernameSummary": "用户",
+    "directLaunch": "直接启动（无服务器参数）",
+    "launchArgsLabel": "启动参数",
+    "noArgs": "无",
+    "newsTitle": "Atlas Rogues 状态与新闻",
+    "newsPlaceholder": "此区域预留用于显示 Atlas Rogues 实时服务器状态、更新日志和公告。Atlas Reactor 的大厅状态、统计数据和玩家卡片在 Atlas Reactor 标签页中保持完全独立。",
+    "logsTitle": "Atlas Rogues 日志与存档",
+    "logsNoFolder": "请选择 Atlas Rogues 可执行文件或选择一个日志/存档文件夹。",
+    "chooseLogsFolder": "选择文件夹",
+    "resetLogsFolder": "自动",
+    "refresh": "刷新",
+    "logsHint": "尚未选择文件夹。请在上方选择您的 Atlas Rogues 日志或存档目录，或在设置中配置游戏可执行文件。",
+    "logsFolderColumn": "文件夹",
+    "noLogFiles": "此文件夹中未找到日志或存档文件。",
+    "cert": {
+      "installedBadge": "证书已信任",
+      "missingBadge": "需要安装证书",
+      "checking": "检查中...",
+      "manualOnly": "手动配置",
+      "installing": "安装中...",
+      "installButton": "安装证书",
+      "uninstallButton": "移除证书",
+      "downloadManual": "下载 .cer",
+      "requiredBanner": "游玩 Atlas Rogues 需要在您的电脑上信任一次服务器 TLS 证书（atlasrogues.cer）。",
+      "linuxNote": "Atlas Rogues 需要在您的系统/Wine 证书存储中信任 atlasrogues.cer。"
+    }
   }
 }
