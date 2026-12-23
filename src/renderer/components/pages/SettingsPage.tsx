@@ -28,6 +28,7 @@ import AdvancedSection from '../settings/AdvancedSection';
 import BranchSection from '../settings/BranchSection';
 import DangerZoneSection from '../settings/DangerZoneSection';
 import ChatSection from '../settings/ChatSection';
+import RoguesGameSection from '../settings/RoguesGameSection';
 import { logoSmall } from 'renderer/lib/Resources';
 
 /**
@@ -111,7 +112,24 @@ export default function SettingsPage() {
     setMinimizeToTrayGeneral,
     hideReadyCheckBar,
     setHideReadyCheckBar,
+    activeGame,
+    roguesExePath,
+    setRoguesExePath,
+    roguesServerIp,
+    setRoguesServerIp,
+    roguesUsername,
+    setRoguesUsername,
+    roguesPassword,
+    setRoguesPassword,
+    roguesLaunchArgs,
+    setRoguesLaunchArgs,
+    roguesRunAs,
+    setRoguesRunAs,
+    roguesLogsPath,
+    setRoguesLogsPath,
   } = EvosStore();
+
+  const isRogues = activeGame === 'atlas-rogues';
 
   const [password, setPassword] = useState('');
   const [password1, setPassword1] = useState('');
@@ -189,6 +207,26 @@ export default function SettingsPage() {
           electron.ipcRenderer.updateBranch(branchesData[branch]),
         );
       }, 1000);
+    }
+  };
+
+  const handleSelectRoguesExeClick = async () => {
+    const filePath = await withElectron(
+      (electron) => electron.ipcRenderer.getSelectedFile(false, 'atlas-rogues'),
+      null,
+    );
+    if (filePath) {
+      setRoguesExePath(filePath);
+    }
+  };
+
+  const handleSelectRoguesLogsFolderClick = async () => {
+    const folderPath = await withElectron(
+      (electron) => electron.ipcRenderer.getSelectedFolder(),
+      null,
+    );
+    if (folderPath) {
+      setRoguesLogsPath(folderPath);
     }
   };
 
@@ -387,7 +425,7 @@ export default function SettingsPage() {
     {
       key: 'server',
       label: t('settings.server', 'Server'),
-      hidden: false,
+      hidden: isRogues,
       content: (
         <ServerSection ip={`${ip}:${gamePort}`} onChange={handleChange} />
       ),
@@ -412,7 +450,7 @@ export default function SettingsPage() {
     {
       key: 'account',
       label: t('settings.account', 'Account'),
-      hidden: activeUser?.token === '',
+      hidden: !activeUser || activeUser.token === '',
       content: (
         <AccountSection
           password={password}
@@ -425,9 +463,34 @@ export default function SettingsPage() {
       ),
     },
     {
+      key: 'roguesGame',
+      label: t('games.atlasRogues', 'Atlas Rogues'),
+      hidden: !isRogues || !isElectron,
+      content: (
+        <RoguesGameSection
+          exePath={roguesExePath}
+          serverIp={roguesServerIp}
+          username={roguesUsername}
+          password={roguesPassword}
+          launchArgs={roguesLaunchArgs}
+          runAs={roguesRunAs}
+          logsPath={roguesLogsPath}
+          onSelectExe={handleSelectRoguesExeClick}
+          onClearExe={() => setRoguesExePath('')}
+          onServerIpChange={(v) => setRoguesServerIp(v)}
+          onUsernameChange={(v) => setRoguesUsername(v)}
+          onPasswordChange={(v) => setRoguesPassword(v)}
+          onLaunchArgsChange={(v) => setRoguesLaunchArgs(v)}
+          onRunAsChange={(v) => setRoguesRunAs(v)}
+          onSelectLogsFolder={handleSelectRoguesLogsFolderClick}
+          onClearLogsFolder={() => setRoguesLogsPath('')}
+        />
+      ),
+    },
+    {
       key: 'game',
-      label: t('settings.game', 'Game'),
-      hidden: !isElectron || activeUser?.token === '',
+      label: t('settings.game', 'Atlas Reactor'),
+      hidden: isRogues || !isElectron || !activeUser || activeUser.token === '',
       content: (
         <>
           <GamePathSection
@@ -469,7 +532,7 @@ export default function SettingsPage() {
     {
       key: 'branch',
       label: t('settings.branch', 'Branch'),
-      hidden: !isElectron || activeUser?.token === '',
+      hidden: isRogues || !isElectron || !activeUser || activeUser.token === '',
       content: (
         <BranchSection
           exePath={exePath}
@@ -510,6 +573,24 @@ export default function SettingsPage() {
         sx={{ width: 18, height: 18, display: 'block' }}
       />
     ),
+    roguesGame: (
+      <Box
+        sx={{
+          width: 18,
+          height: 18,
+          borderRadius: '4px',
+          background: 'linear-gradient(135deg, #bf360c 0%, #ff8f00 100%)',
+          color: '#ffffff',
+          fontSize: '0.55rem',
+          fontWeight: 900,
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+        }}
+      >
+        AR
+      </Box>
+    ),
     server: <DnsIcon fontSize="small" />,
     branch: <CallSplitIcon fontSize="small" />,
     chat: <ChatIcon fontSize="small" />,
@@ -522,7 +603,7 @@ export default function SettingsPage() {
       setTabIndex(Math.max(0, visibleSections.length - 1));
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isElectron, activeUser?.token, ticketEnabled]);
+  }, [isElectron, activeUser?.token, ticketEnabled, activeGame]);
 
   // Responsive sizing (avoid nested ternaries for lint rules)
   const tabsMinHeight = isCompact ? 36 : 42;

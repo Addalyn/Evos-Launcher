@@ -13,7 +13,7 @@ import {
   Chat,
   Download,
   EmojiEvents,
-  Forum,
+  Explore,
   GitHub,
   History,
   Home,
@@ -26,22 +26,124 @@ import {
 } from '@mui/icons-material';
 
 import type { NavigationPage } from './types';
+import type { GameId } from 'renderer/types/app.types';
 import React from 'react';
 import { electronFeatures } from 'renderer/utils/electronUtils';
 
 /**
+ * Routes shared across all games in the launcher.
+ * Staying on these routes when switching games keeps the user in place.
+ */
+export const SHARED_ROUTES = [
+  '/chat',
+  '/settings',
+  '/discord',
+  '/changelog',
+  '/about',
+  '/login',
+  '/register',
+  '/add-account',
+];
+
+/**
+ * Default landing route for each game workspace.
+ */
+export const GAME_HOME_ROUTES: Record<GameId, string> = {
+  'atlas-reactor': '/',
+  'atlas-rogues': '/rogues',
+};
+
+/**
+ * Creates the navigation pages configuration for Atlas Rogues.
+ */
+const createRoguesNavigationPages = (
+  t: (key: string, options?: any) => string,
+  hideChat: string,
+): NavigationPage[] => {
+  const roguesPages: NavigationPage[] = [
+    {
+      title: t('login'),
+      href: '/login',
+      icon: React.createElement(Home),
+      authentication: false,
+      special: true,
+    },
+    {
+      title: t('menuOptions.roguesOverview', 'Overview'),
+      href: '/rogues',
+      icon: React.createElement(Explore),
+      authentication: true,
+    },
+    ...(process.env.APP_EDITION !== 'lite' && hideChat !== 'true'
+      ? [
+          {
+            title: t('menuOptions.chat', 'Chat'),
+            href: '/chat',
+            icon: React.createElement(Chat),
+            authentication: true,
+          },
+        ]
+      : []),
+    ...(electronFeatures.isAvailable
+      ? [
+          {
+            title: t('menuOptions.roguesLogs', 'Logs & Saves'),
+            href: '/rogues/logs',
+            icon: React.createElement(TextSnippet),
+            authentication: false,
+          },
+        ]
+      : []),
+    {
+      title: t('menuOptions.settings'),
+      href: '/settings',
+      icon: React.createElement(Settings),
+      authentication: false,
+      devider: true,
+    },
+    {
+      title: t('menuOptions.changelog'),
+      href: '/changelog',
+      icon: React.createElement(GitHub),
+      authentication: false,
+    },
+    {
+      title: t('menuOptions.about'),
+      href: '/about',
+      icon: React.createElement(Info),
+      authentication: false,
+    },
+    {
+      title: t('menuOptions.SupportUs'),
+      href: '#support',
+      icon: React.createElement(PriceChange),
+      authentication: false,
+      special: true,
+    },
+  ];
+
+  return roguesPages;
+};
+
+/**
  * Creates the navigation pages configuration with proper localization and icons.
- * Includes developer tools when isDev is true.
+ * Returns a game-specific menu depending on the active game workspace.
  *
  * @param {Function} t - Translation function from react-i18next
  * @param {boolean} isDev - Whether the user has developer permissions
+ * @param {string} hideChat - Whether chat is hidden in settings
+ * @param {GameId} [activeGame='atlas-reactor'] - Active game workspace
  * @returns {NavigationPage[]} Array of navigation page configurations
  */
 const createNavigationPages = (
   t: (key: string, options?: any) => string,
   isDev: boolean,
   hideChat: string,
+  activeGame: GameId = 'atlas-reactor',
 ): NavigationPage[] => {
+  if (activeGame === 'atlas-rogues') {
+    return createRoguesNavigationPages(t, hideChat);
+  }
   const basePages: NavigationPage[] = [
     {
       title: t('login'),
@@ -141,12 +243,6 @@ const createNavigationPages = (
       href: '/wiki',
       icon: React.createElement(Article),
       authentication: false, // No authentication required for wiki
-    },
-    {
-      title: t('menuOptions.joinDiscord'),
-      href: '/discord',
-      icon: React.createElement(Forum),
-      authentication: false, // No authentication required for Discord
     },
     {
       title: t('menuOptions.changelog'),

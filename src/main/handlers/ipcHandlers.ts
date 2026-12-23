@@ -40,6 +40,11 @@ import {
   hasRunningGames,
 } from '../services/gameService';
 import { startDownload, terminateDownload } from '../services/downloadService';
+import {
+  checkRoguesCertificate,
+  installRoguesCertificate,
+  uninstallRoguesCertificate,
+} from '../services/certService';
 import { readAndParseVDF } from '../utils/fileUtils';
 import regedit from 'regedit';
 import { AuthUser, LaunchOptions } from '../types';
@@ -318,6 +323,134 @@ export function setupIpcHandlers(mainWindow: BrowserWindow | null): void {
     }
   });
 
+  ipcMain.handle('check-rogues-cert', async () => {
+    try {
+      return await checkRoguesCertificate();
+    } catch (error) {
+      log.error('Error checking Atlas Rogues certificate:', error);
+      return {
+        supported: process.platform === 'win32',
+        installed: false,
+        certUrl: 'http://rouges.evos.live/linux-x64/certs/atlasrogues.cer',
+        error: error instanceof Error ? error.message : String(error),
+      };
+    }
+  });
+
+  ipcMain.handle('install-rogues-cert', async () => {
+    try {
+      return await installRoguesCertificate();
+    } catch (error) {
+      log.error('Error installing Atlas Rogues certificate:', error);
+      return {
+        supported: process.platform === 'win32',
+        installed: false,
+        certUrl: 'http://rouges.evos.live/linux-x64/certs/atlasrogues.cer',
+        error: error instanceof Error ? error.message : String(error),
+      };
+    }
+  });
+
+  ipcMain.handle('uninstall-rogues-cert', async () => {
+    try {
+      return await uninstallRoguesCertificate();
+    } catch (error) {
+      log.error('Error uninstalling Atlas Rogues certificate:', error);
+      return {
+        supported: process.platform === 'win32',
+        installed: false,
+        certUrl: 'http://rouges.evos.live/linux-x64/certs/atlasrogues.cer',
+        error: error instanceof Error ? error.message : String(error),
+      };
+    }
+  });
+
+  ipcMain.handle('getRoguesLogData', async (event, args: string) => {
+    try {
+      if (!args) return [];
+      const logFolder = path.normalize(args);
+      if (!fs.existsSync(logFolder)) return [];
+
+      const entries = fs.readdirSync(logFolder, { withFileTypes: true });
+      const rootFiles: {
+        name: string;
+        fullPath: string;
+        size: number;
+        lastModified: number;
+      }[] = [];
+      const folderGroups: {
+        name: string;
+        fullPath: string;
+        files: {
+          name: string;
+          fullPath: string;
+          size: number;
+          lastModified: number;
+        }[];
+      }[] = [];
+
+      entries.forEach((entry) => {
+        const entryPath = path.join(logFolder, entry.name);
+        if (entry.isFile()) {
+          const stat = fs.statSync(entryPath);
+          rootFiles.push({
+            name: entry.name,
+            fullPath: entryPath,
+            size: stat.size,
+            lastModified: stat.mtimeMs,
+          });
+        } else if (entry.isDirectory()) {
+          try {
+            const subEntries = fs.readdirSync(entryPath, {
+              withFileTypes: true,
+            });
+            const subFiles = subEntries
+              .filter((sub) => sub.isFile())
+              .map((sub) => {
+                const subPath = path.join(entryPath, sub.name);
+                const stat = fs.statSync(subPath);
+                return {
+                  name: sub.name,
+                  fullPath: subPath,
+                  size: stat.size,
+                  lastModified: stat.mtimeMs,
+                };
+              })
+              .sort((a, b) => b.lastModified - a.lastModified);
+
+            if (subFiles.length > 0) {
+              folderGroups.push({
+                name: entry.name,
+                fullPath: entryPath,
+                files: subFiles,
+              });
+            }
+          } catch (subErr) {
+            log.error(`Failed reading subfolder ${entryPath}:`, subErr);
+          }
+        }
+      });
+
+      if (rootFiles.length > 0) {
+        rootFiles.sort((a, b) => b.lastModified - a.lastModified);
+        folderGroups.unshift({
+          name: path.basename(logFolder),
+          fullPath: logFolder,
+          files: rootFiles,
+        });
+      }
+
+      return folderGroups.sort((a, b) => {
+        const aLatest = a.files[0]?.lastModified || 0;
+        const bLatest = b.files[0]?.lastModified || 0;
+        return bLatest - aLatest;
+      });
+    } catch (error) {
+      log.error('Error reading Atlas Rogues logs/saves folder:', error);
+      return [];
+    }
+  });
+
   ipcMain.handle('setTitleBarOverlay', async (event, settings) => {
     if (process.platform === 'win32' && mainWindow) {
       mainWindow.setTitleBarOverlay({
@@ -469,8 +602,12 @@ export function setupIpcHandlers(mainWindow: BrowserWindow | null): void {
         );
       } catch (error) {
         log.error('Failed to launch game:', error);
+        const gameKey =
+          launchOptions.gameId === 'atlas-rogues'
+            ? `atlas-rogues:${launchOptions.name}`
+            : launchOptions.name;
         // Notify renderer of failure
-        event.reply('setActiveGame', launchOptions.name, false);
+        event.reply('setActiveGame', gameKey, false);
       }
     },
   );
@@ -699,50 +836,56 @@ export function setupIpcHandlers(mainWindow: BrowserWindow | null): void {
   });
 
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  ipcMain.handle('open-file-dialog', async (_event, config) => {
-    if (config) {
+  ipcMain.handle(
+    'open-file-dialog',
+    async (_event, config, gameId?: string) => {
+      if (config) {
+        const files = await dialog.showOpenDialog({
+          properties: ['openFile'],
+          filters: [
+            {
+              name: await translate('Atlas Reactor Config', mainWindow),
+              extensions: ['json'],
+            },
+          ],
+        });
+
+        const selectedFilePath = files.filePaths[0];
+
+        if (selectedFilePath && selectedFilePath.endsWith('.json')) {
+          return selectedFilePath;
+        }
+        return null;
+      }
+
+      const isLinux = process.platform === 'linux';
+      const isRogues = gameId === 'atlas-rogues';
       const files = await dialog.showOpenDialog({
         properties: ['openFile'],
         filters: [
           {
-            name: await translate('Atlas Reactor Config', mainWindow),
-            extensions: ['json'],
+            name: isRogues
+              ? 'Atlas Rogues Executable'
+              : await translate('Atlas Reactor Executable', mainWindow),
+            extensions: isLinux ? ['*'] : ['exe'],
           },
         ],
       });
 
       const selectedFilePath = files.filePaths[0];
 
-      if (selectedFilePath && selectedFilePath.endsWith('.json')) {
-        return selectedFilePath;
+      if (selectedFilePath) {
+        if (isLinux || isRogues) {
+          return selectedFilePath;
+        }
+        if (selectedFilePath.endsWith('AtlasReactor.exe')) {
+          return selectedFilePath;
+        }
       }
+
       return null;
-    }
-
-    const isLinux = process.platform === 'linux';
-    const files = await dialog.showOpenDialog({
-      properties: ['openFile'],
-      filters: [
-        {
-          name: await translate('Atlas Reactor Executable', mainWindow),
-          extensions: isLinux ? ['*'] : ['exe'],
-        },
-      ],
-    });
-
-    const selectedFilePath = files.filePaths[0];
-
-    if (selectedFilePath) {
-      if (isLinux) {
-        return selectedFilePath;
-      }
-      if (selectedFilePath.endsWith('AtlasReactor.exe')) {
-        return selectedFilePath;
-      }
-    }
-
-    return null;
-  });
+    },
+  );
 
   ipcMain.handle('cancel-download-game', async () => {
     terminateDownload();

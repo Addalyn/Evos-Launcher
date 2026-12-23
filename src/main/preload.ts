@@ -75,6 +75,7 @@ export type Channels =
   | 'quitAndInstall'
   | 'set-show-all-chat'
   | 'getLogData'
+  | 'getRoguesLogData'
   | 'getLogContent'
   | 'open-folder'
   | 'message'
@@ -93,7 +94,10 @@ export type Channels =
   | 'get-source-files'
   | 'read-file-content'
   | 'flash-frame'
-  | 'focus-window';
+  | 'focus-window'
+  | 'check-rogues-cert'
+  | 'install-rogues-cert'
+  | 'uninstall-rogues-cert';
 
 let storeStatus = '' as discordStatus;
 
@@ -125,8 +129,8 @@ const electronHandler = {
     openFileDialog() {
       ipcRenderer.send('open-file-dialog');
     },
-    getSelectedFile(config: boolean) {
-      return ipcRenderer.invoke('open-file-dialog', config);
+    getSelectedFile(config: boolean, gameId?: string) {
+      return ipcRenderer.invoke('open-file-dialog', config, gameId);
     },
     searchForGame() {
       return ipcRenderer.invoke('search-for-game');
@@ -151,6 +155,9 @@ const electronHandler = {
     },
     getLogData(folder: string) {
       return ipcRenderer.invoke('getLogData', folder);
+    },
+    getRoguesLogData(folder: string) {
+      return ipcRenderer.invoke('getRoguesLogData', folder);
     },
     getLogContent(file: string) {
       return ipcRenderer.invoke('getLogContent', file);
@@ -210,6 +217,15 @@ const electronHandler = {
     },
     readFileContent(filePath: string) {
       return ipcRenderer.invoke('read-file-content', filePath);
+    },
+    checkRoguesCert() {
+      return ipcRenderer.invoke('check-rogues-cert');
+    },
+    installRoguesCert() {
+      return ipcRenderer.invoke('install-rogues-cert');
+    },
+    uninstallRoguesCert() {
+      return ipcRenderer.invoke('uninstall-rogues-cert');
     },
   },
   store: {

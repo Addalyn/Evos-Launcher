@@ -20,6 +20,7 @@ export const defaultConfig: Config = {
   colorText: '#ffffff',
   colorScrollBar: '6b6b6b',
   colorPaper: '#000000',
+  activeGame: 'atlas-reactor',
   ip: '',
   authenticatedUsers: [],
   activeUser: null,
@@ -35,6 +36,13 @@ export const defaultConfig: Config = {
   minimizeToTrayGeneral: 'false',
   hideReadyCheckBar: 'false',
   selectedArguments: {},
+  roguesExePath: '',
+  roguesServerIp: 'rouges.evos.live:6051',
+  roguesUsername: '',
+  roguesPassword: '',
+  roguesLaunchArgs: '',
+  roguesRunAs: process.platform === 'linux' ? 'wine' : '',
+  roguesLogsPath: '',
 };
 
 export const configFilePath = path.join(app.getPath('userData'), 'config.json');

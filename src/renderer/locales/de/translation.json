@@ -25,7 +25,10 @@
     "Block": "Blockieren",
     "Unblock": "Entsperren",
     "tournament": "Turnier",
-    "tournamentAdmin": "Turnier-Admin"
+    "tournamentAdmin": "Turnier-Admin",
+    "quests": "Quests",
+    "roguesOverview": "Übersicht",
+    "roguesLogs": "Logs & Spielstände"
   },
   "tournament": {
     "title": "Turniere",
@@ -250,10 +253,44 @@
     "chatTab": "Chat",
     "generalNotificationsLabel": "Benachrichtigungen für den allgemeinen Chat erhalten",
     "disableAllNotificationsLabel": "Alle Chat-Benachrichtigungen deaktivieren",
-    "hideReadyCheckBarLabel": "Matchmaking-Interessensleiste ausblenden"
+    "hideReadyCheckBarLabel": "Matchmaking-Interessensleiste ausblenden",
+    "appearance": "Aussehen",
+    "language": "Sprache",
+    "account": "Konto",
+    "gamePath": "Spielpfad",
+    "server": "Server",
+    "advanced": "Erweitert",
+    "branch": "Branch",
+    "dangerZone": "Gefahrenbereich",
+    "runAs": "Ausführen als",
+    "runAsPlaceholder": "Befehl zum Starten des Spiels (z. B. wine)",
+    "rogues": {
+      "gamePathTitle": "Atlas Rogues Programmdatei",
+      "selectExeHint": "Wähle die Atlas-Rogues-Programmdatei (.exe) aus, um das Spiel über den Launcher zu starten.",
+      "exePathLabel": "Atlas-Rogues-Pfad",
+      "exePathPlaceholder": "Keine Programmdatei ausgewählt",
+      "selectExeButton": "Atlas-Rogues-Programmdatei auswählen",
+      "clearButton": "Leeren",
+      "launchConfigTitle": "Server & Startparameter",
+      "serverIpLabel": "Server (Host:Port)",
+      "serverIpPlaceholder": "rouges.evos.live:6051",
+      "usernameLabel": "Benutzername",
+      "usernamePlaceholder": "Benutzername",
+      "passwordLabel": "Passwort",
+      "passwordPlaceholder": "Passwort",
+      "togglePassword": "Passwortsichtbarkeit umschalten",
+      "launchArgsLabel": "Zusätzliche Startparameter",
+      "launchArgsPlaceholder": "z. B. -windowed -nolog",
+      "certTitle": "Server-TLS-Zertifikat",
+      "certDescription": "Installiert atlasrogues.cer im Speicher „Vertrauenswürdige Stammzertifizierungsstellen“ des aktuellen Benutzers.",
+      "logsFolderTitle": "Ordner für Logs & Spielstände",
+      "logsFolderLabel": "Benutzerdefiniertes Logs-/Spielstände-Verzeichnis (Optional)",
+      "logsFolderPlaceholder": "Wird automatisch aus dem Spielordner erkannt",
+      "selectLogsFolder": "Logs-/Spielstände-Ordner auswählen",
+      "resetAuto": "Auf Auto zurücksetzen"
+    }
   },
   "titles": {
-    "-1": "",
     "5": "O.G.",
     "6": "Kleptomane",
     "7": "Immer auf Jagd",
@@ -398,6 +435,7 @@
     "147": "Nachtassassine",
     "148": "Der Niedergang",
     "149": "Der Sammler",
+    "-1": "",
     "mentorDev": "Entwickler/Mentor",
     "mentor": "Mentor"
   },
@@ -420,7 +458,8 @@
     "Reactor_Deathmatch": "Omni Reactor Core",
     "Hexcelence_Deathmatch": "Hexcelence",
     "SkywaySnow_Deathmatch": "Christmas Cloudspire",
-    "Unknown Map": "Unbekannte Karte"
+    "Unknown Map": "Unbekannte Karte",
+    "Casino01_Deathmatch": "Hexcelence"
   },
   "roles": {
     "Frontline": "Frontline",
@@ -778,5 +817,52 @@
     "emptyState": "Derzeit sind keine Spieler interessiert. Nutze den Schalter oben, um zu starten!",
     "notificationTitle": "Matchmaking Bereit!",
     "notificationBody": "{{count}} Spieler sind jetzt am Spielen interessiert!"
+  },
+  "games": {
+    "atlasReactor": "Atlas Reactor",
+    "atlasRogues": "Atlas Rogues",
+    "switcherLabel": "Spielauswahl",
+    "evosLauncher": "EVOS LAUNCHER"
+  },
+  "rogues": {
+    "play": "Atlas Rogues spielen",
+    "kill": "Atlas Rogues beenden",
+    "errorExe": "Wähle zuerst die Atlas-Rogues-Programmdatei in den Einstellungen aus",
+    "statusReady": "Spielbereit",
+    "statusRunning": "Läuft",
+    "statusNotConfigured": "Nicht konfiguriert",
+    "overviewSubtitle": "Verwalte deine Atlas-Rogues-Installation, benutzerdefinierte Serververbindung, Startparameter und Logs getrennt von Atlas Reactor.",
+    "configureNow": "Spiel konfigurieren",
+    "openSettings": "Einstellungen öffnen",
+    "setupHint": "Wähle die Atlas-Rogues-Programmdatei in den Einstellungen aus, um das Spiel über die obere Leiste zu starten.",
+    "exeLabel": "Spiel-Programmdatei",
+    "notSet": "Noch nicht festgelegt",
+    "serverLabel": "Benutzerdefinierte Server-IP",
+    "usernameSummary": "Benutzer",
+    "directLaunch": "Direktstart (ohne Server-Flag)",
+    "launchArgsLabel": "Startparameter",
+    "noArgs": "Keine",
+    "newsTitle": "Atlas Rogues Status & Neuigkeiten",
+    "newsPlaceholder": "Dieser Bereich ist für den Live-Serverstatus, Patchnotes und Ankündigungen von Atlas Rogues reserviert. Lobby-Status, Statistiken und Spielerkarten von Atlas Reactor bleiben im Atlas-Reactor-Tab vollständig getrennt.",
+    "logsTitle": "Atlas Rogues Logs & Spielstände",
+    "logsNoFolder": "Wähle eine Atlas-Rogues-Programmdatei oder einen Ordner für Logs/Spielstände aus.",
+    "chooseLogsFolder": "Ordner wählen",
+    "resetLogsFolder": "Auto",
+    "refresh": "Aktualisieren",
+    "logsHint": "Noch kein Ordner ausgewählt. Wähle oben dein Atlas-Rogues-Verzeichnis für Logs oder Spielstände aus oder konfiguriere die Programmdatei in den Einstellungen.",
+    "logsFolderColumn": "Ordner",
+    "noLogFiles": "Keine Log- oder Spielstandsdateien in diesem Ordner gefunden.",
+    "cert": {
+      "installedBadge": "Zertifikat vertrauenswürdig",
+      "missingBadge": "Zertifikat erforderlich",
+      "checking": "Wird geprüft...",
+      "manualOnly": "Manuelle Einrichtung",
+      "installing": "Wird installiert...",
+      "installButton": "Zertifikat installieren",
+      "uninstallButton": "Zertifikat entfernen",
+      "downloadManual": ".cer herunterladen",
+      "requiredBanner": "Atlas Rogues erfordert einmalig das Vertrauen in das Server-TLS-Zertifikat (atlasrogues.cer) auf deinem PC.",
+      "linuxNote": "Atlas Rogues erfordert, dass atlasrogues.cer im System-/Wine-Zertifikatsspeicher vertraut wird."
+    }
   }
 }

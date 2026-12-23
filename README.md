@@ -2,72 +2,181 @@
 
 [![Support Us](<https://img.shields.io/badge/Support%20Us-PayPal%20(BabyAddalyn)-green.svg>)](https://paypal.me/BabyAddalyn) [![Support Us](<https://img.shields.io/badge/Support%20Us-boosty%20(Zheneq)-green.svg>)](https://boosty.to/zheneq)
 
-[Join the Discord](https://evos.live/discord)
+[Join the Discord](https://evos.live/discord) • [Latest Releases](https://github.com/Addalyn/Evos-Launcher/releases/latest) • [Lobby Server (EvoS)](https://github.com/Zheneq/EvoS) • [Game Server (HC)](https://github.com/Zheneq/hc) • [Report an Issue](https://github.com/Addalyn/Evos-Launcher/issues)
 
-[Lobby Server (Evos)](https://github.com/Zheneq/EvoS)
+# Evos Launcher
 
-[Game Server (HC)](https://github.com/Zheneq/hc)
+**Evos Launcher** is an Electron-based desktop launcher and community companion client for the revived **Atlas Reactor** and **Atlas Rogues** ecosystem. It lets you manage accounts, switch between both games from a single interface, launch and patch clients, view real-time lobby activity, browse stats and tournaments, and manage logs and certificates across Windows and Linux (via Wine).
 
-# Introducing The Evos Launcher
+---
 
-We are thrilled to announce the release of **Evos Launcher**, a custom game launcher designed to enhance your gaming journey like never before.
+## Table of Contents
 
-## What's New in Evos Launcher:
+- [Features](#features)
+  - [Multi-Game Workspace & Shared Features](#multi-game-workspace--shared-features)
+  - [Atlas Reactor](#atlas-reactor)
+  - [Atlas Rogues](#atlas-rogues)
+- [Getting Started](#getting-started)
+  - [1. Download & Install](#1-download--install)
+  - [2. Login or Register](#2-login-or-register)
+  - [3. Setting Up Atlas Reactor](#3-setting-up-atlas-reactor)
+  - [4. Setting Up Atlas Rogues](#4-setting-up-atlas-rogues)
+  - [Linux / Wine Notes](#linux--wine-notes)
+- [How It Works](#how-it-works)
+- [Development & Building](#development--building)
+- [Good to Know](#good-to-know)
+- [License & Credits](#license--credits)
 
-1. **User-Friendly Login System**: Say goodbye to the hassle of managing multiple login credentials, multiple shortcuts, or multiple game directories. Evos Launcher now offers a seamless login process, enabling players to access their accounts effortlessly and jump right into the action.
+---
 
-2. **Real-Time Player Online Tracker**: Stay connected with your gaming community! With the new real-time player online tracker, you can see which of your friends are currently online, making it easier than ever to join them for an epic gaming session.
+## Features
 
-3. **New Ticket System for Game Launch**: No more manual configuration hassles! Evos Launcher introduces an innovative ticket system that automates the game launch process. Now you can dive into your favorite games with just a few clicks, saving valuable time and effort.
+### Multi-Game Workspace & Shared Features
+- **Game Switcher Rail**: Switch seamlessly between **Atlas Reactor** and **Atlas Rogues** from the far-left vertical game rail. Each game has its own sidebar menu, top-bar branding, Play/Kill button, and game-specific Settings tab.
+- **Shared Multi-Account Login**: Log in once and add/switch between multiple accounts from the top-right account menu. Both games share your saved login session, while Atlas Rogues uses a lightweight username badge instead of Atlas Reactor player cards.
+- **Community Chat**: Real-time launcher chat page and floating unread-count widget (Full Edition, optional hide setting).
+- **Customization & Localization**: Light/Dark themes with custom accent/surface colors, system tray minimize/close options, and 10 languages (`EN`, `NL`, `FR`, `RU`, `DE`, `ES`, `IT`, `PT-BR`, `ZH`, `TR`).
+- **Two Editions**: **Full Edition** (all social, stats, quests, chat, and tournament features) and **Lite Edition** (`Evos-Launcher-Lite`, streamlined for low overhead).
+- **Auto-Updates**: Built-in `electron-updater` checks and installs new launcher releases automatically.
 
-4. **Optional Config File Management**: We understand the importance of customization. While the new ticket system streamlines the process, we've also retained the option for advanced users to use the traditional config file method. The choice is yours!
+### Atlas Reactor
+- **Real-Time Lobby Status**: Live view of online players, groups, active matches, servers, matchmaking queues (including asymmetric queues), Trust War progress, and Matchmaking Interest bar.
+- **Automated Launching & Patching**:
+  - Ticket-based authentication (`-t authTicket.xml`) with optional traditional config file (`-c`) mode.
+  - Steam auto-detection to locate `AtlasReactor.exe` automatically.
+  - Branch selector (`Stable`, `Beta`, etc.) with checksum verification and automatic client patching.
+  - Windows All-Chat registry toggle and configurable branch launch arguments.
+- **Downloader & Repair**: Built-in game downloader/verifier (requires linked Discord account with server access).
+- **Stats, History & Progression**: Global stats, personal stats, previous games, followed players, quests & achievements, and in-launcher Wiki.
+- **Tournaments**: Interactive live bracket viewer (Google-style rounds view & full SVG tree view), Hall of Fame champions showcase, tournament match history, and developer Tournament Admin panel.
+- **Logs & Replays**: Built-in game log viewer (with level highlighting) and replay browser/downloader.
+- **Discord Integration**: Discord OAuth account linking and live Discord Rich Presence showing your character, map, and score.
 
-5. **Multi-Account Support**: Manage your gaming personas with ease. Evos Launcher enables you to add and switch between multiple accounts effortlessly. Experience different in-game identities and maximize your gaming versatility.
+### Atlas Rogues
+- **Dedicated Workspace**: Separate **Overview** page, **Logs & Saves** viewer, **Atlas Rogues** settings tab, and top-bar **Play / Kill Atlas Rogues** button (requires launcher login).
+- **Independent Launch Configuration**:
+  - Separate executable path (`AtlasRogues.exe` or custom binary on Linux).
+  - Configurable server host & port (defaults to `rouges.evos.live:6051`), Platform Username & Password, and additional custom launch arguments.
+  - Launches with `-s <host> -o DirectoryServerPort=<port> -o PlatformUserName=<user> -o PlatformPassword=<pass>` plus any extra arguments.
+- **Automatic Local Config Creation**: Before launching Atlas Rogues, if `Config/AtlasRoguesConfig.local.json` (one folder up from `Win64`) does not exist yet, the launcher automatically creates it with `AllowRequestTickets` and `AllowFakeTickets` enabled.
+- **1-Click Server TLS Certificate Setup**:
+  - Automatically checks whether `atlasrogues.cer` is trusted in Windows' `CurrentUser\Root` (or `LocalMachine\Root`) store.
+  - One-click **Install Certificate** button downloads `atlasrogues.cer` and imports it into `Cert:\CurrentUser\Root` (triggers Windows' standard user confirmation prompt — no administrator privileges required), plus a **Remove Certificate** option in Settings.
+- **Dedicated Logs & Saves Viewer**: Auto-detects the `Logs` folder from your Atlas Rogues install or lets you pick any custom logs/saves directory to browse and inspect files.
 
-## Step 1: Download and Install Evos Launcher
+---
 
-1. Head to our GitHub repository [Evos Launcher](https://github.com/Addalyn/Evos-Launcher/releases/latest) and download the latest release of Evos Launcher.
-2. Install the launcher on your system by following the installation wizard's instructions.
+## Getting Started
 
-## Step 2: Configure the Atlas Reactor Server IP
+### 1. Download & Install
+1. Download the latest installer for your platform from [GitHub Releases](https://github.com/Addalyn/Evos-Launcher/releases/latest) (Windows NSIS installer, Linux AppImage).
+2. Run the installer and open **Evos Launcher**.
 
-1. Launch Evos Launcher on your system.
-2. Select the server you wish to connect to, This step ensures a seamless connection to the Atlas Reactor server.
+### 2. Login or Register
+1. Select your server/proxy on the login screen if needed.
+2. **Register** using your username, password, and the registration code received via Discord DM, or **Login** with an existing EvoS account.
+3. To add more accounts later, click your account selector in the top-right corner and choose **Add Account**.
 
-## Step 3: Register Your Account (optional)
+### 3. Setting Up Atlas Reactor
+1. Make sure **Atlas Reactor** (top icon) is selected in the far-left game rail.
+2. Open **Settings → Game**:
+   - Click **Search** to auto-detect a Steam installation, or click **Select Atlas Reactor.exe** manually.
+   - Keep **Ticket System** enabled (recommended) unless you specifically use a custom JSON config file.
+3. Open **Settings → Branch** (or use the sidebar branch dropdown) and choose **Stable** (recommended) so the launcher patches your client automatically.
+4. Click **Play Atlas Reactor** in the top bar.
 
-1. Once the server IP is set, proceed to the Sign Up screen.
-2. Enter your username, password and the code you got in your private messages in discord, in the provided fields and click on the "Register Account" button. Voilà! You're now registerd and logged in and ready to embark on your gaming adventures.
+### 4. Setting Up Atlas Rogues
+1. Click the **Atlas Rogues** (`AR`) icon in the far-left game rail.
+2. **Install the TLS Certificate (one-time setup)**:
+   - On Windows, click **Install Certificate** on the Atlas Rogues Overview banner (or in **Settings → Atlas Rogues → Server TLS Certificate**) and click **Yes** on the Windows security confirmation dialog.
+   - *Manual alternative (PowerShell)*: download `atlasrogues.cer` from `http://rouges.evos.live/linux-x64/certs/atlasrogues.cer` and run:
+     ```powershell
+     Import-Certificate -FilePath ".\atlasrogues.cer" -CertStoreLocation Cert:\CurrentUser\Root
+     ```
+   - *Manual alternative (Windows GUI)*: double-click `atlasrogues.cer` → **Install Certificate** → **Current User** → **Place all certificates in the following store** → **Trusted Root Certification Authorities** → **Finish** → **Yes**.
+3. Open **Settings → Atlas Rogues**:
+   - Click **Select Atlas Rogues Executable** and pick `AtlasRogues.exe` (e.g. `...\Games\AtlasRogues\Live\Win64\AtlasRogues.exe`).
+   - Confirm the server (`rouges.evos.live:6051` by default), enter your **Username** and **Password**, and optionally add extra launch arguments or a custom Logs/Saves folder.
+4. Click **Play Atlas Rogues** from the top bar or Overview page. The launcher automatically ensures `..\Config\AtlasRoguesConfig.local.json` exists before starting the game.
 
-## Step 3: Login to Your Account (optional)
+### Linux / Wine Notes
+- Both games support a **Run As** setting (defaulting to `wine`) in their respective Game Settings tabs on Linux.
+- For Atlas Rogues on Linux, automatic Windows certificate installation is skipped; click **Download .cer** in the Overview banner or Settings to trust `atlasrogues.cer` in your system/Wine certificate store manually.
 
-1. Once the server IP is set, proceed to the login screen.
-2. Enter your username and password in the provided fields and click on the "Login" button. Voilà! You're now logged in and ready to embark on your gaming adventures.
+---
 
-## Step 4: Configure Atlas Reactor Executable Path
+## How It Works
 
-1. Before launching the game, ensure you've set the correct Atlas Reactor executable path in the launcher settings.
-2. Navigate to the "Settings" section in Evos Launcher.
-3. Look for the "Atlas Reactor Executable Path" field and specify the correct path to your Atlas Reactor game executable on your system.
-4. Optionaly you can click on Search if you have game installed using steam
+Evos Launcher is built on **Electron**, **React 19**, **TypeScript**, **Material UI (MUI v7)**, and **Zustand**:
 
-## Step 5: Launch the Game
+- **Main Process (`src/main/`)**:
+  - **Process Management (`services/gameService.ts`)**: Spawns and tracks running game processes independently by key (`<username>` for Atlas Reactor and `atlas-rogues:<username>` for Atlas Rogues), handles Atlas Reactor ticket/registry setup, and creates `AtlasRoguesConfig.local.json` before launching Atlas Rogues. Passwords are masked before logging.
+  - **Certificate Management (`services/certService.ts`)**: Downloads and validates `atlasrogues.cer` with Node's `crypto.X509Certificate`, checks installation status by SHA-1 thumbprint, and imports/removes it in `Cert:\CurrentUser\Root` via PowerShell on Windows.
+  - **Downloads & Patching (`services/downloadService.ts`, `handlers/ipcHandlers.ts`)**: Manages threaded game downloads, Steam VDF/registry lookups, branch SHA-1 checksum checks, log/replay file reads, and Discord OAuth/RPC.
+  - **Secure Context Bridge (`preload.ts`)**: Exposes typed IPC methods under `window.electron` with context isolation enabled.
+- **Renderer Process (`src/renderer/`)**:
+  - **Global State (`lib/EvosStore.ts`)**: Persists accounts, `activeGame`, themes, and separate settings for Atlas Reactor and Atlas Rogues via the Electron config store (`config.json` in `userData`, with `localStorage` fallback in browser mode).
+  - **Multi-Game Navigation (`components/generic/navbar/`)**: `GameRail` switches `activeGame`, which swaps `navigationConfig`, `NavigationDrawer`, `Navbar` branding, `GameLaunchButton`, `UserAccountSelector` vs `SimpleUserBadge`, and game-specific tabs in `SettingsPage`.
+  - **Real-Time Connections**: Connects to EvoS lobby WebSocket (`wss://launcher.evos.live/websocket`), community chat WebSocket, EvoS REST APIs, and Strapi for stats, banners, and tournaments.
 
-You're almost there! With the server IP configured, your account logged in, and the game executable path set, you're ready to dive into Atlas Reactor.
+---
 
-1. Click the "Play Atlas Reactor" button in Evos Launcher, and watch as it efficiently handles the game's launch process using the new ticket system or the optional config file method.
+## Development & Building
 
-## Step 6: Adding Additional Accounts (Optional)
+### Prerequisites
+- Node.js (`>=14.x`, recommended Node 20/22 LTS) and npm (`>=7.x`)
 
-If you wish to add another account to Evos Launcher, click on the drop-down menu located at the top-right corner of the launcher interface.
+### Setup & Local Development
+```bash
+# Install dependencies
+npm install
 
-1. Select "Add Account" from the options presented.
-2. Follow the prompts to enter the credentials of the new account you want to add. Now you can switch between accounts effortlessly.
+# Start renderer dev server (webpack-dev-server)
+npm start
 
-Any Bug/Question/Feature request please go to [Evos Launcher Issues](https://github.com/Addalyn/Evos-Launcher/issues)
+# Run Electron main process with hot reload (in a second terminal)
+npm run start:main
 
-**Side Note 1**: Closing the launcher will close the game instantly (it will ask you if you want to close it).
+# Optional: run preload watcher or Lite Edition in dev mode
+npm run start:preload
+npm run start:lite
+```
 
-**Side Note 2**: The app has auto-updates, so if there is a new release, the app will automatically update, much like Google Chrome.
+### Production Build & Packaging
+```bash
+# Build main & renderer production bundles
+npm run build
+npm run build:lite
 
-Happy gaming!
+# Package desktop installers with electron-builder
+npm run package
+npm run package:lite
+```
+
+### Quality Checks
+```bash
+# Run ESLint across TypeScript/JavaScript files
+npm run lint
+
+# Type-check with TypeScript
+npx tsc --noEmit
+
+# Run Jest tests
+npm test
+```
+
+---
+
+## Good to Know
+
+- **Closing the Launcher**: If Atlas Reactor or Atlas Rogues is still running when you close the launcher, you will be prompted before terminating active game processes (unless **Close to tray** is enabled in Settings).
+- **Auto-Updates**: New releases are downloaded and applied automatically via GitHub Releases.
+- **Feedback & Bug Reports**: Please open an issue at [Evos Launcher Issues](https://github.com/Addalyn/Evos-Launcher/issues) or reach out on [Discord](https://evos.live/discord).
+
+---
+
+## License & Credits
+
+Licensed under the **MIT License**.
+
+Created by [BabyAddalyn](https://github.com/Addalyn) with contributions from [Zheneq](https://github.com/zheneq) and the Atlas Reactor / Atlas Rogues community.

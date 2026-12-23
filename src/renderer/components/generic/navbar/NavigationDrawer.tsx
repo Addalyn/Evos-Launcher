@@ -17,14 +17,21 @@ import {
   Divider,
   Box,
   Toolbar,
+  Typography,
 } from '@mui/material';
+import { useTranslation } from 'react-i18next';
 import type { NavigationPage } from './types';
 import BranchSelector from './BranchSelector';
 import type { Branches } from 'renderer/lib/Evos';
+import type { GameId } from 'renderer/types/app.types';
 
 interface NavigationDrawerProps {
   /** Width of the drawer */
   drawerWidth: number;
+  /** Width of the far-left game rail */
+  railWidth: number;
+  /** Currently active game workspace */
+  activeGame: GameId;
   /** Navigation pages configuration */
   pages: NavigationPage[];
   /** Available branches data */
@@ -56,6 +63,8 @@ interface NavigationDrawerProps {
  */
 export default function NavigationDrawer({
   drawerWidth,
+  railWidth,
+  activeGame,
   pages,
   branchesData = undefined,
   branch,
@@ -67,6 +76,9 @@ export default function NavigationDrawer({
   isAuthenticated,
   currentPath,
 }: NavigationDrawerProps): React.ReactElement {
+  const { t } = useTranslation();
+  const isRogues = activeGame === 'atlas-rogues';
+
   return (
     <Drawer
       variant="permanent"
@@ -78,6 +90,7 @@ export default function NavigationDrawer({
         display: 'flex',
         flexDirection: 'column',
         [`& .MuiDrawer-paper`]: {
+          left: `${railWidth}px`,
           width: drawerWidth,
           display: 'flex',
           flexDirection: 'column',
@@ -98,7 +111,52 @@ export default function NavigationDrawer({
     >
       <Toolbar sx={{ height: '72px', minHeight: '72px !important' }} />
 
-      {branchesData && isAuthenticated && (
+      {/* Active Game Header */}
+      <Box
+        sx={{
+          px: 2,
+          pt: 1.25,
+          pb: 1,
+          display: { xs: 'none', md: 'flex' },
+          alignItems: 'center',
+          gap: 1,
+          borderBottom: (theme) =>
+            theme.palette.mode === 'dark'
+              ? '1px solid rgba(255, 255, 255, 0.06)'
+              : '1px solid rgba(0, 0, 0, 0.06)',
+        }}
+      >
+        <Box
+          sx={{
+            width: 8,
+            height: 8,
+            borderRadius: '50%',
+            background: isRogues
+              ? 'linear-gradient(135deg, #d84315 0%, #ff9800 100%)'
+              : 'linear-gradient(135deg, #1976d2 0%, #42a5f5 100%)',
+            boxShadow: isRogues
+              ? '0 0 8px rgba(255, 152, 0, 0.7)'
+              : '0 0 8px rgba(66, 165, 245, 0.7)',
+            flexShrink: 0,
+          }}
+        />
+        <Typography
+          variant="overline"
+          sx={{
+            fontWeight: 700,
+            letterSpacing: '1.2px',
+            lineHeight: 1.2,
+            color: isRogues ? '#ffb74d' : '#64b5f6',
+            userSelect: 'none',
+          }}
+        >
+          {isRogues
+            ? t('games.atlasRogues', 'Atlas Rogues')
+            : t('games.atlasReactor', 'Atlas Reactor')}
+        </Typography>
+      </Box>
+
+      {activeGame === 'atlas-reactor' && branchesData && isAuthenticated && (
         <Box sx={{ px: 1.5, pt: 1 }}>
           <BranchSelector
             branchesData={branchesData}

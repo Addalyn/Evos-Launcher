@@ -41,6 +41,12 @@ export interface AuthUser {
 }
 
 /**
+ * Supported game identifiers in the launcher
+ * @typedef {'atlas-reactor' | 'atlas-rogues'} GameId
+ */
+export type GameId = 'atlas-reactor' | 'atlas-rogues';
+
+/**
  * Application configuration settings
  * @interface Config
  */
@@ -52,6 +58,7 @@ export interface Config {
   colorText: string;
   colorScrollBar: string;
   colorPaper: string;
+  activeGame?: GameId;
   ip: string;
   authenticatedUsers: AuthUser[];
   activeUser: AuthUser | null;
@@ -67,6 +74,13 @@ export interface Config {
   minimizeToTrayGeneral: string;
   hideReadyCheckBar: string;
   selectedArguments?: Record<string, string | null>;
+  roguesExePath?: string;
+  roguesServerIp?: string;
+  roguesUsername?: string;
+  roguesPassword?: string;
+  roguesLaunchArgs?: string;
+  roguesRunAs?: string;
+  roguesLogsPath?: string;
 }
 
 /**
@@ -82,14 +96,18 @@ export interface Games {
  * @interface LaunchOptions
  */
 export interface LaunchOptions {
+  gameId?: GameId;
   ip: string;
-  port: number;
+  port?: number | string;
   name: string;
   config?: string;
   ticket?: string;
   exePath: string;
   runAs?: string;
-  noLogEnabled: string;
+  noLogEnabled?: string;
+  roguesUsername?: string;
+  roguesPassword?: string;
+  customArgs?: string[];
 }
 
 /**

@@ -21,8 +21,34 @@ import type { Branches, PlayerData } from 'renderer/lib/Evos';
 import { isValidExePath } from 'renderer/lib/Error';
 import EvosStore from 'renderer/lib/EvosStore';
 import useWindowDimensions from 'renderer/lib/useWindowDimensions';
-import createNavigationPages from './navigationConfig';
-import { withElectron } from 'renderer/utils/electronUtils';
+import createNavigationPages, {
+  GAME_HOME_ROUTES,
+  SHARED_ROUTES,
+} from './navigationConfig';
+import { getPlatform, withElectron } from 'renderer/utils/electronUtils';
+import type { GameId } from 'renderer/types/app.types';
+
+/**
+ * Splits a raw CLI argument string into an array of arguments, preserving quoted tokens.
+ */
+export function parseCustomLaunchArgs(rawArgs: string): string[] {
+  if (!rawArgs || !rawArgs.trim()) return [];
+  const matches = rawArgs.match(/(?:[^\s"]+|"[^"]*")+/g);
+  if (!matches) return [];
+  return matches.map((token) => token.replace(/^"(.*)"$/, '$1'));
+}
+
+/**
+ * Validates whether an Atlas Rogues executable path looks usable.
+ */
+export function isValidRoguesExePath(filePath: string): boolean {
+  const trimmed = (filePath || '').trim();
+  if (!trimmed) return false;
+  if (getPlatform() === 'linux') {
+    return trimmed.startsWith('/') || trimmed.startsWith('~');
+  }
+  return /\.exe$/i.test(trimmed);
+}
 
 /**
  * Custom hook for navbar functionality and state management
@@ -83,7 +109,26 @@ export default function useNavbar() {
     runAs,
     setNoBranchDownload,
     hideChat,
+    activeGame,
+    setActiveGame,
+    roguesExePath,
+    roguesServerIp,
+    roguesUsername,
+    roguesPassword,
+    roguesLaunchArgs,
+    roguesRunAs,
   } = evosStore;
+
+  // Redirect root route to Atlas Rogues overview (or login if logged out) when Atlas Rogues is active
+  useEffect(() => {
+    if (activeGame === 'atlas-rogues' && location.pathname === '/') {
+      const loggedIn =
+        activeUser !== null &&
+        Object.keys(activeUser).length !== 0 &&
+        activeUser.token !== '';
+      navigate(loggedIn ? '/rogues' : '/login', { replace: true });
+    }
+  }, [location.pathname, activeGame, activeUser, navigate]);
 
   // Check developer status when active user changes
   useEffect(() => {
@@ -107,10 +152,14 @@ export default function useNavbar() {
     checkDeveloperStatus();
   }, [activeUser?.handle]);
 
-  // Fetch player data for authenticated users
+  // Fetch player data for authenticated users (Atlas Reactor only)
   useEffect(() => {
     const fetchPlayerData = async () => {
-      if (!activeUser?.token || authenticatedUsers.length === 0) {
+      if (
+        activeGame !== 'atlas-reactor' ||
+        !activeUser?.token ||
+        authenticatedUsers.length === 0
+      ) {
         setPlayerInfoMap({});
         return;
       }
@@ -144,7 +193,7 @@ export default function useNavbar() {
     };
 
     fetchPlayerData();
-  }, [activeUser?.token, authenticatedUsers]);
+  }, [activeGame, activeUser?.token, authenticatedUsers]);
 
   // Listen for game state changes from main process
   useEffect(() => {
@@ -176,8 +225,35 @@ export default function useNavbar() {
   }, []);
 
   // Memoized values
-  const pages = createNavigationPages(t, isDev, hideChat);
+  const pages = createNavigationPages(t, isDev, hideChat, activeGame);
   const drawerWidth = width !== null && width < 916 ? 60 : 240;
+
+  // Handler for switching between games in the left rail
+  const handleSelectGame = useCallback(
+    (game: GameId) => {
+      if (isDownloading || game === activeGame) return;
+      setActiveGame(game);
+      if (!SHARED_ROUTES.includes(location.pathname)) {
+        const loggedIn =
+          activeUser !== null &&
+          Object.keys(activeUser).length !== 0 &&
+          activeUser.token !== '';
+        if (game === 'atlas-rogues' && !loggedIn) {
+          navigate('/login');
+        } else {
+          navigate(GAME_HOME_ROUTES[game]);
+        }
+      }
+    },
+    [
+      activeGame,
+      activeUser,
+      isDownloading,
+      location.pathname,
+      navigate,
+      setActiveGame,
+    ],
+  );
 
   // Handlers
   const handleChangeBranch = useCallback(
@@ -260,18 +336,64 @@ export default function useNavbar() {
     );
   }, [activeUser]);
 
-  // Handler for switching users
+  // Handler for switching users (Atlas Reactor UserAccountSelector)
   const handleSwitchUser = useCallback(
     (event: React.MouseEvent<HTMLElement>) => {
       const user = event.currentTarget.innerText.split('#')[0];
       switchUser(user);
-      navigate('/');
+      navigate(GAME_HOME_ROUTES[activeGame]);
     },
-    [switchUser, navigate],
+    [activeGame, switchUser, navigate],
   );
 
-  // Handler for launching or killing the game
+  // Handler for switching users directly by username (Atlas Rogues SimpleUserBadge)
+  const handleSwitchUserByName = useCallback(
+    (username: string) => {
+      switchUser(username);
+    },
+    [switchUser],
+  );
+
+  // Handler for launching or killing the active game
   const handleLaunchGameClick = useCallback(() => {
+    if (activeGame === 'atlas-rogues') {
+      if (
+        !isValidRoguesExePath(roguesExePath) ||
+        !activeUser ||
+        activeUser.token === ''
+      ) {
+        return;
+      }
+
+      const userName = activeUser.user;
+      const gameKey = `atlas-rogues:${userName}`;
+      const isGameActive = activeGames[gameKey];
+
+      if (isGameActive) {
+        withElectron((electron) => {
+          electron.ipcRenderer.sendMessage('close-game', gameKey);
+        });
+      } else {
+        setActiveGames((prev) => ({ ...prev, [gameKey]: true }));
+        const customArgs = parseCustomLaunchArgs(roguesLaunchArgs);
+        withElectron((electron) => {
+          electron.ipcRenderer.sendMessage('launch-game', {
+            launchOptions: {
+              gameId: 'atlas-rogues',
+              exePath: roguesExePath,
+              ip: roguesServerIp,
+              name: userName,
+              runAs: roguesRunAs,
+              roguesUsername,
+              roguesPassword,
+              customArgs,
+            },
+          });
+        });
+      }
+      return;
+    }
+
     if (!exePath.endsWith('AtlasReactor.exe') || !activeUser) return;
 
     const userName = activeUser.user;
@@ -295,6 +417,7 @@ export default function useNavbar() {
             withElectron((electron) => {
               electron.ipcRenderer.sendMessage('launch-game', {
                 launchOptions: {
+                  gameId: 'atlas-reactor',
                   exePath,
                   ip: evosStore.ip,
                   port: evosStore.gamePort,
@@ -317,6 +440,7 @@ export default function useNavbar() {
         withElectron((electron) => {
           electron.ipcRenderer.sendMessage('launch-game', {
             launchOptions: {
+              gameId: 'atlas-reactor',
               exePath,
               ip: evosStore.ip,
               port: evosStore.gamePort,
@@ -330,6 +454,13 @@ export default function useNavbar() {
       }
     }
   }, [
+    activeGame,
+    roguesExePath,
+    roguesServerIp,
+    roguesUsername,
+    roguesPassword,
+    roguesLaunchArgs,
+    roguesRunAs,
     exePath,
     activeUser,
     ticketEnabled,
@@ -348,7 +479,25 @@ export default function useNavbar() {
   }, []);
 
   // Computed values
+  const isValidExe =
+    activeGame === 'atlas-rogues'
+      ? isValidRoguesExePath(roguesExePath)
+      : isValidExePath(exePath);
+
   const tooltipTitle = (() => {
+    if (activeGame === 'atlas-rogues') {
+      if (isValidRoguesExePath(roguesExePath)) {
+        const gameKey = `atlas-rogues:${activeUser?.user || 'player'}`;
+        return activeGames[gameKey]
+          ? t('rogues.kill', 'Kill Atlas Rogues')
+          : t('rogues.play', 'Play Atlas Rogues');
+      }
+      return t(
+        'rogues.errorExe',
+        'Select your Atlas Rogues executable in Settings first',
+      );
+    }
+
     if (exePath.endsWith('AtlasReactor.exe')) {
       if (activeGames[activeUser?.user as string]) {
         return `${t('game.kill')} ${activeUser?.handle}`;
@@ -375,7 +524,9 @@ export default function useNavbar() {
     drawerWidth,
     tooltipTitle,
     // Store values
+    activeGame,
     exePath,
+    roguesExePath,
     ticketEnabled,
     activeUser,
     authenticatedUsers,
@@ -386,6 +537,7 @@ export default function useNavbar() {
     locked,
     oldBranch,
     // Handlers
+    handleSelectGame,
     handleChangeBranch,
     handleDirectBranchChange,
     handleLogOut,
@@ -393,9 +545,10 @@ export default function useNavbar() {
     handleAddUser,
     isAuthenticated,
     handleSwitchUser,
+    handleSwitchUserByName,
     handleLaunchGameClick,
     handleCancelDownloadBranch,
     // Computed
-    isValidExe: isValidExePath(exePath),
+    isValidExe,
   };
 }

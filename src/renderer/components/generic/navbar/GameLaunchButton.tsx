@@ -11,8 +11,11 @@ import { Button, Typography, Tooltip, Box } from '@mui/material';
 import SportsEsportsIcon from '@mui/icons-material/SportsEsports';
 import { useTranslation } from 'react-i18next';
 import type { AuthUser } from 'renderer/lib/EvosStore';
+import type { GameId } from 'renderer/types/app.types';
 
 interface GameLaunchButtonProps {
+  /** Active game workspace */
+  activeGame: GameId;
   /** Whether user is authenticated */
   isAuthenticated: boolean;
   /** Whether downloads are in progress */
@@ -29,8 +32,8 @@ interface GameLaunchButtonProps {
   tooltipTitle: string;
   /** Whether exe path is valid */
   isValidExe: boolean;
-  /** Active games mapping by username */
-  activeGames: { [username: string]: boolean };
+  /** Active games mapping by process key */
+  activeGames: { [key: string]: boolean };
   /** Currently active user */
   activeUser: AuthUser | null;
   /** Handler for launch button click */
@@ -39,12 +42,13 @@ interface GameLaunchButtonProps {
 
 /**
  * Game launch button component that handles game launching and termination.
- * Shows appropriate state based on game status and user permissions.
+ * Supports both Atlas Reactor and Atlas Rogues workspaces.
  *
  * @param {GameLaunchButtonProps} props - Component props
  * @returns {React.ReactElement | null} Game launch button or null if conditions not met
  */
 export default function GameLaunchButton({
+  activeGame,
   isAuthenticated,
   isDownloading,
   isPatching,
@@ -59,11 +63,19 @@ export default function GameLaunchButton({
 }: GameLaunchButtonProps): React.ReactElement | null {
   const { t } = useTranslation();
 
-  // Check if there's an active game
-  const hasActiveGame = activeGames[activeUser?.user as string];
+  const isRogues = activeGame === 'atlas-rogues';
+  const processKey = isRogues
+    ? `atlas-rogues:${activeUser?.user || 'player'}`
+    : (activeUser?.user as string);
 
-  // Only show if user is authenticated and conditions are met
-  if (
+  // Check if there's an active game for this workspace
+  const hasActiveGame = Boolean(activeGames[processKey]);
+
+  if (isRogues) {
+    if (!isAuthenticated || isDownloading) {
+      return null;
+    }
+  } else if (
     !isAuthenticated ||
     isDownloading ||
     isPatching ||
@@ -72,6 +84,46 @@ export default function GameLaunchButton({
     branch === 'Original'
   ) {
     return null;
+  }
+
+  let buttonLabel = '';
+  if (isRogues) {
+    buttonLabel = hasActiveGame
+      ? t('rogues.kill', 'Kill Atlas Rogues')
+      : t('rogues.play', 'Play Atlas Rogues');
+  } else {
+    buttonLabel = hasActiveGame
+      ? `${t('game.kill')} ${activeUser?.user}`
+      : `${t('game.play')} ${activeUser?.user}`;
+  }
+
+  let buttonGradient =
+    'linear-gradient(135deg, rgba(76, 175, 80, 0.9) 0%, rgba(56, 142, 60, 0.9) 100%)';
+  let buttonHoverGradient =
+    'linear-gradient(135deg, rgba(76, 175, 80, 1) 0%, rgba(56, 142, 60, 1) 100%)';
+  let buttonBorder = '1px solid rgba(76, 175, 80, 0.3)';
+  let buttonHoverBorder = '1px solid rgba(76, 175, 80, 0.5)';
+  let buttonShadow = '0 4px 16px rgba(76, 175, 80, 0.3)';
+  let buttonHoverShadow = '0 8px 24px rgba(76, 175, 80, 0.5)';
+
+  if (hasActiveGame) {
+    buttonGradient =
+      'linear-gradient(135deg, rgba(244, 67, 54, 0.9) 0%, rgba(211, 47, 47, 0.9) 100%)';
+    buttonHoverGradient =
+      'linear-gradient(135deg, rgba(244, 67, 54, 1) 0%, rgba(211, 47, 47, 1) 100%)';
+    buttonBorder = '1px solid rgba(244, 67, 54, 0.3)';
+    buttonHoverBorder = '1px solid rgba(244, 67, 54, 0.5)';
+    buttonShadow = '0 4px 16px rgba(244, 67, 54, 0.3)';
+    buttonHoverShadow = '0 8px 24px rgba(244, 67, 54, 0.5)';
+  } else if (isRogues) {
+    buttonGradient =
+      'linear-gradient(135deg, rgba(230, 81, 0, 0.92) 0%, rgba(255, 152, 0, 0.92) 100%)';
+    buttonHoverGradient =
+      'linear-gradient(135deg, rgba(230, 81, 0, 1) 0%, rgba(255, 152, 0, 1) 100%)';
+    buttonBorder = '1px solid rgba(255, 152, 0, 0.35)';
+    buttonHoverBorder = '1px solid rgba(255, 152, 0, 0.6)';
+    buttonShadow = '0 4px 16px rgba(255, 111, 0, 0.35)';
+    buttonHoverShadow = '0 8px 24px rgba(255, 111, 0, 0.55)';
   }
 
   return (
@@ -107,16 +159,10 @@ export default function GameLaunchButton({
               height: '52px',
               minWidth: '180px',
               borderRadius: '12px',
-              background: hasActiveGame
-                ? 'linear-gradient(135deg, rgba(244, 67, 54, 0.9) 0%, rgba(211, 47, 47, 0.9) 100%)'
-                : 'linear-gradient(135deg, rgba(76, 175, 80, 0.9) 0%, rgba(56, 142, 60, 0.9) 100%)',
+              background: buttonGradient,
               backdropFilter: 'blur(10px)',
-              border: hasActiveGame
-                ? '1px solid rgba(244, 67, 54, 0.3)'
-                : '1px solid rgba(76, 175, 80, 0.3)',
-              boxShadow: hasActiveGame
-                ? '0 4px 16px rgba(244, 67, 54, 0.3)'
-                : '0 4px 16px rgba(76, 175, 80, 0.3)',
+              border: buttonBorder,
+              boxShadow: buttonShadow,
               transition: 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)',
               position: 'relative',
               overflow: 'hidden',
@@ -133,15 +179,9 @@ export default function GameLaunchButton({
               },
               '&:hover': {
                 transform: 'translateY(-2px) scale(1.02)',
-                boxShadow: hasActiveGame
-                  ? '0 8px 24px rgba(244, 67, 54, 0.5)'
-                  : '0 8px 24px rgba(76, 175, 80, 0.5)',
-                background: hasActiveGame
-                  ? 'linear-gradient(135deg, rgba(244, 67, 54, 1) 0%, rgba(211, 47, 47, 1) 100%)'
-                  : 'linear-gradient(135deg, rgba(76, 175, 80, 1) 0%, rgba(56, 142, 60, 1) 100%)',
-                border: hasActiveGame
-                  ? '1px solid rgba(244, 67, 54, 0.5)'
-                  : '1px solid rgba(76, 175, 80, 0.5)',
+                boxShadow: buttonHoverShadow,
+                background: buttonHoverGradient,
+                border: buttonHoverBorder,
               },
               '&:hover::before': {
                 left: '100%',
@@ -156,7 +196,9 @@ export default function GameLaunchButton({
               },
             }}
             disabled={
-              !isValidExe || isDownloading || isPatching || accountLocked
+              !isValidExe ||
+              isDownloading ||
+              (!isRogues && (isPatching || accountLocked))
             }
             onClick={onLaunchClick}
           >
@@ -181,9 +223,7 @@ export default function GameLaunchButton({
                 mb: 0,
               }}
             >
-              {activeGames[activeUser?.user as string]
-                ? `${t('game.kill')} ${activeUser?.user}`
-                : `${t('game.play')} ${activeUser?.user}`}
+              {buttonLabel}
             </Typography>
           </Button>
         </span>

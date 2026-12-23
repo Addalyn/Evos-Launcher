@@ -28,6 +28,8 @@ import SportsEsportsIcon from '@mui/icons-material/SportsEsports';
 // Import smaller components
 import useNavbar from './navbar/useNavbar';
 import UserAccountSelector from './navbar/UserAccountSelector';
+import SimpleUserBadge from './navbar/SimpleUserBadge';
+import GameRail, { GAME_RAIL_WIDTH } from './navbar/GameRail';
 import NavigationDrawer from './navbar/NavigationDrawer';
 import GameLaunchButton from './navbar/GameLaunchButton';
 import ErrorDialog from './ErrorDialog';
@@ -67,6 +69,7 @@ export default function NavBar(): ReactElement {
     drawerWidth,
     tooltipTitle,
     // Store values
+    activeGame,
     exePath,
     activeUser,
     authenticatedUsers,
@@ -75,6 +78,7 @@ export default function NavBar(): ReactElement {
     branch,
     locked,
     // Handlers
+    handleSelectGame,
     handleChangeBranch,
     handleDirectBranchChange,
     handleLogOut,
@@ -82,10 +86,13 @@ export default function NavBar(): ReactElement {
     handleAddUser,
     isAuthenticated,
     handleSwitchUser,
+    handleSwitchUserByName,
     handleLaunchGameClick,
     // Computed
     isValidExe,
   } = useNavbar();
+
+  const isRogues = activeGame === 'atlas-rogues';
 
   return (
     <>
@@ -110,8 +117,9 @@ export default function NavBar(): ReactElement {
         />
       )}
 
-      {/* Unsupported Branch Dialog */}
-      {isElectronApp() &&
+      {/* Unsupported Branch Dialog (Atlas Reactor only) */}
+      {!isRogues &&
+        isElectronApp() &&
         branch === 'Original' &&
         location.pathname !== '/settings' && (
           <BaseDialog
@@ -227,53 +235,123 @@ export default function NavBar(): ReactElement {
           sx={{ '-webkit-app-region': 'drag', minWidth: '100%' }}
         >
           <Toolbar disableGutters sx={{ minHeight: '72px', px: 2 }}>
-            {/* Logo - Desktop */}
-            <Avatar
-              alt="logo"
-              variant="square"
-              src={logo()}
-              sx={{
-                flexShrink: 1,
-                width: 255,
-                height: 40,
-                display: { xs: 'none', md: 'flex' },
-                transition: 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)',
-                filter: 'drop-shadow(0 2px 8px rgba(0, 0, 0, 0.3))',
-                '&:hover': {
-                  transform: 'scale(1.02)',
-                  filter: 'drop-shadow(0 4px 12px rgba(25, 118, 210, 0.4))',
-                },
-              }}
-            />
-
-            {/* Logo - Mobile */}
-            <Box
-              sx={{
-                flexGrow: 1,
-                justifyContent: 'flex-start',
-              }}
-            >
-              <Avatar
-                alt="logo"
-                variant="square"
-                src={logoSmall()}
+            {/* Game Branding - Desktop & Mobile */}
+            {isRogues ? (
+              <Box
                 sx={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: 1.5,
                   flexShrink: 1,
-                  width: 40,
-                  height: 40,
-                  display: { xs: 'flex', md: 'none' },
-                  transition: 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)',
-                  filter: 'drop-shadow(0 2px 8px rgba(0, 0, 0, 0.3))',
-                  '&:hover': {
-                    transform: 'scale(1.05) rotate(5deg)',
-                    filter: 'drop-shadow(0 4px 12px rgba(25, 118, 210, 0.4))',
-                  },
                 }}
-              />
-            </Box>
+              >
+                <Box
+                  sx={{
+                    width: 40,
+                    height: 40,
+                    borderRadius: '10px',
+                    background:
+                      'linear-gradient(135deg, #bf360c 0%, #ff8f00 100%)',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    boxShadow: '0 4px 14px rgba(255, 111, 0, 0.45)',
+                    border: '1px solid rgba(255, 183, 77, 0.4)',
+                  }}
+                >
+                  <Typography
+                    sx={{
+                      fontWeight: 900,
+                      fontSize: '1rem',
+                      letterSpacing: '0.5px',
+                      color: '#ffffff',
+                    }}
+                  >
+                    AR
+                  </Typography>
+                </Box>
+                <Box sx={{ display: { xs: 'none', md: 'block' } }}>
+                  <Typography
+                    variant="h6"
+                    sx={{
+                      fontWeight: 800,
+                      letterSpacing: '1.5px',
+                      lineHeight: 1.1,
+                      background:
+                        'linear-gradient(135deg, #ffb74d 0%, #ff7043 100%)',
+                      WebkitBackgroundClip: 'text',
+                      WebkitTextFillColor: 'transparent',
+                      backgroundClip: 'text',
+                    }}
+                  >
+                    ATLAS ROGUES
+                  </Typography>
+                  <Typography
+                    variant="caption"
+                    sx={{
+                      color: 'rgba(255, 255, 255, 0.55)',
+                      letterSpacing: '0.8px',
+                      display: 'block',
+                      lineHeight: 1.1,
+                    }}
+                  >
+                    {t('games.evosLauncher', 'EVOS LAUNCHER')}
+                  </Typography>
+                </Box>
+              </Box>
+            ) : (
+              <>
+                {/* Logo - Desktop */}
+                <Avatar
+                  alt="logo"
+                  variant="square"
+                  src={logo()}
+                  sx={{
+                    flexShrink: 1,
+                    width: 255,
+                    height: 40,
+                    display: { xs: 'none', md: 'flex' },
+                    transition: 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)',
+                    filter: 'drop-shadow(0 2px 8px rgba(0, 0, 0, 0.3))',
+                    '&:hover': {
+                      transform: 'scale(1.02)',
+                      filter: 'drop-shadow(0 4px 12px rgba(25, 118, 210, 0.4))',
+                    },
+                  }}
+                />
+
+                {/* Logo - Mobile */}
+                <Box
+                  sx={{
+                    flexGrow: 1,
+                    justifyContent: 'flex-start',
+                  }}
+                >
+                  <Avatar
+                    alt="logo"
+                    variant="square"
+                    src={logoSmall()}
+                    sx={{
+                      flexShrink: 1,
+                      width: 40,
+                      height: 40,
+                      display: { xs: 'flex', md: 'none' },
+                      transition: 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)',
+                      filter: 'drop-shadow(0 2px 8px rgba(0, 0, 0, 0.3))',
+                      '&:hover': {
+                        transform: 'scale(1.05) rotate(5deg)',
+                        filter:
+                          'drop-shadow(0 4px 12px rgba(25, 118, 210, 0.4))',
+                      },
+                    }}
+                  />
+                </Box>
+              </>
+            )}
 
             {/* Game Launch Button */}
             <GameLaunchButton
+              activeGame={activeGame}
               isAuthenticated={isAuthenticated()}
               isDownloading={isDownloading}
               isPatching={isPatching}
@@ -344,15 +422,26 @@ export default function NavBar(): ReactElement {
                     },
                   }}
                 >
-                  <UserAccountSelector
-                    activeUser={activeUser}
-                    authenticatedUsers={authenticatedUsers}
-                    playerInfoMap={playerInfoMap}
-                    isDownloading={isDownloading}
-                    onSwitchUser={handleSwitchUser}
-                    onAddUser={handleAddUser}
-                    onLogout={handleLogOut}
-                  />
+                  {isRogues ? (
+                    <SimpleUserBadge
+                      activeUser={activeUser}
+                      authenticatedUsers={authenticatedUsers}
+                      isDownloading={isDownloading}
+                      onSwitchUserByName={handleSwitchUserByName}
+                      onAddUser={handleAddUser}
+                      onLogout={handleLogOut}
+                    />
+                  ) : (
+                    <UserAccountSelector
+                      activeUser={activeUser}
+                      authenticatedUsers={authenticatedUsers}
+                      playerInfoMap={playerInfoMap}
+                      isDownloading={isDownloading}
+                      onSwitchUser={handleSwitchUser}
+                      onAddUser={handleAddUser}
+                      onLogout={handleLogOut}
+                    />
+                  )}
                 </Box>
               )}
 
@@ -403,10 +492,18 @@ export default function NavBar(): ReactElement {
         </Container>
       </AppBar>
 
-      {/* Navigation Drawer */}
+      {/* Far-Left Game Switcher Rail */}
+      <GameRail
+        activeGame={activeGame}
+        isDownloading={isDownloading}
+        onSelectGame={handleSelectGame}
+      />
 
+      {/* Navigation Drawer */}
       <NavigationDrawer
         drawerWidth={drawerWidth}
+        railWidth={GAME_RAIL_WIDTH}
+        activeGame={activeGame}
         pages={pages}
         branchesData={branchesData}
         branch={branch}

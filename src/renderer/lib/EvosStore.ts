@@ -7,6 +7,7 @@
  */
 
 import { create } from 'zustand';
+import type { GameId } from '../types/app.types';
 /* eslint-disable no-console */
 
 /**
@@ -215,6 +216,22 @@ export interface EvosStoreState {
   setBlockedPlayers: (players: string[]) => Promise<void>;
   addBlockedPlayer: (player: string) => Promise<void>;
   removeBlockedPlayer: (player: string) => Promise<void>;
+  activeGame: GameId;
+  setActiveGame: (game: GameId) => Promise<void>;
+  roguesExePath: string;
+  setRoguesExePath: (exePath: string) => Promise<void>;
+  roguesServerIp: string;
+  setRoguesServerIp: (serverIp: string) => Promise<void>;
+  roguesUsername: string;
+  setRoguesUsername: (username: string) => Promise<void>;
+  roguesPassword: string;
+  setRoguesPassword: (password: string) => Promise<void>;
+  roguesLaunchArgs: string;
+  setRoguesLaunchArgs: (launchArgs: string) => Promise<void>;
+  roguesRunAs: string;
+  setRoguesRunAs: (runAs: string) => Promise<void>;
+  roguesLogsPath: string;
+  setRoguesLogsPath: (logsPath: string) => Promise<void>;
 }
 
 const EvosStore = create<EvosStoreState>((set, get) => ({
@@ -258,6 +275,14 @@ const EvosStore = create<EvosStoreState>((set, get) => ({
   closeToTray: 'false',
   minimizeToTrayGeneral: 'false',
   hideReadyCheckBar: 'false',
+  activeGame: 'atlas-reactor',
+  roguesExePath: '',
+  roguesServerIp: 'rouges.evos.live:6051',
+  roguesUsername: '',
+  roguesPassword: '',
+  roguesLaunchArgs: '',
+  roguesRunAs: 'wine',
+  roguesLogsPath: '',
 
   setStats: async (stats: string) => {
     set({ stats });
@@ -408,6 +433,14 @@ const EvosStore = create<EvosStoreState>((set, get) => ({
       closeToTray,
       minimizeToTrayGeneral,
       hideReadyCheckBar,
+      activeGame,
+      roguesExePath,
+      roguesServerIp,
+      roguesUsername,
+      roguesPassword,
+      roguesLaunchArgs,
+      roguesRunAs,
+      roguesLogsPath,
     ] = await Promise.all([
       get().getFromStorage('mode') as string,
       get().getFromStorage('authenticatedUsers') as AuthUser[],
@@ -442,6 +475,14 @@ const EvosStore = create<EvosStoreState>((set, get) => ({
       get().getFromStorage('closeToTray') as string,
       get().getFromStorage('minimizeToTrayGeneral') as string,
       get().getFromStorage('hideReadyCheckBar') as string,
+      get().getFromStorage('activeGame') as GameId,
+      get().getFromStorage('roguesExePath') as string,
+      get().getFromStorage('roguesServerIp') as string,
+      get().getFromStorage('roguesUsername') as string,
+      get().getFromStorage('roguesPassword') as string,
+      get().getFromStorage('roguesLaunchArgs') as string,
+      get().getFromStorage('roguesRunAs') as string,
+      get().getFromStorage('roguesLogsPath') as string,
     ]);
 
     let users: AuthUser[] = [];
@@ -508,6 +549,18 @@ const EvosStore = create<EvosStoreState>((set, get) => ({
       closeToTray: closeToTray || 'false',
       minimizeToTrayGeneral: minimizeToTrayGeneral || 'false',
       hideReadyCheckBar: hideReadyCheckBar || 'false',
+      activeGame:
+        activeGame === 'atlas-rogues' ? 'atlas-rogues' : 'atlas-reactor',
+      roguesExePath: roguesExePath || '',
+      roguesServerIp:
+        roguesServerIp !== null && roguesServerIp !== undefined
+          ? roguesServerIp
+          : 'rouges.evos.live:6051',
+      roguesUsername: roguesUsername || '',
+      roguesPassword: roguesPassword || '',
+      roguesLaunchArgs: roguesLaunchArgs || '',
+      roguesRunAs: roguesRunAs || 'wine',
+      roguesLogsPath: roguesLogsPath || '',
     });
     get().switchUser(activeUser?.user || users[0]?.user || '');
   },
@@ -765,6 +818,46 @@ const EvosStore = create<EvosStoreState>((set, get) => ({
     const updatedPlayers = currentPlayers.filter((p) => p !== player);
     set({ blockedPlayers: updatedPlayers });
     await get().setToStorage('blockedPlayers', updatedPlayers);
+  },
+
+  setActiveGame: async (activeGame: GameId) => {
+    set({ activeGame });
+    await get().setToStorage('activeGame', activeGame);
+  },
+
+  setRoguesExePath: async (roguesExePath: string) => {
+    set({ roguesExePath });
+    await get().setToStorage('roguesExePath', roguesExePath);
+  },
+
+  setRoguesServerIp: async (roguesServerIp: string) => {
+    set({ roguesServerIp });
+    await get().setToStorage('roguesServerIp', roguesServerIp);
+  },
+
+  setRoguesUsername: async (roguesUsername: string) => {
+    set({ roguesUsername });
+    await get().setToStorage('roguesUsername', roguesUsername);
+  },
+
+  setRoguesPassword: async (roguesPassword: string) => {
+    set({ roguesPassword });
+    await get().setToStorage('roguesPassword', roguesPassword);
+  },
+
+  setRoguesLaunchArgs: async (roguesLaunchArgs: string) => {
+    set({ roguesLaunchArgs });
+    await get().setToStorage('roguesLaunchArgs', roguesLaunchArgs);
+  },
+
+  setRoguesRunAs: async (roguesRunAs: string) => {
+    set({ roguesRunAs });
+    await get().setToStorage('roguesRunAs', roguesRunAs);
+  },
+
+  setRoguesLogsPath: async (roguesLogsPath: string) => {
+    set({ roguesLogsPath });
+    await get().setToStorage('roguesLogsPath', roguesLogsPath);
   },
 }));
 

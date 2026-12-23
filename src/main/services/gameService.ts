@@ -57,6 +57,44 @@ function createFolderIfNotExists(folderPath: string): void {
 }
 
 /**
+ * Ensures the Atlas Rogues local config file exists one folder up from the executable
+ * inside `Config/AtlasRoguesConfig.local.json`. Only creates the file if it does not exist.
+ *
+ * @param exePath - Full path to the Atlas Rogues executable
+ */
+function ensureRoguesLocalConfig(exePath: string): void {
+  try {
+    const configFolderPath = path.join(
+      path.dirname(path.dirname(exePath)),
+      'Config',
+    );
+    createFolderIfNotExists(configFolderPath);
+
+    const localConfigPath = path.join(
+      configFolderPath,
+      'AtlasRoguesConfig.local.json',
+    );
+
+    if (!fs.existsSync(localConfigPath)) {
+      const defaultRoguesLocalConfig = {
+        PlatformConfig: {
+          AllowRequestTickets: true,
+          AllowFakeTickets: true,
+        },
+      };
+      fs.writeFileSync(
+        localConfigPath,
+        `${JSON.stringify(defaultRoguesLocalConfig, null, 2)}\n`,
+        'utf-8',
+      );
+      log.info(`Created Atlas Rogues local config: ${localConfigPath}`);
+    }
+  } catch (error) {
+    log.error('Failed to ensure AtlasRoguesConfig.local.json:', error);
+  }
+}
+
+/**
  * Applies or disables the "All Chat" feature in Atlas Reactor by modifying Windows registry.
  * This setting only works on Windows and may not take effect on the first game launch.
  *
@@ -126,7 +164,14 @@ export function launchGame(
   onGameExit?: (playerName: string) => void,
   onGameStart?: (playerName: string) => void,
 ): ChildProcess {
-  applyAllChat(enableAllChat);
+  const isRogues = launchOptions.gameId === 'atlas-rogues';
+  const gameKey = isRogues
+    ? `atlas-rogues:${launchOptions.name}`
+    : launchOptions.name;
+
+  if (!isRogues) {
+    applyAllChat(enableAllChat);
+  }
 
   // Validate executable exists
   if (!fs.existsSync(launchOptions.exePath)) {
@@ -140,6 +185,7 @@ export function launchGame(
 
   // eslint-disable-next-line no-console
   console.log('Launching game with options:', {
+    gameId: launchOptions.gameId || 'atlas-reactor',
     exePath: launchOptions.exePath,
     ip: launchOptions.ip,
     port: launchOptions.port,
@@ -147,12 +193,47 @@ export function launchGame(
     hasTicket: !!launchOptions.ticket,
     hasConfig: !!launchOptions.config,
     noLogEnabled: launchOptions.noLogEnabled,
-    selectedArguments,
+    hasRoguesUsername: Boolean(launchOptions.roguesUsername),
+    hasRoguesPassword: Boolean(launchOptions.roguesPassword),
+    customArgs: launchOptions.customArgs,
+    selectedArguments: isRogues ? undefined : selectedArguments,
   });
 
   let args: string[];
 
-  if (launchOptions.ticket) {
+  if (isRogues) {
+    ensureRoguesLocalConfig(launchOptions.exePath);
+
+    args = [];
+    const trimmedServer = (launchOptions.ip || '').trim();
+    if (trimmedServer) {
+      const [hostPart, portPart] = trimmedServer.split(':');
+      const host = (hostPart || '').trim();
+      const port = (
+        portPart || (launchOptions.port ? String(launchOptions.port) : '')
+      ).trim();
+      if (host) {
+        args.push('-s', host);
+      }
+      if (port) {
+        args.push('-o', `DirectoryServerPort=${port}`);
+      }
+    }
+
+    const roguesUser = (launchOptions.roguesUsername || '').trim();
+    if (roguesUser) {
+      args.push('-o', `PlatformUserName=${roguesUser}`);
+    }
+
+    const roguesPass = launchOptions.roguesPassword || '';
+    if (roguesPass) {
+      args.push('-o', `PlatformPassword=${roguesPass}`);
+    }
+
+    if (launchOptions.customArgs && launchOptions.customArgs.length > 0) {
+      args.push(...launchOptions.customArgs);
+    }
+  } else if (launchOptions.ticket) {
     // Write ticket to temporary file like in original implementation
     const { ticket } = launchOptions;
     const tempPath = app.getPath('temp');
@@ -201,15 +282,20 @@ export function launchGame(
     });
   }
 
-  // eslint-disable-next-line no-console
-  console.log('Game launch command:', launchOptions.exePath, args);
-
-  // Make sure we create a Log folder if it doesn't exist
-  const logFolderPath = path.join(
-    path.dirname(path.dirname(launchOptions.exePath)),
-    'Logs',
+  const sanitizedArgs = args.map((arg) =>
+    arg.startsWith('PlatformPassword=') ? 'PlatformPassword=***' : arg,
   );
-  createFolderIfNotExists(logFolderPath);
+  // eslint-disable-next-line no-console
+  console.log('Game launch command:', launchOptions.exePath, sanitizedArgs);
+
+  if (!isRogues) {
+    // Make sure we create a Log folder if it doesn't exist
+    const logFolderPath = path.join(
+      path.dirname(path.dirname(launchOptions.exePath)),
+      'Logs',
+    );
+    createFolderIfNotExists(logFolderPath);
+  }
 
   const isLinux = process.platform === 'linux';
   let { runAs } = launchOptions;
@@ -250,46 +336,43 @@ export function launchGame(
     log.error(`[Game STDERR] ${data.toString().trim()}`);
   });
 
-  games[launchOptions.name] = gameProcess;
+  games[gameKey] = gameProcess;
 
   // Notify that game has started (like in original implementation)
   if (onGameStart) {
-    onGameStart(launchOptions.name);
+    onGameStart(gameKey);
   }
 
   // Set up process exit listeners
   gameProcess.on('close', () => {
     // eslint-disable-next-line no-console
-    console.log(`Game process for ${launchOptions.name} closed`);
+    console.log(`Game process for ${gameKey} closed`);
 
     // Remove from active games registry
-    delete games[launchOptions.name];
+    delete games[gameKey];
 
     // Notify all renderer windows that game has closed
-    notifyRenderersGameStateChange(launchOptions.name, false);
+    notifyRenderersGameStateChange(gameKey, false);
 
     // Also call the exit callback if provided (for backward compatibility)
     if (onGameExit) {
-      onGameExit(launchOptions.name);
+      onGameExit(gameKey);
     }
   });
 
   gameProcess.on('error', (err) => {
     // eslint-disable-next-line no-console
-    console.error(
-      `Game process for ${launchOptions.name} encountered an error:`,
-      err,
-    );
+    console.error(`Game process for ${gameKey} encountered an error:`, err);
 
     // Remove from active games registry
-    delete games[launchOptions.name];
+    delete games[gameKey];
 
     // Notify all renderer windows that game has closed due to error
-    notifyRenderersGameStateChange(launchOptions.name, false);
+    notifyRenderersGameStateChange(gameKey, false);
 
     // Also call the exit callback if provided (for backward compatibility)
     if (onGameExit) {
-      onGameExit(launchOptions.name);
+      onGameExit(gameKey);
     }
   });
 

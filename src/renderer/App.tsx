@@ -59,7 +59,7 @@ function Page({
  * @returns {React.ReactElement} The wrapped page content
  */
 const createPage = (title: string, content: React.ReactNode) => {
-  return <Page title="Atlas Reactor">{content}</Page>;
+  return <Page title={title}>{content}</Page>;
 };
 
 /**
@@ -163,12 +163,16 @@ export default function App() {
             <Routes>
               {routeConfig.map((route) => {
                 const Layout = getLayout(route.layout);
+                const windowTitle =
+                  evosStore.activeGame === 'atlas-rogues'
+                    ? 'Atlas Rogues'
+                    : 'Atlas Reactor';
                 return (
                   <Route
                     key={route.path}
                     path={route.path}
                     element={createPage(
-                      route.title,
+                      windowTitle,
                       <Layout>{route.element}</Layout>,
                     )}
                   />
