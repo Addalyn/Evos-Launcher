@@ -141,8 +141,8 @@ const electronHandler = {
     getSelectedFolder() {
       return ipcRenderer.invoke('open-folder-dialog');
     },
-    downloadGame(downloadPath: string) {
-      ipcRenderer.invoke('download-game', downloadPath);
+    downloadGame(downloadPath: string, gameId?: string) {
+      ipcRenderer.invoke('download-game', downloadPath, gameId);
     },
     cancelDownloadGame() {
       ipcRenderer.invoke('cancel-download-game');

@@ -862,6 +862,14 @@
       "downloadManual": ".cer İndir",
       "requiredBanner": "Atlas Rogues için sunucu TLS sertifikasının (atlasrogues.cer) bilgisayarınızda bir kez güvenilir olarak eklenmesi gerekir.",
       "linuxNote": "Atlas Rogues için atlasrogues.cer dosyasının sistem/Wine sertifika deponuzda güvenilir olarak eklenmesi gerekir."
+    },
+    "download": {
+      "infoLine1": "Yeni bir kurulum için herhangi bir klasör seçin — bir 'AtlasRogues' klasörü oluşturulur ve tüm oyun dosyaları içine indirilir.",
+      "infoLine2": "Mevcut bir kurulumu onarmak için 'Win64' klasörünüzü doğrudan içeren klasörü (örneğin 'Live' klasörünüzü) seçin — aksi halde başlatıcı oyunu yeniden indirir.",
+      "infoLine3": "Tamamlandığında Atlas Rogues çalıştırılabilir dosya yolunuz otomatik olarak ayarlanacaktır.",
+      "placeholder": "Atlas Rogues indirme yolu",
+      "start": "Atlas Rogues İndir veya Onar",
+      "overallProgress": "Genel İlerleme"
     }
   }
 }

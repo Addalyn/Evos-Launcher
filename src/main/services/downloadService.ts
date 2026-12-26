@@ -10,6 +10,10 @@ import { Worker as NativeWorker } from 'worker_threads';
 import path from 'path';
 import { app, BrowserWindow } from 'electron';
 import { translate } from './translationService';
+import type { GameId } from '../types';
+
+export const ROGUES_MANIFEST_URL = 'http://rouges.evos.live/Live/manifest.txt';
+export const ROGUES_FILE_DIRECTORY = 'http://rouges.evos.live/Live';
 
 let worker: NativeWorker | null = null;
 
@@ -17,11 +21,13 @@ let worker: NativeWorker | null = null;
  * Starts the download process using a worker thread
  * @param downloadPath - The local directory path where files should be downloaded
  * @param mainWindow - The main Electron window for sending progress updates
+ * @param gameId - Target game to download ('atlas-reactor' or 'atlas-rogues')
  * @returns Promise that resolves when download initialization is complete
  */
 export async function startDownload(
   downloadPath: string,
   mainWindow: BrowserWindow | null,
+  gameId: GameId = 'atlas-reactor',
 ): Promise<void> {
   const workerPath = app.isPackaged
     ? path.join(
@@ -34,12 +40,23 @@ export async function startDownload(
       )
     : path.join(__dirname, '..', 'download', 'downloadWorker.js');
 
+  const isRogues = gameId === 'atlas-rogues';
+
   worker = new NativeWorker(workerPath, {
-    workerData: {
-      downloadPath,
-      globalDownloadFile: 'https://media.evos.live/getfileurls.json',
-      skipNewPath: false,
-    },
+    workerData: isRogues
+      ? {
+          downloadPath,
+          manifestUrl: ROGUES_MANIFEST_URL,
+          fileDirectory: ROGUES_FILE_DIRECTORY,
+          gameFolderName: 'AtlasRogues',
+          skipNewPath: false,
+        }
+      : {
+          downloadPath,
+          globalDownloadFile: 'https://media.evos.live/getfileurls.json',
+          gameFolderName: 'AtlasReactor',
+          skipNewPath: false,
+        },
   });
 
   worker.on('message', async (message) => {
@@ -59,6 +76,7 @@ export async function startDownload(
           );
           mainWindow?.webContents.send('download-progress-completed', {
             text: completeMessage,
+            downloadPath: message.downloadPath,
           });
         } else {
           const errorMessage = await translate('errorDownloading', mainWindow);

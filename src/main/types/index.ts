@@ -75,6 +75,7 @@ export interface Config {
   hideReadyCheckBar: string;
   selectedArguments?: Record<string, string | null>;
   roguesExePath?: string;
+  roguesFolderPath?: string;
   roguesServerIp?: string;
   roguesUsername?: string;
   roguesPassword?: string;

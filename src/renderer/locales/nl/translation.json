@@ -861,6 +861,14 @@
       "downloadManual": "Download .cer",
       "requiredBanner": "Voor Atlas Rogues moet het TLS-certificaat van de server (atlasrogues.cer) eenmalig worden vertrouwd op je pc.",
       "linuxNote": "Voor Atlas Rogues moet atlasrogues.cer worden vertrouwd in je systeem-/Wine-certificaatopslag."
+    },
+    "download": {
+      "infoLine1": "Selecteer voor een nieuwe installatie een willekeurige map — dit maakt een 'AtlasRogues'-map aan en downloadt alle spelbestanden daarin.",
+      "infoLine2": "Selecteer om een bestaande installatie te repareren de map die direct je 'Win64'-map bevat (bijvoorbeeld je 'Live'-map) — anders downloadt de launcher het spel opnieuw.",
+      "infoLine3": "Zodra dit klaar is, wordt het pad naar het Atlas Rogues-bestand automatisch ingesteld.",
+      "placeholder": "Atlas Rogues-downloadpad",
+      "start": "Atlas Rogues downloaden of repareren",
+      "overallProgress": "Totale Voortgang"
     }
   },
   "GroupChatRoom": "Groepschat"

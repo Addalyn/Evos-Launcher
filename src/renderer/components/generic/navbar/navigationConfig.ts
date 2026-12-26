@@ -92,6 +92,12 @@ const createRoguesNavigationPages = (
             icon: React.createElement(TextSnippet),
             authentication: false,
           },
+          {
+            title: t('menuOptions.download'),
+            href: '/rogues/download',
+            icon: React.createElement(Download),
+            authentication: true,
+          },
         ]
       : []),
     {
