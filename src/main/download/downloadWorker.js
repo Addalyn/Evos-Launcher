@@ -63,16 +63,19 @@ function download(url, location, oneTry, progressCallback) {
 
         https
           .get(url, (resp) => {
-            const size = Number(resp.headers['content-length']);
+            const size = Number(resp.headers['content-length']) || 0;
             let bytesDone = 0;
             let lastUpdate = 0;
-            const updateInterval = Math.ceil(size / 100);
+            const updateInterval = size > 0 ? Math.ceil(size / 100) : 1;
             progressCallback(0, 0);
 
             resp.on('data', (chunk) => {
               bytesDone += chunk.length;
               if (bytesDone - lastUpdate >= updateInterval) {
-                const percent = Math.floor((bytesDone / size) * 100);
+                const percent =
+                  size > 0
+                    ? Math.min(100, Math.floor((bytesDone / size) * 100))
+                    : 0;
                 if (progressCallback) {
                   progressCallback(bytesDone, percent);
                 }
@@ -83,7 +86,7 @@ function download(url, location, oneTry, progressCallback) {
             resp.pipe(target);
             target.on('finish', () => {
               target.close();
-              progressCallback(size, 100);
+              progressCallback(size || bytesDone, 100);
               resolve(location);
             });
           })
@@ -112,7 +115,11 @@ function download(url, location, oneTry, progressCallback) {
  */
 async function doDownloadFile(downloadPath, file, totalBytes, retryCount = 0) {
   try {
-    const fileUrl = `${downloadOptions.filedirectory}/${file}`;
+    const encodedFile = file
+      .split('/')
+      .map((segment) => encodeURIComponent(segment))
+      .join('/');
+    const fileUrl = `${downloadOptions.filedirectory}/${encodedFile}`;
     const filePath = path.join(downloadPath, file);
     const dirPath = path.dirname(filePath);
     await fs.promises.mkdir(dirPath, { recursive: true });
@@ -201,22 +208,27 @@ async function processBatch(downloadPath, lines, startIndex, batchSize) {
   // Create array of download promises for parallel processing
   const downloadPromises = [];
   for (let i = startIndex; i < endIndex; i += 1) {
-    const [rawFile, , totalBytesStr] = lines[i].split(':');
-    const file = rawFile.replace(/\\/g, '/');
-    const totalBytes = Number(totalBytesStr);
-
-    if (file === 'f') {
+    const trimmedLine = (lines[i] || '').trim();
+    if (!trimmedLine || trimmedLine === 'f') {
       downloadPromises.push(Promise.resolve(true));
     } else {
-      downloadPromises.push(
-        doDownloadFile(downloadPath, file, totalBytes).catch((error) => {
-          parentPort.postMessage({
-            type: 'error',
-            data: `Error downloading file ${file}: ${error.message}`,
-          });
-          return false;
-        }),
-      );
+      const [rawFile, , totalBytesStr] = trimmedLine.split(':');
+      const file = (rawFile || '').replace(/\\/g, '/');
+      const totalBytes = Number(totalBytesStr);
+
+      if (!file || file === 'f' || Number.isNaN(totalBytes)) {
+        downloadPromises.push(Promise.resolve(true));
+      } else {
+        downloadPromises.push(
+          doDownloadFile(downloadPath, file, totalBytes).catch((error) => {
+            parentPort.postMessage({
+              type: 'error',
+              data: `Error downloading file ${file}: ${error.message}`,
+            });
+            return false;
+          }),
+        );
+      }
     }
   }
 
@@ -310,7 +322,14 @@ async function getGlobalFileUrls(globalDownloadFile) {
  */
 async function runWorker() {
   try {
-    const { downloadPath, globalDownloadFile, skipNewPath } = workerData;
+    const {
+      downloadPath,
+      globalDownloadFile,
+      skipNewPath,
+      manifestUrl,
+      fileDirectory,
+      gameFolderName,
+    } = workerData;
     // Start heartbeat to show worker is alive
     heartbeatTimer = setInterval(() => {
       parentPort.postMessage({
@@ -319,16 +338,30 @@ async function runWorker() {
       });
     }, HEARTBEAT_INTERVAL_MS);
 
-    await getGlobalFileUrls(globalDownloadFile);
+    if (manifestUrl && fileDirectory) {
+      downloadOptions.manifest = manifestUrl;
+      downloadOptions.filedirectory = fileDirectory;
+    } else {
+      await getGlobalFileUrls(globalDownloadFile);
+    }
 
     const urlParts = downloadOptions.manifest.split('/');
     const fileName = urlParts[urlParts.length - 1];
 
-    const newDownloadPath = skipNewPath
+    const targetFolder = gameFolderName || 'AtlasReactor';
+    let newDownloadPath = skipNewPath
       ? downloadPath
-      : path.join(downloadPath, 'AtlasReactor');
+      : path.join(downloadPath, targetFolder);
 
-    if (!(await fs.pathExists(newDownloadPath)) && !skipNewPath) {
+    if (!skipNewPath && gameFolderName === 'AtlasRogues') {
+      const baseName = path.basename(downloadPath).toLowerCase();
+      const hasWin64 = await fs.pathExists(path.join(downloadPath, 'Win64'));
+      if (hasWin64 || baseName === 'live' || baseName === 'atlasrogues') {
+        newDownloadPath = downloadPath;
+      }
+    }
+
+    if (!(await fs.pathExists(newDownloadPath))) {
       await fs.promises.mkdir(newDownloadPath, {
         recursive: true,
       });
@@ -360,8 +393,11 @@ async function runWorker() {
         'utf-8',
       );
 
-      const lines = manifest.split('\n');
-      lines.shift(); // Remove header line
+      const lines = manifest
+        .split(/\r?\n/)
+        .slice(1)
+        .map((line) => line.trim())
+        .filter((line) => line !== '' && line !== 'f');
 
       // Use batch processing instead of sequential
       const success = await downloadFilesInBatches(newDownloadPath, lines);
@@ -372,7 +408,11 @@ async function runWorker() {
         heartbeatTimer = null;
       }
 
-      parentPort.postMessage({ type: 'result', data: success });
+      parentPort.postMessage({
+        type: 'result',
+        data: success,
+        downloadPath: newDownloadPath,
+      });
     }
   } catch (error) {
     // Clear heartbeat timer on error

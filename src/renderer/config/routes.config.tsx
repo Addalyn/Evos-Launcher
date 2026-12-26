@@ -32,6 +32,7 @@ import PreviousGamesPage from '../components/pages/PreviousGamesPage';
 
 import RegisterPage from '../components/pages/RegisterPage';
 import ReplaysPage from '../components/pages/ReplaysPage';
+import RoguesDownloadPage from '../components/pages/RoguesDownloadPage';
 import RoguesHomePage from '../components/pages/RoguesHomePage';
 import RoguesLogsPage from '../components/pages/RoguesLogsPage';
 import SettingsPage from '../components/pages/SettingsPage';
@@ -268,6 +269,13 @@ const allRoutes = [
     element: <RoguesLogsPage />,
     layout: 'standard',
     title: 'Atlas Rogues Logs',
+    electronOnly: true,
+  },
+  {
+    path: '/rogues/download',
+    element: <RoguesDownloadPage />,
+    layout: 'standard',
+    title: 'Atlas Rogues Download',
     electronOnly: true,
   },
 ];

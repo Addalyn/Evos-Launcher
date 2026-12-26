@@ -865,6 +865,14 @@
       "downloadManual": "下载 .cer",
       "requiredBanner": "游玩 Atlas Rogues 需要在您的电脑上信任一次服务器 TLS 证书（atlasrogues.cer）。",
       "linuxNote": "Atlas Rogues 需要在您的系统/Wine 证书存储中信任 atlasrogues.cer。"
+    },
+    "download": {
+      "infoLine1": "如需全新安装，请选择任意文件夹——启动器会在其中创建“AtlasRogues”文件夹并下载所有游戏文件。",
+      "infoLine2": "如需修复现有安装，请选择直接包含“Win64”文件夹的目录（例如您的“Live”文件夹）——否则启动器将重新下载整个游戏。",
+      "infoLine3": "完成后，系统将自动配置您的 Atlas Rogues 可执行文件路径。",
+      "placeholder": "Atlas Rogues 下载路径",
+      "start": "下载或修复 Atlas Rogues",
+      "overallProgress": "总体进度"
     }
   }
 }

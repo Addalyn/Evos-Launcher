@@ -862,6 +862,14 @@
       "downloadManual": "Scarica .cer",
       "requiredBanner": "Atlas Rogues richiede di autorizzare una volta il certificato TLS del server (atlasrogues.cer) sul tuo PC.",
       "linuxNote": "Atlas Rogues richiede di autorizzare atlasrogues.cer nell'archivio certificati di sistema/Wine."
+    },
+    "download": {
+      "infoLine1": "Per una nuova installazione, seleziona qualsiasi cartella — verrà creata una cartella 'AtlasRogues' con tutti i file di gioco al suo interno.",
+      "infoLine2": "Per riparare un'installazione esistente, seleziona la cartella che contiene direttamente la tua cartella 'Win64' (ad esempio la tua cartella 'Live') — altrimenti il launcher riscaricherà il gioco.",
+      "infoLine3": "Al termine, il percorso dell'eseguibile di Atlas Rogues verrà configurato automaticamente.",
+      "placeholder": "Percorso di download di Atlas Rogues",
+      "start": "Scarica o ripara Atlas Rogues",
+      "overallProgress": "Avanzamento Complessivo"
     }
   }
 }

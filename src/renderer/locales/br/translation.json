@@ -864,6 +864,14 @@
       "downloadManual": "Baixar .cer",
       "requiredBanner": "O Atlas Rogues requer confiar no certificado TLS do servidor (atlasrogues.cer) uma vez no seu PC.",
       "linuxNote": "O Atlas Rogues requer confiar em atlasrogues.cer no repositório de certificados do sistema/Wine."
+    },
+    "download": {
+      "infoLine1": "Para uma instalação nova, selecione qualquer pasta — isso criará uma pasta 'AtlasRogues' e baixará todos os arquivos do jogo dentro dela.",
+      "infoLine2": "Para reparar uma instalação existente, selecione a pasta que contém diretamente sua pasta 'Win64' (por exemplo, sua pasta 'Live') — caso contrário, o launcher baixará o jogo novamente.",
+      "infoLine3": "Quando terminar, o caminho do executável do Atlas Rogues será configurado automaticamente.",
+      "placeholder": "Caminho de download do Atlas Rogues",
+      "start": "Baixar ou reparar Atlas Rogues",
+      "overallProgress": "Progresso Geral"
     }
   }
 }

@@ -47,7 +47,7 @@ import {
 } from '../services/certService';
 import { readAndParseVDF } from '../utils/fileUtils';
 import regedit from 'regedit';
-import { AuthUser, LaunchOptions } from '../types';
+import { AuthUser, GameId, LaunchOptions } from '../types';
 import {
   setupDiscordServiceIPC,
   setAuthClient,
@@ -963,11 +963,17 @@ export function setupIpcHandlers(mainWindow: BrowserWindow | null): void {
     }
   });
 
-  ipcMain.handle('download-game', async (_event, downloadPath: string) => {
-    log.info('Starting game download to:', downloadPath);
-    globalDownloadPath = downloadPath;
-    startDownload(globalDownloadPath, mainWindow);
-  });
+  ipcMain.handle(
+    'download-game',
+    async (_event, downloadPath: string, gameId?: GameId) => {
+      log.info(
+        `Starting ${gameId || 'atlas-reactor'} download to:`,
+        downloadPath,
+      );
+      globalDownloadPath = downloadPath;
+      startDownload(globalDownloadPath, mainWindow, gameId || 'atlas-reactor');
+    },
+  );
 
   ipcMain.on('downloadGame', async (event, dir) => {
     try {

@@ -220,6 +220,8 @@ export interface EvosStoreState {
   setActiveGame: (game: GameId) => Promise<void>;
   roguesExePath: string;
   setRoguesExePath: (exePath: string) => Promise<void>;
+  roguesFolderPath: string;
+  setRoguesFolderPath: (folderPath: string) => Promise<void>;
   roguesServerIp: string;
   setRoguesServerIp: (serverIp: string) => Promise<void>;
   roguesUsername: string;
@@ -277,6 +279,7 @@ const EvosStore = create<EvosStoreState>((set, get) => ({
   hideReadyCheckBar: 'false',
   activeGame: 'atlas-reactor',
   roguesExePath: '',
+  roguesFolderPath: '',
   roguesServerIp: 'rouges.evos.live:6051',
   roguesUsername: '',
   roguesPassword: '',
@@ -435,6 +438,7 @@ const EvosStore = create<EvosStoreState>((set, get) => ({
       hideReadyCheckBar,
       activeGame,
       roguesExePath,
+      roguesFolderPath,
       roguesServerIp,
       roguesUsername,
       roguesPassword,
@@ -477,6 +481,7 @@ const EvosStore = create<EvosStoreState>((set, get) => ({
       get().getFromStorage('hideReadyCheckBar') as string,
       get().getFromStorage('activeGame') as GameId,
       get().getFromStorage('roguesExePath') as string,
+      get().getFromStorage('roguesFolderPath') as string,
       get().getFromStorage('roguesServerIp') as string,
       get().getFromStorage('roguesUsername') as string,
       get().getFromStorage('roguesPassword') as string,
@@ -552,6 +557,7 @@ const EvosStore = create<EvosStoreState>((set, get) => ({
       activeGame:
         activeGame === 'atlas-rogues' ? 'atlas-rogues' : 'atlas-reactor',
       roguesExePath: roguesExePath || '',
+      roguesFolderPath: roguesFolderPath || '',
       roguesServerIp:
         roguesServerIp !== null && roguesServerIp !== undefined
           ? roguesServerIp
@@ -828,6 +834,11 @@ const EvosStore = create<EvosStoreState>((set, get) => ({
   setRoguesExePath: async (roguesExePath: string) => {
     set({ roguesExePath });
     await get().setToStorage('roguesExePath', roguesExePath);
+  },
+
+  setRoguesFolderPath: async (roguesFolderPath: string) => {
+    set({ roguesFolderPath });
+    await get().setToStorage('roguesFolderPath', roguesFolderPath);
   },
 
   setRoguesServerIp: async (roguesServerIp: string) => {

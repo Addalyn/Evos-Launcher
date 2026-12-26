@@ -1,5 +1,16 @@
 # Evos Launcher Changelog
 
+# [4.1.1] - 2026-12-26
+
+## Features & Improvements
+
+- **Atlas Rogues Game Downloader & Repair**:
+  - Added a dedicated **Download** page (`/rogues/download`) and sidebar menu item for Atlas Rogues using the manifest at `http://rouges.evos.live/Live/manifest.txt`.
+  - Displays both overall manifest file progress (`current / total`) and per-file download/verification progress, with Start and Cancel controls.
+  - Supports **in-place repair** when pointing to a folder containing `Win64` (such as your `Live` or `AtlasRogues` folder) without creating an extra nested `AtlasRogues` directory, while fresh installs into any other folder create `AtlasRogues\Win64`.
+  - Automatically configures the Atlas Rogues executable path (`Win64\AtlasRogues.exe`) upon completion and persists the selected download folder separately (`roguesFolderPath`).
+  - Improved `downloadWorker.js` to properly URL-encode filenames containing spaces and handle Windows/Unix line endings cleanly.
+
 # [4.1.0] - 2026-12-23
 
 ## Features & Improvements

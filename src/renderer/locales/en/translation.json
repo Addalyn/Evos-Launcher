@@ -75,6 +75,14 @@
       "downloadManual": "Download .cer",
       "requiredBanner": "Atlas Rogues requires trusting the server TLS certificate (atlasrogues.cer) once on your PC.",
       "linuxNote": "Atlas Rogues requires trusting atlasrogues.cer in your system/Wine certificate store."
+    },
+    "download": {
+      "infoLine1": "For a fresh install, select any folder — this will create an 'AtlasRogues' folder and download all game files inside it.",
+      "infoLine2": "To repair an existing installation, select the folder that directly contains your 'Win64' folder (for example, your 'Live' folder) — otherwise the launcher will redownload the game.",
+      "infoLine3": "Once finished, your Atlas Rogues executable path will be configured automatically.",
+      "placeholder": "Atlas Rogues download path",
+      "start": "Download or repair Atlas Rogues",
+      "overallProgress": "Overall Progress"
     }
   },
   "tournament": {
@@ -338,7 +346,6 @@
     }
   },
   "titles": {
-    "-1": "",
     "5": "O.G.",
     "6": "Kleptomaniac",
     "7": "Master of the Hunt",
@@ -483,6 +490,7 @@
     "147": "Night Assassin",
     "148": "Final Demise",
     "149": "The Collector",
+    "-1": "",
     "mentorDev": "Developer/Mentor",
     "mentor": "Mentor"
   },

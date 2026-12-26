@@ -37,6 +37,7 @@ export const defaultConfig: Config = {
   hideReadyCheckBar: 'false',
   selectedArguments: {},
   roguesExePath: '',
+  roguesFolderPath: '',
   roguesServerIp: 'rouges.evos.live:6051',
   roguesUsername: '',
   roguesPassword: '',
