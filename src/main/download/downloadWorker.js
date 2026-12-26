@@ -91,11 +91,16 @@ function download(url, location, oneTry, progressCallback) {
             });
           })
           .on('error', (error) => {
+            target.close();
             if (!oneTry) {
               resolve(download(url, location, true, progressCallback));
               return;
             }
-            fs.removeSync(target);
+            try {
+              fs.removeSync(location);
+            } catch {
+              // ignore cleanup errors
+            }
             reject(error);
           });
       } catch (e) {

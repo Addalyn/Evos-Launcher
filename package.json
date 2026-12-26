@@ -1,5 +1,5 @@
 {
-  "version": "4.1.1",
+  "version": "4.1.2",
   "description": "An Atlas Reactor Launcher",
   "keywords": [
     "Atlas Reacor"
@@ -226,7 +226,10 @@
     "productName": "Evos-Launcher",
     "appId": "baby.addalyn.evoslauncher",
     "asar": true,
-    "asarUnpack": "**/*.{node,dll}",
+    "asarUnpack": [
+      "**/*.{node,dll}",
+      "dist/main/downloadWorker.js"
+    ],
     "files": [
       "dist",
       "node_modules",
