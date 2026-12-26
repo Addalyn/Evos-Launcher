@@ -11,11 +11,13 @@ import {
   Alert,
   Box,
   Button,
+  Chip,
   CircularProgress,
   Paper,
   Stack,
   Typography,
 } from '@mui/material';
+import HubIcon from '@mui/icons-material/Hub';
 import SettingsIcon from '@mui/icons-material/Settings';
 import SportsEsportsIcon from '@mui/icons-material/SportsEsports';
 import StopCircleIcon from '@mui/icons-material/StopCircle';
@@ -39,6 +41,15 @@ interface CertStatus {
   error?: string;
 }
 
+interface RelayStatus {
+  running: boolean;
+  available: boolean;
+  binaryPath: string;
+  pid?: number;
+  serverHost?: string;
+  error?: string;
+}
+
 /**
  * Atlas Rogues Overview page component.
  */
@@ -58,6 +69,8 @@ export default function RoguesHomePage(): React.ReactElement | null {
   const [isRunning, setIsRunning] = useState<boolean>(false);
   const [certStatus, setCertStatus] = useState<CertStatus | null>(null);
   const [certBusy, setCertBusy] = useState<boolean>(false);
+  const [relayStatus, setRelayStatus] = useState<RelayStatus | null>(null);
+  const [relayBusy, setRelayBusy] = useState<boolean>(false);
 
   const isAuthenticated =
     activeUser !== null &&
@@ -68,6 +81,8 @@ export default function RoguesHomePage(): React.ReactElement | null {
   const gameKey = `atlas-rogues:${userName}`;
   const isExeValid = isValidRoguesExePath(roguesExePath);
   const isElectron = isElectronApp();
+  const hasRelayCredentials =
+    roguesUsername.trim() !== '' && roguesPassword !== '';
 
   const refreshCertStatus = useCallback(async () => {
     if (!isElectron) return;
@@ -80,6 +95,17 @@ export default function RoguesHomePage(): React.ReactElement | null {
     }
   }, [isElectron]);
 
+  const refreshRelayStatus = useCallback(async () => {
+    if (!isElectron) return;
+    const result = await withElectron(
+      (electron) => electron.ipcRenderer.getRoguesRelayStatus(),
+      null,
+    );
+    if (result) {
+      setRelayStatus(result as RelayStatus);
+    }
+  }, [isElectron]);
+
   useEffect(() => {
     if (!isAuthenticated) {
       navigate('/login', { replace: true });
@@ -89,8 +115,71 @@ export default function RoguesHomePage(): React.ReactElement | null {
   useEffect(() => {
     if (isAuthenticated && isElectron) {
       refreshCertStatus();
+      refreshRelayStatus();
     }
-  }, [isAuthenticated, isElectron, refreshCertStatus]);
+  }, [isAuthenticated, isElectron, refreshCertStatus, refreshRelayStatus]);
+
+  useEffect(() => {
+    const handleRelayStatusUpdate = (...args: unknown[]) => {
+      const status = args[0] as RelayStatus;
+      if (status) {
+        setRelayStatus(status);
+      }
+    };
+
+    const removeListener = withElectron(
+      (electron) =>
+        electron.ipcRenderer.on('rogues-relay-status', handleRelayStatusUpdate),
+      null,
+    );
+
+    return () => {
+      removeListener?.();
+    };
+  }, []);
+
+  const handleToggleRelay = async () => {
+    if (!isElectron) return;
+    if (relayStatus?.running) {
+      setRelayBusy(true);
+      try {
+        const result = await withElectron(
+          (electron) => electron.ipcRenderer.stopRoguesRelay(),
+          null,
+        );
+        if (result) {
+          setRelayStatus(result as RelayStatus);
+        }
+      } finally {
+        setRelayBusy(false);
+      }
+      return;
+    }
+
+    if (!hasRelayCredentials) {
+      navigate('/settings');
+      return;
+    }
+
+    setRelayBusy(true);
+    try {
+      const result = await withElectron(
+        (electron) =>
+          electron.ipcRenderer.startRoguesRelay({
+            server: roguesServerIp,
+            username: roguesUsername,
+            password: roguesPassword,
+            runAs: roguesRunAs,
+          }),
+        null,
+      );
+      if (result) {
+        setRelayStatus(result as RelayStatus);
+      }
+    } finally {
+      setRelayBusy(false);
+    }
+  };
 
   const handleInstallCert = async () => {
     setCertBusy(true);
@@ -164,6 +253,13 @@ export default function RoguesHomePage(): React.ReactElement | null {
 
   if (!isAuthenticated) {
     return null;
+  }
+
+  let relayButtonIcon: React.ReactElement = <HubIcon />;
+  if (relayBusy) {
+    relayButtonIcon = <CircularProgress size={18} color="inherit" />;
+  } else if (relayStatus?.running) {
+    relayButtonIcon = <StopCircleIcon />;
   }
 
   return (
@@ -381,6 +477,134 @@ export default function RoguesHomePage(): React.ReactElement | null {
             'Select your Atlas Rogues executable in Settings to enable launching from the top bar.',
           )}
         </Alert>
+      )}
+
+      {/* Co-op Host Relay Server Card */}
+      {isElectron && (
+        <Paper
+          elevation={0}
+          sx={{
+            p: { xs: 2.5, md: 3 },
+            mb: 3,
+            borderRadius: '16px',
+            background: 'rgba(255, 255, 255, 0.04)',
+            border: relayStatus?.running
+              ? '1px solid rgba(76, 175, 80, 0.45)'
+              : '1px solid rgba(255, 255, 255, 0.1)',
+          }}
+        >
+          <Stack
+            direction={{ xs: 'column', md: 'row' }}
+            justifyContent="space-between"
+            alignItems={{ xs: 'flex-start', md: 'center' }}
+            spacing={2}
+          >
+            <Box>
+              <Stack
+                direction="row"
+                spacing={1.25}
+                alignItems="center"
+                mb={0.75}
+              >
+                <HubIcon
+                  sx={{
+                    color: relayStatus?.running ? '#66bb6a' : '#ffb74d',
+                  }}
+                />
+                <Typography variant="h6" sx={{ fontWeight: 700 }}>
+                  {t('rogues.relay.title', 'Co-op Relay Server')}
+                </Typography>
+                <Chip
+                  size="small"
+                  color={relayStatus?.running ? 'success' : 'default'}
+                  label={
+                    relayStatus?.running
+                      ? t('rogues.relay.running', 'Running')
+                      : t('rogues.relay.stopped', 'Stopped')
+                  }
+                  sx={{ fontWeight: 700 }}
+                />
+              </Stack>
+              <Typography variant="body2" color="text.secondary">
+                {t(
+                  'rogues.relay.description',
+                  'Host Atlas Rogues co-op sessions without port forwarding. Only the player hosting the co-op game should run this — players joining do NOT need it.',
+                )}
+              </Typography>
+            </Box>
+
+            <Button
+              variant="contained"
+              size="large"
+              disabled={
+                relayBusy ||
+                (relayStatus !== null && !relayStatus.available) ||
+                (!relayStatus?.running && !hasRelayCredentials)
+              }
+              startIcon={relayButtonIcon}
+              onClick={handleToggleRelay}
+              sx={{
+                px: 3,
+                py: 1.25,
+                borderRadius: '12px',
+                fontWeight: 700,
+                textTransform: 'none',
+                whiteSpace: 'nowrap',
+                background: relayStatus?.running
+                  ? 'linear-gradient(135deg, #f44336 0%, #c62828 100%)'
+                  : 'linear-gradient(135deg, #1976d2 0%, #42a5f5 100%)',
+                boxShadow: relayStatus?.running
+                  ? '0 4px 16px rgba(244, 67, 54, 0.35)'
+                  : '0 4px 16px rgba(25, 118, 210, 0.35)',
+                '&:hover': {
+                  background: relayStatus?.running
+                    ? 'linear-gradient(135deg, #ef5350 0%, #d32f2f 100%)'
+                    : 'linear-gradient(135deg, #1e88e5 0%, #64b5f6 100%)',
+                },
+              }}
+            >
+              {relayStatus?.running
+                ? t('rogues.relay.stopButton', 'Stop Relay Server')
+                : t('rogues.relay.startButton', 'Start Co-op Relay')}
+            </Button>
+          </Stack>
+
+          {!hasRelayCredentials && (
+            <Alert
+              severity="info"
+              action={
+                <Button
+                  color="inherit"
+                  size="small"
+                  onClick={() => navigate('/settings')}
+                >
+                  {t('rogues.openSettings', 'Open Settings')}
+                </Button>
+              }
+              sx={{ mt: 2, borderRadius: '10px' }}
+            >
+              {t(
+                'rogues.relay.missingCreds',
+                'Enter your Atlas Rogues Username and Password in Settings to start the Co-op Relay Server.',
+              )}
+            </Alert>
+          )}
+
+          {relayStatus && !relayStatus.available && (
+            <Alert severity="warning" sx={{ mt: 2, borderRadius: '10px' }}>
+              {t(
+                'rogues.relay.missingBinary',
+                'AtlasRoguesServer.exe was not found in assets/rogues-server.',
+              )}
+            </Alert>
+          )}
+
+          {relayStatus?.error && relayStatus.available && (
+            <Alert severity="error" sx={{ mt: 2, borderRadius: '10px' }}>
+              {relayStatus.error}
+            </Alert>
+          )}
+        </Paper>
       )}
     </Box>
   );

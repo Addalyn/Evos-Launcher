@@ -871,6 +871,16 @@
       "placeholder": "Atlas-Rogues-Downloadpfad",
       "start": "Atlas Rogues herunterladen oder reparieren",
       "overallProgress": "Gesamtfortschritt"
+    },
+    "relay": {
+      "title": "Koop-Relay-Server",
+      "running": "Läuft",
+      "stopped": "Gestoppt",
+      "description": "Hoste Atlas-Rogues-Koop-Sitzungen ohne Portweiterleitung. Nur die Person, die das Koop-Spiel hostet, sollte dies starten — beitretende Spieler brauchen es NICHT.",
+      "startButton": "Koop-Relay starten",
+      "stopButton": "Relay-Server stoppen",
+      "missingCreds": "Gib deinen Atlas-Rogues-Benutzernamen und dein Passwort in den Einstellungen ein, um den Koop-Relay-Server zu starten.",
+      "missingBinary": "AtlasRoguesServer.exe wurde nicht in assets/rogues-server gefunden."
     }
   }
 }

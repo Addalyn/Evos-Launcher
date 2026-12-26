@@ -873,6 +873,16 @@
       "placeholder": "Atlas Rogues 下载路径",
       "start": "下载或修复 Atlas Rogues",
       "overallProgress": "总体进度"
+    },
+    "relay": {
+      "title": "合作模式中继服务器",
+      "running": "运行中",
+      "stopped": "已停止",
+      "description": "无需端口转发即可托管 Atlas Rogues 合作模式游戏。仅由担任房主（Host）的玩家运行此项——加入游戏的其他玩家不需要运行。",
+      "startButton": "启动合作中继",
+      "stopButton": "停止中继服务器",
+      "missingCreds": "请在设置中输入您的 Atlas Rogues 用户名和密码以启动合作中继服务器。",
+      "missingBinary": "在 assets/rogues-server 中未找到 AtlasRoguesServer.exe。"
     }
   }
 }

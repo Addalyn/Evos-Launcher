@@ -869,6 +869,16 @@
       "placeholder": "Atlas Rogues-downloadpad",
       "start": "Atlas Rogues downloaden of repareren",
       "overallProgress": "Totale Voortgang"
+    },
+    "relay": {
+      "title": "Co-op Relayserver",
+      "running": "Actief",
+      "stopped": "Gestopt",
+      "description": "Host Atlas Rogues co-op sessies zonder port forwarding. Alleen de speler die de co-op host moet dit aanzetten — spelers die meedoen hebben dit NIET nodig.",
+      "startButton": "Co-op Relay starten",
+      "stopButton": "Relayserver stoppen",
+      "missingCreds": "Vul je Atlas Rogues-gebruikersnaam en -wachtwoord in bij Instellingen om de Co-op Relayserver te starten.",
+      "missingBinary": "AtlasRoguesServer.exe is niet gevonden in assets/rogues-server."
     }
   },
   "GroupChatRoom": "Groepschat"

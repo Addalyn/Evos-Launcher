@@ -97,7 +97,11 @@ export type Channels =
   | 'focus-window'
   | 'check-rogues-cert'
   | 'install-rogues-cert'
-  | 'uninstall-rogues-cert';
+  | 'uninstall-rogues-cert'
+  | 'rogues-relay-status'
+  | 'get-rogues-relay-status'
+  | 'start-rogues-relay'
+  | 'stop-rogues-relay';
 
 let storeStatus = '' as discordStatus;
 
@@ -226,6 +230,20 @@ const electronHandler = {
     },
     uninstallRoguesCert() {
       return ipcRenderer.invoke('uninstall-rogues-cert');
+    },
+    getRoguesRelayStatus() {
+      return ipcRenderer.invoke('get-rogues-relay-status');
+    },
+    startRoguesRelay(options: {
+      server?: string;
+      username: string;
+      password: string;
+      runAs?: string;
+    }) {
+      return ipcRenderer.invoke('start-rogues-relay', options);
+    },
+    stopRoguesRelay() {
+      return ipcRenderer.invoke('stop-rogues-relay');
     },
   },
   store: {

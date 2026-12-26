@@ -21,6 +21,7 @@ import {
   setMainWindow,
 } from './services/discordService';
 import { createConfigFile } from './config';
+import { stopRoguesRelay } from './services/roguesRelayService';
 import { createMainWindow, createSplashWindow } from './windows/windowManager';
 import { setAuthCallbacks } from './discord/services/auth';
 import {
@@ -310,6 +311,10 @@ const createWindow = async (): Promise<void> => {
     autoUpdater.checkForUpdates();
   });
 };
+
+app.on('before-quit', () => {
+  stopRoguesRelay();
+});
 
 app.on('window-all-closed', () => {
   // Respect the OSX convention of having the application in memory even
