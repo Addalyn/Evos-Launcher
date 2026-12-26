@@ -1,5 +1,12 @@
 # Evos Launcher Changelog
 
+# [4.1.2] - 2026-12-26
+
+## Features & Improvements
+
+- **Atlas Rogues Game Downloader & Repair**:
+  - Fixed an issue where the Atlas Rogues game downloader and repair feature was not working correctly.
+
 # [4.1.1] - 2026-12-26
 
 ## Features & Improvements

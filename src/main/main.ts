@@ -302,6 +302,11 @@ const createWindow = async (): Promise<void> => {
       autoUpdater.channel = 'latest';
     }
 
+    // Setting autoUpdater.channel automatically sets allowDowngrade = true in electron-updater.
+    // Explicitly disable downgrades so higher local/newer builds never downgrade to an older GitHub release.
+    autoUpdater.allowDowngrade = false;
+    autoUpdater.allowPrerelease = false;
+
     autoUpdater.checkForUpdates();
   });
 };

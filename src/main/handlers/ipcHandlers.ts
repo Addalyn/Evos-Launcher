@@ -1285,6 +1285,8 @@ export function setupAutoUpdater(mainWindow: BrowserWindow | null): void {
     owner: 'Addalyn',
     repo: 'Evos-Launcher',
   });
+  autoUpdater.allowDowngrade = false;
+  autoUpdater.allowPrerelease = false;
 
   autoUpdater.on('checking-for-update', async () => {
     mainWindow?.webContents.send('message', 'checkUpdate');
