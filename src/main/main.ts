@@ -322,7 +322,11 @@ app.on('window-all-closed', () => {
 app
   .whenReady()
   .then(() => {
-    app.setAppUserModelId('Atlas Reactor - Evos Launcher');
+    const appUserModelId =
+      process.env.APP_EDITION === 'lite'
+        ? 'baby.addalyn.evoslauncher.lite'
+        : 'baby.addalyn.evoslauncher';
+    app.setAppUserModelId(appUserModelId);
     createWindow();
     app.on('activate', () => {
       // On macOS it's common to re-create a window in the app when the

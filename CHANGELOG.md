@@ -1,5 +1,15 @@
 # Evos Launcher Changelog
 
+# [4.1.3] - 2026-12-26
+
+## Bug Fixes
+
+- **Windows Taskbar Icon & Pinning**:
+  - Updated Windows `AppUserModelId` in `main.ts` to match the installer `appId` (`baby.addalyn.evoslauncher` / `baby.addalyn.evoslauncher.lite`) so pinning the launcher to the Windows taskbar groups and relaunches properly.
+  - Fixed the main window asset path in `windowManager.ts` (`../../../assets`) and switched Windows window icons to `assets/icon.ico`.
+  - Explicitly configured `assets/icon.ico` under `build.win` in `package.json`.
+  - Updated splash screen version badge to `v4.1.3`.
+
 # [4.1.2] - 2026-12-26
 
 ## Features & Improvements

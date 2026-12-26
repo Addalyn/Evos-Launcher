@@ -52,7 +52,7 @@ export async function createMainWindow(): Promise<BrowserWindow> {
 
   const RESOURCES_PATH = app.isPackaged
     ? path.join(process.resourcesPath, 'assets')
-    : path.join(__dirname, '../../assets');
+    : path.join(__dirname, '../../../assets');
 
   /**
    * Helper function to construct asset paths.
@@ -63,6 +63,10 @@ export async function createMainWindow(): Promise<BrowserWindow> {
   const getAssetPath = (...paths: string[]): string => {
     return path.join(RESOURCES_PATH, ...paths);
   };
+
+  const windowIcon = getAssetPath(
+    process.platform === 'win32' ? 'icon.ico' : 'logo.png',
+  );
 
   const mainWindow = new BrowserWindow({
     show: false,
@@ -77,7 +81,7 @@ export async function createMainWindow(): Promise<BrowserWindow> {
       symbolColor: '#74b1be',
       height: 63,
     },
-    icon: getAssetPath('logo.png'),
+    icon: windowIcon,
     webPreferences: {
       preload: app.isPackaged
         ? path.join(__dirname, 'preload.js')
@@ -125,7 +129,7 @@ export function createSplashWindow(): BrowserWindow {
     skipTaskbar: true,
     resizable: false,
     roundedCorners: true,
-    icon: getAssetPath('logo.png'),
+    icon: getAssetPath(process.platform === 'win32' ? 'icon.ico' : 'logo.png'),
     webPreferences: {
       nodeIntegration: true,
       contextIsolation: false,
