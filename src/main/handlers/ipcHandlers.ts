@@ -45,6 +45,12 @@ import {
   installRoguesCertificate,
   uninstallRoguesCertificate,
 } from '../services/certService';
+import {
+  getRoguesRelayStatus,
+  startRoguesRelay,
+  stopRoguesRelay,
+  type RoguesRelayOptions,
+} from '../services/roguesRelayService';
 import { readAndParseVDF } from '../utils/fileUtils';
 import regedit from 'regedit';
 import { AuthUser, GameId, LaunchOptions } from '../types';
@@ -360,6 +366,51 @@ export function setupIpcHandlers(mainWindow: BrowserWindow | null): void {
         supported: process.platform === 'win32',
         installed: false,
         certUrl: 'http://rouges.evos.live/linux-x64/certs/atlasrogues.cer',
+        error: error instanceof Error ? error.message : String(error),
+      };
+    }
+  });
+
+  ipcMain.handle('get-rogues-relay-status', async () => {
+    try {
+      return getRoguesRelayStatus();
+    } catch (error) {
+      log.error('Error getting Atlas Rogues relay status:', error);
+      return {
+        running: false,
+        available: false,
+        binaryPath: '',
+        error: error instanceof Error ? error.message : String(error),
+      };
+    }
+  });
+
+  ipcMain.handle(
+    'start-rogues-relay',
+    async (_event, options: RoguesRelayOptions) => {
+      try {
+        return startRoguesRelay(options);
+      } catch (error) {
+        log.error('Error starting Atlas Rogues relay server:', error);
+        return {
+          running: false,
+          available: false,
+          binaryPath: '',
+          error: error instanceof Error ? error.message : String(error),
+        };
+      }
+    },
+  );
+
+  ipcMain.handle('stop-rogues-relay', async () => {
+    try {
+      return stopRoguesRelay();
+    } catch (error) {
+      log.error('Error stopping Atlas Rogues relay server:', error);
+      return {
+        running: false,
+        available: false,
+        binaryPath: '',
         error: error instanceof Error ? error.message : String(error),
       };
     }

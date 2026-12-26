@@ -872,6 +872,16 @@
       "placeholder": "Caminho de download do Atlas Rogues",
       "start": "Baixar ou reparar Atlas Rogues",
       "overallProgress": "Progresso Geral"
+    },
+    "relay": {
+      "title": "Servidor Relay Co-op",
+      "running": "Em Execução",
+      "stopped": "Parado",
+      "description": "Hospede sessões cooperativas de Atlas Rogues sem abrir portas. Apenas o jogador que está hospedando o co-op deve executar isto — jogadores que estão entrando NÃO precisam.",
+      "startButton": "Iniciar Relay Co-op",
+      "stopButton": "Parar Servidor Relay",
+      "missingCreds": "Informe seu Usuário e Senha do Atlas Rogues nas Configurações para iniciar o Servidor Relay Co-op.",
+      "missingBinary": "AtlasRoguesServer.exe não foi encontrado em assets/rogues-server."
     }
   }
 }

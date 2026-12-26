@@ -83,6 +83,16 @@
       "placeholder": "Atlas Rogues download path",
       "start": "Download or repair Atlas Rogues",
       "overallProgress": "Overall Progress"
+    },
+    "relay": {
+      "title": "Co-op Relay Server",
+      "running": "Running",
+      "stopped": "Stopped",
+      "description": "Host Atlas Rogues co-op sessions without port forwarding. Only the player hosting the co-op game should run this — players joining do NOT need it.",
+      "startButton": "Start Co-op Relay",
+      "stopButton": "Stop Relay Server",
+      "missingCreds": "Enter your Atlas Rogues Username and Password in Settings to start the Co-op Relay Server.",
+      "missingBinary": "AtlasRoguesServer.exe was not found in assets/rogues-server."
     }
   },
   "tournament": {

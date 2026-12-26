@@ -870,6 +870,16 @@
       "placeholder": "Percorso di download di Atlas Rogues",
       "start": "Scarica o ripara Atlas Rogues",
       "overallProgress": "Avanzamento Complessivo"
+    },
+    "relay": {
+      "title": "Server Relay Co-op",
+      "running": "In Esecuzione",
+      "stopped": "Fermo",
+      "description": "Ospita sessioni cooperative di Atlas Rogues senza port forwarding. Solo chi ospita la partita co-op deve avviarlo — i giocatori che si uniscono NON ne hanno bisogno.",
+      "startButton": "Avvia Relay Co-op",
+      "stopButton": "Ferma Server Relay",
+      "missingCreds": "Inserisci Nome utente e Password di Atlas Rogues nelle Impostazioni per avviare il Server Relay Co-op.",
+      "missingBinary": "AtlasRoguesServer.exe non trovato in assets/rogues-server."
     }
   }
 }

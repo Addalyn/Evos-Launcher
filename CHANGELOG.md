@@ -1,5 +1,16 @@
 # Evos Launcher Changelog
 
+# [4.1.4] - 2026-12-26
+
+## Features & Improvements
+
+- **Atlas Rogues Co-op Relay Server**:
+  - Added built-in support for running the bundled local `AtlasRoguesServer.exe` in `--relay` mode so host players can host co-op sessions without port forwarding.
+  - Added a **Co-op Relay Server** card to the Atlas Rogues Overview page with a **Start Co-op Relay / Stop Relay Server** toggle button, live **Running / Stopped** status badge, credential validation, and binary availability checks.
+  - Launches with `--relay --server <host> --user <username> --password <password>` using your configured Atlas Rogues server and credentials, masking passwords in launcher logs.
+  - Automatically terminates the relay process on launcher exit (`before-quit`) so no orphaned background process remains.
+
+
 # [4.1.3] - 2026-12-26
 
 ## Bug Fixes

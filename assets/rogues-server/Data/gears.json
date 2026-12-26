@@ -1,0 +1,6889 @@
+[
+  {
+    "TemplateId": 745629681,
+    "Name": "Weapon_Helio_Vulnerable_OnDamageGiven",
+    "EquipSlot": 0,
+    "Rarity": 2,
+    "Tags": [
+      "2",
+      "Rare",
+      "Weapon",
+      "Helio",
+      "Vulnerable",
+      "OnDamageGiven",
+      "Debuff",
+      "Active"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 160986495,
+        "InfosCount": 2,
+        "Rating": 24
+      },
+      {
+        "TemplateId": 1404240700,
+        "InfosCount": 1,
+        "Rating": 24
+      },
+      {
+        "TemplateId": 113199564,
+        "InfosCount": 1,
+        "Rating": 24
+      }
+    ]
+  },
+  {
+    "TemplateId": 1875116434,
+    "Name": "Weapon_Helio_CritDamage",
+    "EquipSlot": 0,
+    "Rarity": 2,
+    "Tags": [
+      "2",
+      "Rare",
+      "Weapon",
+      "Helio",
+      "CritDamage",
+      "Active"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 1121456954,
+        "InfosCount": 1,
+        "Rating": 24
+      },
+      {
+        "TemplateId": 33804822,
+        "InfosCount": 1,
+        "Rating": 24
+      }
+    ]
+  },
+  {
+    "TemplateId": 952064811,
+    "Name": "Weapon_Hyper_CritDamage",
+    "EquipSlot": 0,
+    "Rarity": 1,
+    "Tags": [
+      "1",
+      "Uncommon",
+      "Weapon",
+      "Hyper",
+      "CritDamage",
+      "Active"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 160986495,
+        "InfosCount": 2,
+        "Rating": 18
+      },
+      {
+        "TemplateId": 1121456954,
+        "InfosCount": 1,
+        "Rating": 18
+      },
+      {
+        "TemplateId": 33804822,
+        "InfosCount": 1,
+        "Rating": 18
+      }
+    ]
+  },
+  {
+    "TemplateId": 672923131,
+    "Name": "Trinket_Helio_MovementIncrease",
+    "EquipSlot": 2,
+    "Rarity": 2,
+    "Tags": [
+      "2",
+      "Rare",
+      "Trinket",
+      "Helio",
+      "MovementIncrease",
+      "Active",
+      "StrongholdLoot"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 1776120167,
+        "InfosCount": 1,
+        "Rating": 24
+      },
+      {
+        "TemplateId": 113199564,
+        "InfosCount": 1,
+        "Rating": 24
+      }
+    ]
+  },
+  {
+    "TemplateId": 237644733,
+    "Name": "Weapon_Helio_Expertise",
+    "EquipSlot": 0,
+    "Rarity": 0,
+    "Tags": [
+      "0",
+      "Common",
+      "Weapon",
+      "Helio",
+      "Expertise",
+      "Active"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 160986495,
+        "InfosCount": 2,
+        "Rating": 6
+      },
+      {
+        "TemplateId": 33804822,
+        "InfosCount": 1,
+        "Rating": 12
+      },
+      {
+        "TemplateId": 113199564,
+        "InfosCount": 1,
+        "Rating": 12
+      }
+    ]
+  },
+  {
+    "TemplateId": 673236562,
+    "Name": "Exotic_Zuki_Nuke",
+    "EquipSlot": 2,
+    "Rarity": 4,
+    "Tags": [
+      "Exotic",
+      "ZukiGear",
+      "StrongholdLoot",
+      "HYBTStrongholdLoot",
+      "OmniStrongholdLoot",
+      "EvoSStrongholdLoot"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 1734432369,
+        "InfosCount": 1,
+        "Rating": 36
+      },
+      {
+        "TemplateId": 1290934497,
+        "InfosCount": 1,
+        "Rating": 36
+      },
+      {
+        "TemplateId": 1133958039,
+        "InfosCount": 1,
+        "Rating": 36
+      }
+    ]
+  },
+  {
+    "TemplateId": 364667202,
+    "Name": "Exotic_Celeste_PowerUp",
+    "EquipSlot": 2,
+    "Rarity": 4,
+    "Tags": [
+      "Exotic",
+      "CelesteGear",
+      "StrongholdLoot",
+      "HYBTStrongholdLoot",
+      "OmniStrongholdLoot",
+      "EvoSStrongholdLoot"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 1849531467,
+        "InfosCount": 1,
+        "Rating": 108
+      }
+    ]
+  },
+  {
+    "TemplateId": 315506757,
+    "Name": "Trinket_Helio_MovementReduction_IncDmgReduction",
+    "EquipSlot": 2,
+    "Rarity": 2,
+    "Tags": [
+      "2",
+      "Rare",
+      "Trinket",
+      "Hyper",
+      "MovementReduction",
+      "IncDmgReduction",
+      "Active",
+      "StrongholdLoot",
+      "HYBTStrongholdLoot"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 822217271,
+        "InfosCount": 2,
+        "Rating": 24
+      },
+      {
+        "TemplateId": 113199564,
+        "InfosCount": 1,
+        "Rating": 24
+      }
+    ]
+  },
+  {
+    "TemplateId": 428888878,
+    "Name": "Armor_Omni_IncHealingIncrease",
+    "EquipSlot": 1,
+    "Rarity": 0,
+    "Tags": [
+      "0",
+      "Common",
+      "Armor",
+      "Omni",
+      "IncHealingIncrease",
+      "Active"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 145283082,
+        "InfosCount": 1,
+        "Rating": 12
+      },
+      {
+        "TemplateId": 235245433,
+        "InfosCount": 1,
+        "Rating": 12
+      },
+      {
+        "TemplateId": 740303044,
+        "InfosCount": 1,
+        "Rating": 12
+      }
+    ]
+  },
+  {
+    "TemplateId": 1217501776,
+    "Name": "Weapon_Omni_Expertise",
+    "EquipSlot": 0,
+    "Rarity": 2,
+    "Tags": [
+      "2",
+      "Rare",
+      "Weapon",
+      "Omni",
+      "Expertise",
+      "Active"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 160986495,
+        "InfosCount": 2,
+        "Rating": 24
+      },
+      {
+        "TemplateId": 33804822,
+        "InfosCount": 1,
+        "Rating": 24
+      },
+      {
+        "TemplateId": 113199564,
+        "InfosCount": 1,
+        "Rating": 24
+      }
+    ]
+  },
+  {
+    "TemplateId": 1703250310,
+    "Name": "Armor_Helio_Haste_OnDamageTaken",
+    "EquipSlot": 1,
+    "Rarity": 2,
+    "Tags": [
+      "2",
+      "Rare",
+      "Armor",
+      "Helio",
+      "Haste",
+      "OnDamageTaken",
+      "Buff",
+      "Active"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 145283082,
+        "InfosCount": 1,
+        "Rating": 24
+      },
+      {
+        "TemplateId": 1218956115,
+        "InfosCount": 1,
+        "Rating": 24
+      },
+      {
+        "TemplateId": 235245433,
+        "InfosCount": 1,
+        "Rating": 24
+      }
+    ]
+  },
+  {
+    "TemplateId": 1858430516,
+    "Name": "Armor_Evos_Energy_OnDamageTaken",
+    "EquipSlot": 1,
+    "Rarity": 1,
+    "Tags": [
+      "1",
+      "Uncommon",
+      "Armor",
+      "Evos",
+      "Energy",
+      "OnDamageTaken",
+      "Active"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 145283082,
+        "InfosCount": 1,
+        "Rating": 18
+      },
+      {
+        "TemplateId": 829230652,
+        "InfosCount": 1,
+        "Rating": 18
+      },
+      {
+        "TemplateId": 740303044,
+        "InfosCount": 1,
+        "Rating": 18
+      }
+    ]
+  },
+  {
+    "TemplateId": 2028820525,
+    "Name": "Trinket_Helio_Vulnerable_Might_OnDamageGiven",
+    "EquipSlot": 2,
+    "Rarity": 1,
+    "Tags": [
+      "1",
+      "Uncommon",
+      "Trinket",
+      "Hyper",
+      "Vulnerable",
+      "Might",
+      "OnDamageGiven",
+      "Active"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 1801121639,
+        "InfosCount": 1,
+        "Rating": 18
+      },
+      {
+        "TemplateId": 113199564,
+        "InfosCount": 1,
+        "Rating": 18
+      }
+    ]
+  },
+  {
+    "TemplateId": 1582568984,
+    "Name": "Armor_Helio_CritDefensive",
+    "EquipSlot": 1,
+    "Rarity": 0,
+    "Tags": [
+      "0",
+      "Common",
+      "Armor",
+      "Helio",
+      "CritDefensive",
+      "Active"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 145283082,
+        "InfosCount": 1,
+        "Rating": 12
+      },
+      {
+        "TemplateId": 196684972,
+        "InfosCount": 1,
+        "Rating": 12
+      },
+      {
+        "TemplateId": 740303044,
+        "InfosCount": 1,
+        "Rating": 12
+      }
+    ]
+  },
+  {
+    "TemplateId": 396130133,
+    "Name": "Exotic_Rask_GooField",
+    "EquipSlot": 2,
+    "Rarity": 4,
+    "Tags": [
+      "Exotic",
+      "RaskGear",
+      "StrongholdLoot",
+      "HYBTStrongholdLoot",
+      "OmniStrongholdLoot",
+      "EvoSStrongholdLoot"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 482886989,
+        "InfosCount": 1,
+        "Rating": 36
+      },
+      {
+        "TemplateId": 1663191176,
+        "InfosCount": 1,
+        "Rating": 36
+      },
+      {
+        "TemplateId": 1449156701,
+        "InfosCount": 1,
+        "Rating": 36
+      }
+    ]
+  },
+  {
+    "TemplateId": 1808006448,
+    "Name": "Weapon_Omni_CritBreak_OnDamageGiven",
+    "EquipSlot": 0,
+    "Rarity": 2,
+    "Tags": [
+      "2",
+      "Rare",
+      "Weapon",
+      "Omni",
+      "CritBreak",
+      "OnDamageGiven",
+      "Debuff",
+      "Active"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 160986495,
+        "InfosCount": 2,
+        "Rating": 24
+      },
+      {
+        "TemplateId": 994123989,
+        "InfosCount": 1,
+        "Rating": 24
+      },
+      {
+        "TemplateId": 113199564,
+        "InfosCount": 1,
+        "Rating": 24
+      }
+    ]
+  },
+  {
+    "TemplateId": 795444934,
+    "Name": "Armor_Omni_DodgeDefensive",
+    "EquipSlot": 1,
+    "Rarity": 1,
+    "Tags": [
+      "1",
+      "Uncommon",
+      "Armor",
+      "Omni",
+      "DodgeDefensive",
+      "Active"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 145283082,
+        "InfosCount": 1,
+        "Rating": 18
+      },
+      {
+        "TemplateId": 1665684894,
+        "InfosCount": 1,
+        "Rating": 18
+      },
+      {
+        "TemplateId": 740303044,
+        "InfosCount": 1,
+        "Rating": 18
+      }
+    ]
+  },
+  {
+    "TemplateId": 1155554014,
+    "Name": "Exotic_Titus_Execute",
+    "EquipSlot": 2,
+    "Rarity": 4,
+    "Tags": [
+      "Exotic",
+      "TitusGear",
+      "StrongholdLoot",
+      "HYBTStrongholdLoot",
+      "OmniStrongholdLoot",
+      "EvoSStrongholdLoot"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 1215854545,
+        "InfosCount": 1,
+        "Rating": 6
+      },
+      {
+        "TemplateId": 113199564,
+        "InfosCount": 1,
+        "Rating": 36
+      },
+      {
+        "TemplateId": 1484271328,
+        "InfosCount": 1,
+        "Rating": 36
+      }
+    ]
+  },
+  {
+    "TemplateId": 2052689884,
+    "Name": "Armor_Evos_CritDefensive",
+    "EquipSlot": 1,
+    "Rarity": 1,
+    "Tags": [
+      "1",
+      "Uncommon",
+      "Armor",
+      "Evos",
+      "CritDefensive",
+      "Active"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 145283082,
+        "InfosCount": 1,
+        "Rating": 18
+      },
+      {
+        "TemplateId": 196684972,
+        "InfosCount": 1,
+        "Rating": 18
+      },
+      {
+        "TemplateId": 740303044,
+        "InfosCount": 1,
+        "Rating": 18
+      }
+    ]
+  },
+  {
+    "TemplateId": 1190608226,
+    "Name": "Armor_Helio_Energy_OnDamageTaken",
+    "EquipSlot": 1,
+    "Rarity": 1,
+    "Tags": [
+      "1",
+      "Uncommon",
+      "Armor",
+      "Helio",
+      "Energy",
+      "OnDamageTaken",
+      "Active"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 145283082,
+        "InfosCount": 1,
+        "Rating": 18
+      },
+      {
+        "TemplateId": 829230652,
+        "InfosCount": 1,
+        "Rating": 18
+      },
+      {
+        "TemplateId": 740303044,
+        "InfosCount": 1,
+        "Rating": 18
+      }
+    ]
+  },
+  {
+    "TemplateId": 326478174,
+    "Name": "Armor_Helio_GlanceDefensive",
+    "EquipSlot": 1,
+    "Rarity": 0,
+    "Tags": [
+      "0",
+      "Common",
+      "Armor",
+      "Helio",
+      "GlanceDefensive",
+      "Active"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 145283082,
+        "InfosCount": 1,
+        "Rating": 12
+      },
+      {
+        "TemplateId": 2103829111,
+        "InfosCount": 1,
+        "Rating": 12
+      },
+      {
+        "TemplateId": 740303044,
+        "InfosCount": 1,
+        "Rating": 12
+      }
+    ]
+  },
+  {
+    "TemplateId": 124853980,
+    "Name": "Armor_Helio_Energy_OnDamageTaken",
+    "EquipSlot": 1,
+    "Rarity": 0,
+    "Tags": [
+      "0",
+      "Common",
+      "Armor",
+      "Helio",
+      "Energy",
+      "OnDamageTaken"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 145283082,
+        "InfosCount": 1,
+        "Rating": 12
+      },
+      {
+        "TemplateId": 829230652,
+        "InfosCount": 1,
+        "Rating": 12
+      },
+      {
+        "TemplateId": 740303044,
+        "InfosCount": 1,
+        "Rating": 12
+      }
+    ]
+  },
+  {
+    "TemplateId": 1723214471,
+    "Name": "Armor_Hyper_IncDmgDecrease",
+    "EquipSlot": 1,
+    "Rarity": 2,
+    "Tags": [
+      "2",
+      "Rare",
+      "Armor",
+      "Hyper",
+      "IncDmgDecrease",
+      "Active"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 145283082,
+        "InfosCount": 1,
+        "Rating": 24
+      },
+      {
+        "TemplateId": 740303044,
+        "InfosCount": 1,
+        "Rating": 24
+      },
+      {
+        "TemplateId": 235245433,
+        "InfosCount": 1,
+        "Rating": 24
+      }
+    ]
+  },
+  {
+    "TemplateId": 553452322,
+    "Name": "Armor_Helio_Haste_OnDamageTaken",
+    "EquipSlot": 1,
+    "Rarity": 1,
+    "Tags": [
+      "1",
+      "Uncommon",
+      "Armor",
+      "Helio",
+      "Haste",
+      "OnDamageTaken",
+      "Buff",
+      "Active"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 145283082,
+        "InfosCount": 1,
+        "Rating": 18
+      },
+      {
+        "TemplateId": 1218956115,
+        "InfosCount": 1,
+        "Rating": 18
+      },
+      {
+        "TemplateId": 235245433,
+        "InfosCount": 1,
+        "Rating": 18
+      }
+    ]
+  },
+  {
+    "TemplateId": 222756212,
+    "Name": "Weapon_Evos_CritDamage",
+    "EquipSlot": 0,
+    "Rarity": 1,
+    "Tags": [
+      "1",
+      "Uncommon",
+      "Weapon",
+      "Evos",
+      "CritDamage",
+      "Active"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 160986495,
+        "InfosCount": 2,
+        "Rating": 18
+      },
+      {
+        "TemplateId": 1121456954,
+        "InfosCount": 1,
+        "Rating": 18
+      },
+      {
+        "TemplateId": 33804822,
+        "InfosCount": 1,
+        "Rating": 18
+      }
+    ]
+  },
+  {
+    "TemplateId": 2074518091,
+    "Name": "Weapon_Helio_Energy_OnDamageGiven",
+    "EquipSlot": 0,
+    "Rarity": 1,
+    "Tags": [
+      "1",
+      "Uncommon",
+      "Weapon",
+      "Helio",
+      "Energy",
+      "OnDamageGiven",
+      "Active"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 160986495,
+        "InfosCount": 2,
+        "Rating": 18
+      },
+      {
+        "TemplateId": 600762624,
+        "InfosCount": 1,
+        "Rating": 18
+      },
+      {
+        "TemplateId": 33804822,
+        "InfosCount": 1,
+        "Rating": 18
+      }
+    ]
+  },
+  {
+    "TemplateId": 1541712542,
+    "Name": "Weapon_Helio_Expertise",
+    "EquipSlot": 0,
+    "Rarity": 1,
+    "Tags": [
+      "1",
+      "Uncommon",
+      "Weapon",
+      "Helio",
+      "Expertise",
+      "Active"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 160986495,
+        "InfosCount": 2,
+        "Rating": 18
+      },
+      {
+        "TemplateId": 33804822,
+        "InfosCount": 1,
+        "Rating": 18
+      },
+      {
+        "TemplateId": 113199564,
+        "InfosCount": 1,
+        "Rating": 18
+      }
+    ]
+  },
+  {
+    "TemplateId": 86061114,
+    "Name": "Armor_Helio_DodgeDefensive",
+    "EquipSlot": 1,
+    "Rarity": 0,
+    "Tags": [
+      "0",
+      "Common",
+      "Armor",
+      "Helio",
+      "DodgeDefensive",
+      "Active"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 145283082,
+        "InfosCount": 1,
+        "Rating": 12
+      },
+      {
+        "TemplateId": 1665684894,
+        "InfosCount": 1,
+        "Rating": 12
+      },
+      {
+        "TemplateId": 740303044,
+        "InfosCount": 1,
+        "Rating": 12
+      }
+    ]
+  },
+  {
+    "TemplateId": 1012326566,
+    "Name": "Weapon_Evos_Strength",
+    "EquipSlot": 0,
+    "Rarity": 2,
+    "Tags": [
+      "2",
+      "Rare",
+      "Weapon",
+      "Evos",
+      "Strength",
+      "Active"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 160986495,
+        "InfosCount": 2,
+        "Rating": 24
+      },
+      {
+        "TemplateId": 113199564,
+        "InfosCount": 1,
+        "Rating": 24
+      },
+      {
+        "TemplateId": 33804822,
+        "InfosCount": 1,
+        "Rating": 24
+      }
+    ]
+  },
+  {
+    "TemplateId": 996441972,
+    "Name": "Weapon_Evos_Expertise",
+    "EquipSlot": 0,
+    "Rarity": 0,
+    "Tags": [
+      "0",
+      "Common",
+      "Weapon",
+      "Evos",
+      "Expertise",
+      "Active"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 160986495,
+        "InfosCount": 2,
+        "Rating": 6
+      },
+      {
+        "TemplateId": 33804822,
+        "InfosCount": 1,
+        "Rating": 12
+      },
+      {
+        "TemplateId": 113199564,
+        "InfosCount": 1,
+        "Rating": 12
+      }
+    ]
+  },
+  {
+    "TemplateId": 1021936892,
+    "Name": "Armor_Helio_IncHealingIncrease",
+    "EquipSlot": 1,
+    "Rarity": 2,
+    "Tags": [
+      "2",
+      "Rare",
+      "Armor",
+      "Helio",
+      "IncHealingIncrease",
+      "Active"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 145283082,
+        "InfosCount": 1,
+        "Rating": 24
+      },
+      {
+        "TemplateId": 235245433,
+        "InfosCount": 1,
+        "Rating": 24
+      },
+      {
+        "TemplateId": 740303044,
+        "InfosCount": 1,
+        "Rating": 24
+      }
+    ]
+  },
+  {
+    "TemplateId": 1440054921,
+    "Name": "Armor_Evos_Might_OnDamageGiven",
+    "EquipSlot": 1,
+    "Rarity": 2,
+    "Tags": [
+      "2",
+      "Rare",
+      "Armor",
+      "Evos",
+      "Might",
+      "OnDamageGiven",
+      "Buff",
+      "Active"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 145283082,
+        "InfosCount": 1,
+        "Rating": 24
+      },
+      {
+        "TemplateId": 495521425,
+        "InfosCount": 1,
+        "Rating": 24
+      },
+      {
+        "TemplateId": 235245433,
+        "InfosCount": 1,
+        "Rating": 24
+      }
+    ]
+  },
+  {
+    "TemplateId": 687507236,
+    "Name": "Weapon_Omni_CritOffensive",
+    "EquipSlot": 0,
+    "Rarity": 2,
+    "Tags": [
+      "2",
+      "Rare",
+      "Weapon",
+      "Omni",
+      "CritOffensive",
+      "Active"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 160986495,
+        "InfosCount": 2,
+        "Rating": 24
+      },
+      {
+        "TemplateId": 1525273722,
+        "InfosCount": 1,
+        "Rating": 24
+      },
+      {
+        "TemplateId": 33804822,
+        "InfosCount": 1,
+        "Rating": 24
+      }
+    ]
+  },
+  {
+    "TemplateId": 1757300614,
+    "Name": "Weapon_Omni_CritOffensive",
+    "EquipSlot": 0,
+    "Rarity": 0,
+    "Tags": [
+      "0",
+      "Common",
+      "Weapon",
+      "Omni",
+      "CritOffensive",
+      "Active"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 160986495,
+        "InfosCount": 2,
+        "Rating": 6
+      },
+      {
+        "TemplateId": 1525273722,
+        "InfosCount": 1,
+        "Rating": 12
+      },
+      {
+        "TemplateId": 33804822,
+        "InfosCount": 1,
+        "Rating": 12
+      }
+    ]
+  },
+  {
+    "TemplateId": 614602460,
+    "Name": "Armor_Omni_Energize_OnDamageGiven",
+    "EquipSlot": 1,
+    "Rarity": 2,
+    "Tags": [
+      "2",
+      "Rare",
+      "Armor",
+      "Omni",
+      "Energize",
+      "OnDamageGiven",
+      "Buff",
+      "Active"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 145283082,
+        "InfosCount": 1,
+        "Rating": 24
+      },
+      {
+        "TemplateId": 554524919,
+        "InfosCount": 1,
+        "Rating": 24
+      },
+      {
+        "TemplateId": 235245433,
+        "InfosCount": 1,
+        "Rating": 24
+      }
+    ]
+  },
+  {
+    "TemplateId": 761470075,
+    "Name": "Weapon_Hyper_Volt_OnDamageGiven",
+    "EquipSlot": 0,
+    "Rarity": 1,
+    "Tags": [
+      "1",
+      "Uncommon",
+      "Weapon",
+      "Hyper",
+      "Volt",
+      "OnDamageGiven",
+      "DoT",
+      "Debuff",
+      "Active"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 160986495,
+        "InfosCount": 2,
+        "Rating": 18
+      },
+      {
+        "TemplateId": 1679998307,
+        "InfosCount": 1,
+        "Rating": 18
+      },
+      {
+        "TemplateId": 113199564,
+        "InfosCount": 1,
+        "Rating": 18
+      }
+    ]
+  },
+  {
+    "TemplateId": 2087146064,
+    "Name": "Armor_Helio_DodgeDefensive",
+    "EquipSlot": 1,
+    "Rarity": 2,
+    "Tags": [
+      "2",
+      "Rare",
+      "Armor",
+      "Helio",
+      "DodgeDefensive",
+      "Active"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 145283082,
+        "InfosCount": 1,
+        "Rating": 24
+      },
+      {
+        "TemplateId": 1665684894,
+        "InfosCount": 1,
+        "Rating": 24
+      },
+      {
+        "TemplateId": 740303044,
+        "InfosCount": 1,
+        "Rating": 24
+      }
+    ]
+  },
+  {
+    "TemplateId": 1339702498,
+    "Name": "Weapon_Omni_CritDamage",
+    "EquipSlot": 0,
+    "Rarity": 0,
+    "Tags": [
+      "0",
+      "Common",
+      "Weapon",
+      "Omni",
+      "CritDamage",
+      "Active"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 160986495,
+        "InfosCount": 2,
+        "Rating": 6
+      },
+      {
+        "TemplateId": 1121456954,
+        "InfosCount": 1,
+        "Rating": 12
+      },
+      {
+        "TemplateId": 33804822,
+        "InfosCount": 1,
+        "Rating": 12
+      }
+    ]
+  },
+  {
+    "TemplateId": 890203396,
+    "Name": "Weapon_Evos_Plasma_OnDamageGiven",
+    "EquipSlot": 0,
+    "Rarity": 2,
+    "Tags": [
+      "2",
+      "Rare",
+      "Weapon",
+      "Evos",
+      "Plasma",
+      "OnDamageGiven",
+      "DoT",
+      "Debuff",
+      "Active"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 160986495,
+        "InfosCount": 2,
+        "Rating": 24
+      },
+      {
+        "TemplateId": 1290934497,
+        "InfosCount": 1,
+        "Rating": 24
+      },
+      {
+        "TemplateId": 113199564,
+        "InfosCount": 1,
+        "Rating": 24
+      }
+    ]
+  },
+  {
+    "TemplateId": 1463692903,
+    "Name": "Armor_Hyper_Energize_OnDamageGiven",
+    "EquipSlot": 1,
+    "Rarity": 2,
+    "Tags": [
+      "2",
+      "Rare",
+      "Armor",
+      "Hyper",
+      "Energize",
+      "OnDamageGiven",
+      "Buff",
+      "Active"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 145283082,
+        "InfosCount": 1,
+        "Rating": 24
+      },
+      {
+        "TemplateId": 554524919,
+        "InfosCount": 1,
+        "Rating": 24
+      },
+      {
+        "TemplateId": 235245433,
+        "InfosCount": 1,
+        "Rating": 24
+      }
+    ]
+  },
+  {
+    "TemplateId": 1967918538,
+    "Name": "Armor_Hyper_IncHealingIncrease",
+    "EquipSlot": 1,
+    "Rarity": 0,
+    "Tags": [
+      "0",
+      "Common",
+      "Armor",
+      "Hyper",
+      "IncHealingIncrease",
+      "Active"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 145283082,
+        "InfosCount": 1,
+        "Rating": 12
+      },
+      {
+        "TemplateId": 235245433,
+        "InfosCount": 1,
+        "Rating": 12
+      },
+      {
+        "TemplateId": 740303044,
+        "InfosCount": 1,
+        "Rating": 12
+      }
+    ]
+  },
+  {
+    "TemplateId": 1984417597,
+    "Name": "Trinket_Helio_HealPerc_OnAllyHitGiven",
+    "EquipSlot": 2,
+    "Rarity": 2,
+    "Tags": [
+      "2",
+      "Rare",
+      "Trinket",
+      "Evos",
+      "HealPerc",
+      "OnAllyHitGiven",
+      "Active",
+      "StrongholdLoot",
+      "EvoSStrongholdLoot"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 638426315,
+        "InfosCount": 1,
+        "Rating": 24
+      },
+      {
+        "TemplateId": 113199564,
+        "InfosCount": 1,
+        "Rating": 24
+      }
+    ]
+  },
+  {
+    "TemplateId": 1909501343,
+    "Name": "Weapon_Helio_Expertise",
+    "EquipSlot": 0,
+    "Rarity": 2,
+    "Tags": [
+      "2",
+      "Rare",
+      "Weapon",
+      "Helio",
+      "Expertise",
+      "Active"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 160986495,
+        "InfosCount": 2,
+        "Rating": 24
+      },
+      {
+        "TemplateId": 33804822,
+        "InfosCount": 1,
+        "Rating": 24
+      },
+      {
+        "TemplateId": 113199564,
+        "InfosCount": 1,
+        "Rating": 24
+      }
+    ]
+  },
+  {
+    "TemplateId": 266355235,
+    "Name": "Exotic_Lockwood_RandomBuff",
+    "EquipSlot": 2,
+    "Rarity": 4,
+    "Tags": [
+      "Exotic",
+      "LockwoodGear",
+      "StrongholdLoot",
+      "HYBTStrongholdLoot",
+      "OmniStrongholdLoot",
+      "EvoSStrongholdLoot"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 1502209650,
+        "InfosCount": 1,
+        "Rating": 36
+      },
+      {
+        "TemplateId": 1525273722,
+        "InfosCount": 1,
+        "Rating": 36
+      },
+      {
+        "TemplateId": 113199564,
+        "InfosCount": 1,
+        "Rating": 36
+      }
+    ]
+  },
+  {
+    "TemplateId": 440811892,
+    "Name": "Armor_Hyper_Might_OnDamageTaken",
+    "EquipSlot": 1,
+    "Rarity": 1,
+    "Tags": [
+      "1",
+      "Uncommon",
+      "Armor",
+      "Hyper",
+      "Might",
+      "OnDamageTaken",
+      "Buff",
+      "Active"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 145283082,
+        "InfosCount": 1,
+        "Rating": 18
+      },
+      {
+        "TemplateId": 321640547,
+        "InfosCount": 1,
+        "Rating": 18
+      },
+      {
+        "TemplateId": 235245433,
+        "InfosCount": 1,
+        "Rating": 18
+      }
+    ]
+  },
+  {
+    "TemplateId": 804651069,
+    "Name": "Armor_Evos_Energy_OnDamageTaken",
+    "EquipSlot": 1,
+    "Rarity": 2,
+    "Tags": [
+      "2",
+      "Rare",
+      "Armor",
+      "Evos",
+      "Energy",
+      "OnDamageTaken",
+      "Active"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 145283082,
+        "InfosCount": 1,
+        "Rating": 24
+      },
+      {
+        "TemplateId": 829230652,
+        "InfosCount": 1,
+        "Rating": 24
+      },
+      {
+        "TemplateId": 740303044,
+        "InfosCount": 1,
+        "Rating": 24
+      }
+    ]
+  },
+  {
+    "TemplateId": 1259637559,
+    "Name": "Exotic_Aurora_CDR",
+    "EquipSlot": 2,
+    "Rarity": 4,
+    "Tags": [
+      "Exotic",
+      "AuroraGear",
+      "StrongholdLoot",
+      "HYBTStrongholdLoot",
+      "OmniStrongholdLoot",
+      "EvoSStrongholdLoot"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 154216732,
+        "InfosCount": 1,
+        "Rating": 36
+      },
+      {
+        "TemplateId": 113199564,
+        "InfosCount": 1,
+        "Rating": 36
+      }
+    ]
+  },
+  {
+    "TemplateId": 575705448,
+    "Name": "Trinket_Helio_AoE_Damage_OnDamageGiven",
+    "EquipSlot": 2,
+    "Rarity": 2,
+    "Tags": [
+      "2",
+      "Rare",
+      "Trinket",
+      "Hyper",
+      "AoE",
+      "Damage",
+      "OnDamageGiven",
+      "Active",
+      "StrongholdLoot",
+      "HYBTStrongholdLoot"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 1969443989,
+        "InfosCount": 1,
+        "Rating": 24
+      },
+      {
+        "TemplateId": 113199564,
+        "InfosCount": 1,
+        "Rating": 24
+      }
+    ]
+  },
+  {
+    "TemplateId": 1876774068,
+    "Name": "Armor_Helio_Haste_OnDamageGiven",
+    "EquipSlot": 1,
+    "Rarity": 2,
+    "Tags": [
+      "2",
+      "Rare",
+      "Armor",
+      "Helio",
+      "Haste",
+      "OnDamageGiven",
+      "Buff",
+      "Active"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 145283082,
+        "InfosCount": 1,
+        "Rating": 24
+      },
+      {
+        "TemplateId": 2071904819,
+        "InfosCount": 1,
+        "Rating": 24
+      },
+      {
+        "TemplateId": 235245433,
+        "InfosCount": 1,
+        "Rating": 24
+      }
+    ]
+  },
+  {
+    "TemplateId": 1017804422,
+    "Name": "Exotic_Blackburn",
+    "EquipSlot": 2,
+    "Rarity": 4,
+    "Tags": [
+      "Exotic",
+      "BlackburnGear",
+      "StrongholdLoot",
+      "HYBTStrongholdLoot",
+      "OmniStrongholdLoot",
+      "EvoSStrongholdLoot"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 113199564,
+        "InfosCount": 1,
+        "Rating": 108
+      }
+    ]
+  },
+  {
+    "TemplateId": 241058790,
+    "Name": "Armor_Hyper_Might_OnDamageTaken",
+    "EquipSlot": 1,
+    "Rarity": 2,
+    "Tags": [
+      "2",
+      "Rare",
+      "Armor",
+      "Hyper",
+      "Might",
+      "OnDamageTaken",
+      "Buff",
+      "Active"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 145283082,
+        "InfosCount": 1,
+        "Rating": 24
+      },
+      {
+        "TemplateId": 321640547,
+        "InfosCount": 1,
+        "Rating": 24
+      },
+      {
+        "TemplateId": 235245433,
+        "InfosCount": 1,
+        "Rating": 24
+      }
+    ]
+  },
+  {
+    "TemplateId": 613712510,
+    "Name": "Weapon_Helio_Weak_OnDamageGiven",
+    "EquipSlot": 0,
+    "Rarity": 1,
+    "Tags": [
+      "1",
+      "Uncommon",
+      "Weapon",
+      "Helio",
+      "Weak",
+      "OnDamageGiven",
+      "Debuff",
+      "Active"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 160986495,
+        "InfosCount": 2,
+        "Rating": 18
+      },
+      {
+        "TemplateId": 537991681,
+        "InfosCount": 1,
+        "Rating": 18
+      },
+      {
+        "TemplateId": 113199564,
+        "InfosCount": 1,
+        "Rating": 18
+      }
+    ]
+  },
+  {
+    "TemplateId": 571208614,
+    "Name": "Armor_Evos_IncHealingIncrease",
+    "EquipSlot": 1,
+    "Rarity": 1,
+    "Tags": [
+      "1",
+      "Uncommon",
+      "Armor",
+      "Evos",
+      "IncHealingIncrease",
+      "Active"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 145283082,
+        "InfosCount": 1,
+        "Rating": 18
+      },
+      {
+        "TemplateId": 235245433,
+        "InfosCount": 1,
+        "Rating": 18
+      },
+      {
+        "TemplateId": 740303044,
+        "InfosCount": 1,
+        "Rating": 18
+      }
+    ]
+  },
+  {
+    "TemplateId": 1908880865,
+    "Name": "Trinket_Helio_Damage_Proc_OnDamageGiven",
+    "EquipSlot": 2,
+    "Rarity": 2,
+    "Tags": [
+      "2",
+      "Rare",
+      "Trinket",
+      "Omni",
+      "Damage",
+      "Proc",
+      "OnDamageGiven",
+      "Active",
+      "StrongholdLoot",
+      "OmniStrongholdLoot"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 2125375552,
+        "InfosCount": 1,
+        "Rating": 24
+      },
+      {
+        "TemplateId": 113199564,
+        "InfosCount": 1,
+        "Rating": 24
+      }
+    ]
+  },
+  {
+    "TemplateId": 357560774,
+    "Name": "Trinket_Helio_CDR_OnKill",
+    "EquipSlot": 2,
+    "Rarity": 2,
+    "Tags": [
+      "2",
+      "Rare",
+      "Trinket",
+      "Helio",
+      "CDR",
+      "OnKill",
+      "Active",
+      "StrongholdLoot"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 975655116,
+        "InfosCount": 1,
+        "Rating": 24
+      },
+      {
+        "TemplateId": 113199564,
+        "InfosCount": 1,
+        "Rating": 24
+      }
+    ]
+  },
+  {
+    "TemplateId": 1077710518,
+    "Name": "Weapon_Hyper_Strength",
+    "EquipSlot": 0,
+    "Rarity": 0,
+    "Tags": [
+      "0",
+      "Common",
+      "Weapon",
+      "Hyper",
+      "Strength",
+      "Active"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 160986495,
+        "InfosCount": 2,
+        "Rating": 6
+      },
+      {
+        "TemplateId": 113199564,
+        "InfosCount": 1,
+        "Rating": 12
+      },
+      {
+        "TemplateId": 33804822,
+        "InfosCount": 1,
+        "Rating": 12
+      }
+    ]
+  },
+  {
+    "TemplateId": 1903960195,
+    "Name": "Weapon_Omni_Strength",
+    "EquipSlot": 0,
+    "Rarity": 1,
+    "Tags": [
+      "1",
+      "Uncommon",
+      "Weapon",
+      "Omni",
+      "Strength",
+      "Active"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 160986495,
+        "InfosCount": 2,
+        "Rating": 18
+      },
+      {
+        "TemplateId": 113199564,
+        "InfosCount": 1,
+        "Rating": 18
+      },
+      {
+        "TemplateId": 33804822,
+        "InfosCount": 1,
+        "Rating": 18
+      }
+    ]
+  },
+  {
+    "TemplateId": 1198809650,
+    "Name": "Armor_Omni_Haste_OnDamageTaken",
+    "EquipSlot": 1,
+    "Rarity": 2,
+    "Tags": [
+      "2",
+      "Rare",
+      "Armor",
+      "Omni",
+      "Haste",
+      "OnDamageTaken",
+      "Buff",
+      "Active"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 145283082,
+        "InfosCount": 1,
+        "Rating": 24
+      },
+      {
+        "TemplateId": 1218956115,
+        "InfosCount": 1,
+        "Rating": 24
+      },
+      {
+        "TemplateId": 235245433,
+        "InfosCount": 1,
+        "Rating": 24
+      }
+    ]
+  },
+  {
+    "TemplateId": 1905201841,
+    "Name": "Armor_Omni_Energize_OnDamageGiven",
+    "EquipSlot": 1,
+    "Rarity": 1,
+    "Tags": [
+      "1",
+      "Uncommon",
+      "Armor",
+      "Omni",
+      "Energize",
+      "OnDamageGiven",
+      "Buff",
+      "Active"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 145283082,
+        "InfosCount": 1,
+        "Rating": 18
+      },
+      {
+        "TemplateId": 554524919,
+        "InfosCount": 1,
+        "Rating": 18
+      },
+      {
+        "TemplateId": 235245433,
+        "InfosCount": 1,
+        "Rating": 18
+      }
+    ]
+  },
+  {
+    "TemplateId": 757257406,
+    "Name": "Weapon_Evos_BlockOffensive",
+    "EquipSlot": 0,
+    "Rarity": 1,
+    "Tags": [
+      "1",
+      "Uncommon",
+      "Weapon",
+      "Evos",
+      "BlockOffensive",
+      "Active"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 160986495,
+        "InfosCount": 2,
+        "Rating": 18
+      },
+      {
+        "TemplateId": 1219385112,
+        "InfosCount": 1,
+        "Rating": 18
+      },
+      {
+        "TemplateId": 33804822,
+        "InfosCount": 1,
+        "Rating": 18
+      }
+    ]
+  },
+  {
+    "TemplateId": 36458121,
+    "Name": "Exotic_DrFinn_Eels",
+    "EquipSlot": 2,
+    "Rarity": 4,
+    "Tags": [
+      "Exotic",
+      "DrFinnGear",
+      "StrongholdLoot",
+      "HYBTStrongholdLoot",
+      "OmniStrongholdLoot",
+      "EvoSStrongholdLoot"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 159152383,
+        "InfosCount": 1,
+        "Rating": 36
+      },
+      {
+        "TemplateId": 1679998307,
+        "InfosCount": 1,
+        "Rating": 36
+      },
+      {
+        "TemplateId": 1133958039,
+        "InfosCount": 1,
+        "Rating": 36
+      }
+    ]
+  },
+  {
+    "TemplateId": 318160263,
+    "Name": "Weapon_Omni_Expertise",
+    "EquipSlot": 0,
+    "Rarity": 1,
+    "Tags": [
+      "1",
+      "Uncommon",
+      "Weapon",
+      "Omni",
+      "Expertise",
+      "Active"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 160986495,
+        "InfosCount": 2,
+        "Rating": 18
+      },
+      {
+        "TemplateId": 33804822,
+        "InfosCount": 1,
+        "Rating": 18
+      },
+      {
+        "TemplateId": 113199564,
+        "InfosCount": 1,
+        "Rating": 18
+      }
+    ]
+  },
+  {
+    "TemplateId": 349442351,
+    "Name": "Armor_Omni_IncDmgDecrease",
+    "EquipSlot": 1,
+    "Rarity": 1,
+    "Tags": [
+      "1",
+      "Uncommon",
+      "Armor",
+      "Omni",
+      "IncDmgDecrease",
+      "Active"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 145283082,
+        "InfosCount": 1,
+        "Rating": 18
+      },
+      {
+        "TemplateId": 740303044,
+        "InfosCount": 1,
+        "Rating": 18
+      },
+      {
+        "TemplateId": 235245433,
+        "InfosCount": 1,
+        "Rating": 18
+      }
+    ]
+  },
+  {
+    "TemplateId": 1282534283,
+    "Name": "Weapon_Helio_CritDamage",
+    "EquipSlot": 0,
+    "Rarity": 1,
+    "Tags": [
+      "1",
+      "Uncommon",
+      "Weapon",
+      "Helio",
+      "CritDamage",
+      "Active"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 1121456954,
+        "InfosCount": 1,
+        "Rating": 18
+      },
+      {
+        "TemplateId": 33804822,
+        "InfosCount": 1,
+        "Rating": 18
+      }
+    ]
+  },
+  {
+    "TemplateId": 676284889,
+    "Name": "Trinket_Helio_HealPerc_OnAllyHitGiven",
+    "EquipSlot": 2,
+    "Rarity": 1,
+    "Tags": [
+      "1",
+      "Uncommon",
+      "Trinket",
+      "Evos",
+      "HealPerc",
+      "OnAllyHitGiven",
+      "Active"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 638426315,
+        "InfosCount": 1,
+        "Rating": 18
+      },
+      {
+        "TemplateId": 113199564,
+        "InfosCount": 1,
+        "Rating": 18
+      }
+    ]
+  },
+  {
+    "TemplateId": 1034869465,
+    "Name": "Trinket_Helio_EnergyMult",
+    "EquipSlot": 2,
+    "Rarity": 1,
+    "Tags": [
+      "1",
+      "Uncommon",
+      "Trinket",
+      "Helio",
+      "EnergyMult",
+      "Active"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 2064930214,
+        "InfosCount": 1,
+        "Rating": 18
+      },
+      {
+        "TemplateId": 113199564,
+        "InfosCount": 1,
+        "Rating": 18
+      }
+    ]
+  },
+  {
+    "TemplateId": 1181786729,
+    "Name": "Weapon_Helio_Vulnerable_OnDamageGiven",
+    "EquipSlot": 0,
+    "Rarity": 1,
+    "Tags": [
+      "1",
+      "Uncommon",
+      "Weapon",
+      "Helio",
+      "Vulnerable",
+      "OnDamageGiven",
+      "Debuff",
+      "Active"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 160986495,
+        "InfosCount": 2,
+        "Rating": 18
+      },
+      {
+        "TemplateId": 1404240700,
+        "InfosCount": 1,
+        "Rating": 18
+      },
+      {
+        "TemplateId": 113199564,
+        "InfosCount": 1,
+        "Rating": 18
+      }
+    ]
+  },
+  {
+    "TemplateId": 158650772,
+    "Name": "Armor_Hyper_IncDmgDecrease",
+    "EquipSlot": 1,
+    "Rarity": 1,
+    "Tags": [
+      "1",
+      "Uncommon",
+      "Armor",
+      "Hyper",
+      "IncDmgDecrease",
+      "Active"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 145283082,
+        "InfosCount": 1,
+        "Rating": 18
+      },
+      {
+        "TemplateId": 740303044,
+        "InfosCount": 1,
+        "Rating": 18
+      },
+      {
+        "TemplateId": 235245433,
+        "InfosCount": 1,
+        "Rating": 18
+      }
+    ]
+  },
+  {
+    "TemplateId": 547000079,
+    "Name": "Weapon_Evos_ArmorBreak_OnDamageGiven",
+    "EquipSlot": 0,
+    "Rarity": 1,
+    "Tags": [
+      "1",
+      "Uncommon",
+      "Weapon",
+      "Evos",
+      "ArmorBreak",
+      "OnDamageGiven",
+      "Debuff",
+      "Active"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 160986495,
+        "InfosCount": 2,
+        "Rating": 18
+      },
+      {
+        "TemplateId": 1641567183,
+        "InfosCount": 1,
+        "Rating": 18
+      },
+      {
+        "TemplateId": 113199564,
+        "InfosCount": 1,
+        "Rating": 18
+      }
+    ]
+  },
+  {
+    "TemplateId": 864681472,
+    "Name": "Armor_Hyper_GlanceDefensive",
+    "EquipSlot": 1,
+    "Rarity": 2,
+    "Tags": [
+      "2",
+      "Rare",
+      "Armor",
+      "Hyper",
+      "GlanceDefensive",
+      "Active"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 145283082,
+        "InfosCount": 1,
+        "Rating": 24
+      },
+      {
+        "TemplateId": 2103829111,
+        "InfosCount": 1,
+        "Rating": 24
+      },
+      {
+        "TemplateId": 740303044,
+        "InfosCount": 1,
+        "Rating": 24
+      }
+    ]
+  },
+  {
+    "TemplateId": 249657255,
+    "Name": "Weapon_Hyper_CritDamage",
+    "EquipSlot": 0,
+    "Rarity": 2,
+    "Tags": [
+      "2",
+      "Rare",
+      "Weapon",
+      "Hyper",
+      "CritDamage",
+      "Active"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 160986495,
+        "InfosCount": 2,
+        "Rating": 24
+      },
+      {
+        "TemplateId": 1121456954,
+        "InfosCount": 1,
+        "Rating": 24
+      },
+      {
+        "TemplateId": 33804822,
+        "InfosCount": 1,
+        "Rating": 24
+      }
+    ]
+  },
+  {
+    "TemplateId": 778232755,
+    "Name": "Weapon_Evos_CritDamage",
+    "EquipSlot": 0,
+    "Rarity": 0,
+    "Tags": [
+      "0",
+      "Common",
+      "Weapon",
+      "Evos",
+      "CritDamage",
+      "Active"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 160986495,
+        "InfosCount": 2,
+        "Rating": 6
+      },
+      {
+        "TemplateId": 1121456954,
+        "InfosCount": 1,
+        "Rating": 12
+      },
+      {
+        "TemplateId": 33804822,
+        "InfosCount": 1,
+        "Rating": 12
+      }
+    ]
+  },
+  {
+    "TemplateId": 362832174,
+    "Name": "Armor_Evos_IncHealingIncrease",
+    "EquipSlot": 1,
+    "Rarity": 2,
+    "Tags": [
+      "2",
+      "Rare",
+      "Armor",
+      "Evos",
+      "IncHealingIncrease",
+      "Active"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 145283082,
+        "InfosCount": 1,
+        "Rating": 24
+      },
+      {
+        "TemplateId": 235245433,
+        "InfosCount": 1,
+        "Rating": 24
+      },
+      {
+        "TemplateId": 740303044,
+        "InfosCount": 1,
+        "Rating": 24
+      }
+    ]
+  },
+  {
+    "TemplateId": 1008838434,
+    "Name": "Weapon_Omni_BlockOffensive",
+    "EquipSlot": 0,
+    "Rarity": 1,
+    "Tags": [
+      "1",
+      "Uncommon",
+      "Weapon",
+      "Omni",
+      "BlockOffensive",
+      "Active"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 160986495,
+        "InfosCount": 2,
+        "Rating": 18
+      },
+      {
+        "TemplateId": 1219385112,
+        "InfosCount": 1,
+        "Rating": 18
+      },
+      {
+        "TemplateId": 33804822,
+        "InfosCount": 1,
+        "Rating": 18
+      }
+    ]
+  },
+  {
+    "TemplateId": 486736126,
+    "Name": "Armor_Evos_Unstoppable_OnDamageTaken",
+    "EquipSlot": 1,
+    "Rarity": 2,
+    "Tags": [
+      "2",
+      "Rare",
+      "Armor",
+      "Evos",
+      "Unstoppable",
+      "OnDamageTaken",
+      "Buff",
+      "Active"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 145283082,
+        "InfosCount": 1,
+        "Rating": 24
+      },
+      {
+        "TemplateId": 479481727,
+        "InfosCount": 1,
+        "Rating": 24
+      },
+      {
+        "TemplateId": 235245433,
+        "InfosCount": 1,
+        "Rating": 24
+      }
+    ]
+  },
+  {
+    "TemplateId": 1944254538,
+    "Name": "Armor_Evos_IncDmgDecrease",
+    "EquipSlot": 1,
+    "Rarity": 2,
+    "Tags": [
+      "2",
+      "Rare",
+      "Armor",
+      "Evos",
+      "IncDmgDecrease",
+      "Active"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 145283082,
+        "InfosCount": 1,
+        "Rating": 24
+      },
+      {
+        "TemplateId": 740303044,
+        "InfosCount": 1,
+        "Rating": 24
+      },
+      {
+        "TemplateId": 235245433,
+        "InfosCount": 1,
+        "Rating": 24
+      }
+    ]
+  },
+  {
+    "TemplateId": 1801417129,
+    "Name": "Trinket_Helio_StrengthReduction_Expertise",
+    "EquipSlot": 2,
+    "Rarity": 1,
+    "Tags": [
+      "1",
+      "Uncommon",
+      "Trinket",
+      "Evos",
+      "StrengthReduction",
+      "Expertise",
+      "Active"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 1974547753,
+        "InfosCount": 2,
+        "Rating": 18
+      },
+      {
+        "TemplateId": 113199564,
+        "InfosCount": 1,
+        "Rating": 18
+      }
+    ]
+  },
+  {
+    "TemplateId": 658782515,
+    "Name": "Weapon_Helio_BlockOffensive",
+    "EquipSlot": 0,
+    "Rarity": 2,
+    "Tags": [
+      "2",
+      "Rare",
+      "Weapon",
+      "Helio",
+      "BlockOffensive",
+      "Active"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 160986495,
+        "InfosCount": 2,
+        "Rating": 24
+      },
+      {
+        "TemplateId": 1219385112,
+        "InfosCount": 1,
+        "Rating": 24
+      },
+      {
+        "TemplateId": 33804822,
+        "InfosCount": 1,
+        "Rating": 24
+      }
+    ]
+  },
+  {
+    "TemplateId": 1617586657,
+    "Name": "Weapon_Hyper_DodgeOffensive",
+    "EquipSlot": 0,
+    "Rarity": 0,
+    "Tags": [
+      "0",
+      "Common",
+      "Weapon",
+      "Hyper",
+      "DodgeOffensive"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 160986495,
+        "InfosCount": 2,
+        "Rating": 6
+      },
+      {
+        "TemplateId": 2021253231,
+        "InfosCount": 1,
+        "Rating": 12
+      },
+      {
+        "TemplateId": 33804822,
+        "InfosCount": 1,
+        "Rating": 12
+      }
+    ]
+  },
+  {
+    "TemplateId": 167912457,
+    "Name": "Armor_Omni_DodgeDefensive",
+    "EquipSlot": 1,
+    "Rarity": 2,
+    "Tags": [
+      "2",
+      "Rare",
+      "Armor",
+      "Omni",
+      "DodgeDefensive",
+      "Active"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 145283082,
+        "InfosCount": 1,
+        "Rating": 24
+      },
+      {
+        "TemplateId": 1665684894,
+        "InfosCount": 1,
+        "Rating": 24
+      },
+      {
+        "TemplateId": 740303044,
+        "InfosCount": 1,
+        "Rating": 24
+      }
+    ]
+  },
+  {
+    "TemplateId": 1975796482,
+    "Name": "Weapon_Omni_CritBreak_OnDamageGiven",
+    "EquipSlot": 0,
+    "Rarity": 1,
+    "Tags": [
+      "1",
+      "Uncommon",
+      "Weapon",
+      "Omni",
+      "CritBreak",
+      "OnDamageGiven",
+      "Debuff",
+      "Active"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 160986495,
+        "InfosCount": 2,
+        "Rating": 18
+      },
+      {
+        "TemplateId": 994123989,
+        "InfosCount": 1,
+        "Rating": 18
+      },
+      {
+        "TemplateId": 113199564,
+        "InfosCount": 1,
+        "Rating": 18
+      }
+    ]
+  },
+  {
+    "TemplateId": 59109431,
+    "Name": "Weapon_Helio_BlockOffensive",
+    "EquipSlot": 0,
+    "Rarity": 1,
+    "Tags": [
+      "1",
+      "Uncommon",
+      "Weapon",
+      "Helio",
+      "BlockOffensive",
+      "Active"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 160986495,
+        "InfosCount": 2,
+        "Rating": 18
+      },
+      {
+        "TemplateId": 1219385112,
+        "InfosCount": 1,
+        "Rating": 18
+      },
+      {
+        "TemplateId": 33804822,
+        "InfosCount": 1,
+        "Rating": 18
+      }
+    ]
+  },
+  {
+    "TemplateId": 1927582143,
+    "Name": "Trinket_Helio_AoE_Damage_OnDamageGiven",
+    "EquipSlot": 2,
+    "Rarity": 1,
+    "Tags": [
+      "1",
+      "Uncommon",
+      "Trinket",
+      "Hyper",
+      "AoE",
+      "Damage",
+      "OnDamageGiven",
+      "Active"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 1969443989,
+        "InfosCount": 1,
+        "Rating": 18
+      },
+      {
+        "TemplateId": 113199564,
+        "InfosCount": 1,
+        "Rating": 18
+      }
+    ]
+  },
+  {
+    "TemplateId": 100658809,
+    "Name": "Weapon_Evos_GlanceOffensive",
+    "EquipSlot": 0,
+    "Rarity": 0,
+    "Tags": [
+      "0",
+      "Common",
+      "Weapon",
+      "Evos",
+      "GlanceOffensive",
+      "Active"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 160986495,
+        "InfosCount": 2,
+        "Rating": 6
+      },
+      {
+        "TemplateId": 1484271328,
+        "InfosCount": 1,
+        "Rating": 12
+      },
+      {
+        "TemplateId": 33804822,
+        "InfosCount": 1,
+        "Rating": 12
+      }
+    ]
+  },
+  {
+    "TemplateId": 1079356288,
+    "Name": "Weapon_Evos_Expertise",
+    "EquipSlot": 0,
+    "Rarity": 1,
+    "Tags": [
+      "1",
+      "Uncommon",
+      "Weapon",
+      "Evos",
+      "Expertise",
+      "Active"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 160986495,
+        "InfosCount": 2,
+        "Rating": 18
+      },
+      {
+        "TemplateId": 33804822,
+        "InfosCount": 1,
+        "Rating": 18
+      },
+      {
+        "TemplateId": 113199564,
+        "InfosCount": 1,
+        "Rating": 18
+      }
+    ]
+  },
+  {
+    "TemplateId": 118156072,
+    "Name": "Weapon_Hyper_DodgeOffensive",
+    "EquipSlot": 0,
+    "Rarity": 1,
+    "Tags": [
+      "1",
+      "Uncommon",
+      "Weapon",
+      "Hyper",
+      "DodgeOffensive"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 160986495,
+        "InfosCount": 2,
+        "Rating": 18
+      },
+      {
+        "TemplateId": 2021253231,
+        "InfosCount": 1,
+        "Rating": 18
+      },
+      {
+        "TemplateId": 33804822,
+        "InfosCount": 1,
+        "Rating": 18
+      }
+    ]
+  },
+  {
+    "TemplateId": 852691846,
+    "Name": "Weapon_Evos_CritDamage",
+    "EquipSlot": 0,
+    "Rarity": 2,
+    "Tags": [
+      "2",
+      "Rare",
+      "Weapon",
+      "Evos",
+      "CritDamage",
+      "Active"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 160986495,
+        "InfosCount": 2,
+        "Rating": 24
+      },
+      {
+        "TemplateId": 1121456954,
+        "InfosCount": 1,
+        "Rating": 24
+      },
+      {
+        "TemplateId": 33804822,
+        "InfosCount": 1,
+        "Rating": 24
+      }
+    ]
+  },
+  {
+    "TemplateId": 1672512243,
+    "Name": "Weapon_Hyper_BlockOffensive",
+    "EquipSlot": 0,
+    "Rarity": 1,
+    "Tags": [
+      "1",
+      "Uncommon",
+      "Weapon",
+      "Hyper",
+      "BlockOffensive",
+      "Active"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 160986495,
+        "InfosCount": 2,
+        "Rating": 18
+      },
+      {
+        "TemplateId": 1219385112,
+        "InfosCount": 1,
+        "Rating": 18
+      },
+      {
+        "TemplateId": 33804822,
+        "InfosCount": 1,
+        "Rating": 18
+      }
+    ]
+  },
+  {
+    "TemplateId": 2077235827,
+    "Name": "Weapon_Evos_BlockOffensive",
+    "EquipSlot": 0,
+    "Rarity": 0,
+    "Tags": [
+      "0",
+      "Common",
+      "Weapon",
+      "Evos",
+      "BlockOffensive",
+      "Active"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 160986495,
+        "InfosCount": 2,
+        "Rating": 6
+      },
+      {
+        "TemplateId": 1219385112,
+        "InfosCount": 1,
+        "Rating": 12
+      },
+      {
+        "TemplateId": 33804822,
+        "InfosCount": 1,
+        "Rating": 12
+      }
+    ]
+  },
+  {
+    "TemplateId": 9317747,
+    "Name": "Weapon_Hyper_CritDamage",
+    "EquipSlot": 0,
+    "Rarity": 0,
+    "Tags": [
+      "0",
+      "Common",
+      "Weapon",
+      "Hyper",
+      "CritDamage",
+      "Active"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 160986495,
+        "InfosCount": 2,
+        "Rating": 6
+      },
+      {
+        "TemplateId": 1121456954,
+        "InfosCount": 1,
+        "Rating": 12
+      },
+      {
+        "TemplateId": 33804822,
+        "InfosCount": 1,
+        "Rating": 12
+      }
+    ]
+  },
+  {
+    "TemplateId": 516489060,
+    "Name": "Armor_Helio_IncDmgDecrease",
+    "EquipSlot": 1,
+    "Rarity": 2,
+    "Tags": [
+      "2",
+      "Rare",
+      "Armor",
+      "Helio",
+      "IncDmgDecrease",
+      "Active"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 145283082,
+        "InfosCount": 1,
+        "Rating": 24
+      },
+      {
+        "TemplateId": 740303044,
+        "InfosCount": 1,
+        "Rating": 24
+      },
+      {
+        "TemplateId": 235245433,
+        "InfosCount": 1,
+        "Rating": 24
+      }
+    ]
+  },
+  {
+    "TemplateId": 559976020,
+    "Name": "Weapon_Helio_DodgeOffensive",
+    "EquipSlot": 0,
+    "Rarity": 0,
+    "Tags": [
+      "0",
+      "Common",
+      "Weapon",
+      "Helio",
+      "DodgeOffensive"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 160986495,
+        "InfosCount": 2,
+        "Rating": 6
+      },
+      {
+        "TemplateId": 2021253231,
+        "InfosCount": 1,
+        "Rating": 12
+      },
+      {
+        "TemplateId": 33804822,
+        "InfosCount": 1,
+        "Rating": 12
+      }
+    ]
+  },
+  {
+    "TemplateId": 675228669,
+    "Name": "Armor_Omni_Energy_OnDamageTaken",
+    "EquipSlot": 1,
+    "Rarity": 2,
+    "Tags": [
+      "2",
+      "Rare",
+      "Armor",
+      "Omni",
+      "Energy",
+      "OnDamageTaken",
+      "Active"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 145283082,
+        "InfosCount": 1,
+        "Rating": 24
+      },
+      {
+        "TemplateId": 829230652,
+        "InfosCount": 1,
+        "Rating": 24
+      },
+      {
+        "TemplateId": 740303044,
+        "InfosCount": 1,
+        "Rating": 24
+      }
+    ]
+  },
+  {
+    "TemplateId": 775027668,
+    "Name": "Armor_Omni_IncHealingIncrease",
+    "EquipSlot": 1,
+    "Rarity": 2,
+    "Tags": [
+      "2",
+      "Rare",
+      "Armor",
+      "Omni",
+      "IncHealingIncrease",
+      "Active"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 145283082,
+        "InfosCount": 1,
+        "Rating": 24
+      },
+      {
+        "TemplateId": 235245433,
+        "InfosCount": 1,
+        "Rating": 24
+      },
+      {
+        "TemplateId": 740303044,
+        "InfosCount": 1,
+        "Rating": 24
+      }
+    ]
+  },
+  {
+    "TemplateId": 2102177286,
+    "Name": "Armor_Omni_Haste_OnDamageTaken",
+    "EquipSlot": 1,
+    "Rarity": 1,
+    "Tags": [
+      "1",
+      "Uncommon",
+      "Armor",
+      "Omni",
+      "Haste",
+      "OnDamageTaken",
+      "Buff",
+      "Active"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 145283082,
+        "InfosCount": 1,
+        "Rating": 18
+      },
+      {
+        "TemplateId": 1218956115,
+        "InfosCount": 1,
+        "Rating": 18
+      },
+      {
+        "TemplateId": 235245433,
+        "InfosCount": 1,
+        "Rating": 18
+      }
+    ]
+  },
+  {
+    "TemplateId": 630894141,
+    "Name": "Weapon_Omni_Expertise",
+    "EquipSlot": 0,
+    "Rarity": 0,
+    "Tags": [
+      "0",
+      "Common",
+      "Weapon",
+      "Omni",
+      "Expertise",
+      "Active"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 160986495,
+        "InfosCount": 2,
+        "Rating": 6
+      },
+      {
+        "TemplateId": 33804822,
+        "InfosCount": 1,
+        "Rating": 12
+      },
+      {
+        "TemplateId": 113199564,
+        "InfosCount": 1,
+        "Rating": 12
+      }
+    ]
+  },
+  {
+    "TemplateId": 2063638221,
+    "Name": "Armor_Helio_DodgeDefensive",
+    "EquipSlot": 1,
+    "Rarity": 1,
+    "Tags": [
+      "1",
+      "Uncommon",
+      "Armor",
+      "Helio",
+      "DodgeDefensive",
+      "Active"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 145283082,
+        "InfosCount": 1,
+        "Rating": 18
+      },
+      {
+        "TemplateId": 1665684894,
+        "InfosCount": 1,
+        "Rating": 18
+      },
+      {
+        "TemplateId": 740303044,
+        "InfosCount": 1,
+        "Rating": 18
+      }
+    ]
+  },
+  {
+    "TemplateId": 1187637583,
+    "Name": "Weapon_Helio_CritOffensive",
+    "EquipSlot": 0,
+    "Rarity": 1,
+    "Tags": [
+      "1",
+      "Uncommon",
+      "Weapon",
+      "Helio",
+      "CritOffensive",
+      "Active"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 160986495,
+        "InfosCount": 2,
+        "Rating": 18
+      },
+      {
+        "TemplateId": 1525273722,
+        "InfosCount": 1,
+        "Rating": 18
+      },
+      {
+        "TemplateId": 33804822,
+        "InfosCount": 1,
+        "Rating": 18
+      }
+    ]
+  },
+  {
+    "TemplateId": 2135539143,
+    "Name": "Weapon_Evos_Strength",
+    "EquipSlot": 0,
+    "Rarity": 0,
+    "Tags": [
+      "0",
+      "Common",
+      "Weapon",
+      "Evos",
+      "Strength",
+      "Active"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 160986495,
+        "InfosCount": 2,
+        "Rating": 6
+      },
+      {
+        "TemplateId": 113199564,
+        "InfosCount": 1,
+        "Rating": 12
+      },
+      {
+        "TemplateId": 33804822,
+        "InfosCount": 1,
+        "Rating": 12
+      }
+    ]
+  },
+  {
+    "TemplateId": 1318788980,
+    "Name": "Weapon_Hyper_Expertise",
+    "EquipSlot": 0,
+    "Rarity": 2,
+    "Tags": [
+      "2",
+      "Rare",
+      "Weapon",
+      "Hyper",
+      "Expertise",
+      "Active"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 160986495,
+        "InfosCount": 2,
+        "Rating": 24
+      },
+      {
+        "TemplateId": 33804822,
+        "InfosCount": 1,
+        "Rating": 24
+      },
+      {
+        "TemplateId": 113199564,
+        "InfosCount": 1,
+        "Rating": 24
+      }
+    ]
+  },
+  {
+    "TemplateId": 1165778987,
+    "Name": "Armor_Omni_Energy_OnDamageTaken",
+    "EquipSlot": 1,
+    "Rarity": 0,
+    "Tags": [
+      "0",
+      "Common",
+      "Armor",
+      "Omni",
+      "Energy",
+      "OnDamageTaken"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 145283082,
+        "InfosCount": 1,
+        "Rating": 12
+      },
+      {
+        "TemplateId": 829230652,
+        "InfosCount": 1,
+        "Rating": 12
+      },
+      {
+        "TemplateId": 740303044,
+        "InfosCount": 1,
+        "Rating": 12
+      }
+    ]
+  },
+  {
+    "TemplateId": 377171605,
+    "Name": "Armor_Evos_Might_OnDamageTaken",
+    "EquipSlot": 1,
+    "Rarity": 1,
+    "Tags": [
+      "1",
+      "Uncommon",
+      "Armor",
+      "Evos",
+      "Might",
+      "OnDamageTaken",
+      "Buff",
+      "Active"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 145283082,
+        "InfosCount": 1,
+        "Rating": 18
+      },
+      {
+        "TemplateId": 321640547,
+        "InfosCount": 1,
+        "Rating": 18
+      },
+      {
+        "TemplateId": 235245433,
+        "InfosCount": 1,
+        "Rating": 18
+      }
+    ]
+  },
+  {
+    "TemplateId": 2122680332,
+    "Name": "Weapon_Evos_GlanceOffensive",
+    "EquipSlot": 0,
+    "Rarity": 1,
+    "Tags": [
+      "1",
+      "Uncommon",
+      "Weapon",
+      "Evos",
+      "GlanceOffensive",
+      "Active"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 160986495,
+        "InfosCount": 2,
+        "Rating": 18
+      },
+      {
+        "TemplateId": 1484271328,
+        "InfosCount": 1,
+        "Rating": 18
+      },
+      {
+        "TemplateId": 33804822,
+        "InfosCount": 1,
+        "Rating": 18
+      }
+    ]
+  },
+  {
+    "TemplateId": 6401827,
+    "Name": "Exotic_Kaigan_Mark",
+    "EquipSlot": 2,
+    "Rarity": 4,
+    "Tags": [
+      "Exotic",
+      "KaiganGear",
+      "StrongholdLoot",
+      "HYBTStrongholdLoot",
+      "OmniStrongholdLoot",
+      "EvoSStrongholdLoot"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 49817675,
+        "InfosCount": 1,
+        "Rating": 36
+      },
+      {
+        "TemplateId": 113199564,
+        "InfosCount": 1,
+        "Rating": 36
+      },
+      {
+        "TemplateId": 1665684894,
+        "InfosCount": 1,
+        "Rating": 36
+      }
+    ]
+  },
+  {
+    "TemplateId": 937774453,
+    "Name": "Weapon_Evos_BlockOffensive",
+    "EquipSlot": 0,
+    "Rarity": 2,
+    "Tags": [
+      "2",
+      "Rare",
+      "Weapon",
+      "Evos",
+      "BlockOffensive",
+      "Active"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 160986495,
+        "InfosCount": 2,
+        "Rating": 24
+      },
+      {
+        "TemplateId": 1219385112,
+        "InfosCount": 1,
+        "Rating": 24
+      },
+      {
+        "TemplateId": 33804822,
+        "InfosCount": 1,
+        "Rating": 24
+      }
+    ]
+  },
+  {
+    "TemplateId": 1869393521,
+    "Name": "Armor_Omni_IncDmgDecrease",
+    "EquipSlot": 1,
+    "Rarity": 2,
+    "Tags": [
+      "2",
+      "Rare",
+      "Armor",
+      "Omni",
+      "IncDmgDecrease",
+      "Active"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 145283082,
+        "InfosCount": 1,
+        "Rating": 24
+      },
+      {
+        "TemplateId": 740303044,
+        "InfosCount": 1,
+        "Rating": 24
+      },
+      {
+        "TemplateId": 235245433,
+        "InfosCount": 1,
+        "Rating": 24
+      }
+    ]
+  },
+  {
+    "TemplateId": 1742088208,
+    "Name": "Trinket_Helio_StrengthReduction_Expertise",
+    "EquipSlot": 2,
+    "Rarity": 2,
+    "Tags": [
+      "2",
+      "Rare",
+      "Trinket",
+      "Evos",
+      "StrengthReduction",
+      "Expertise",
+      "Active",
+      "StrongholdLoot",
+      "EvoSStrongholdLoot"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 1974547753,
+        "InfosCount": 2,
+        "Rating": 24
+      },
+      {
+        "TemplateId": 113199564,
+        "InfosCount": 1,
+        "Rating": 24
+      }
+    ]
+  },
+  {
+    "TemplateId": 1193273124,
+    "Name": "Armor_Evos_CritDefensive",
+    "EquipSlot": 1,
+    "Rarity": 2,
+    "Tags": [
+      "2",
+      "Rare",
+      "Armor",
+      "Evos",
+      "CritDefensive",
+      "Active"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 145283082,
+        "InfosCount": 1,
+        "Rating": 24
+      },
+      {
+        "TemplateId": 196684972,
+        "InfosCount": 1,
+        "Rating": 24
+      },
+      {
+        "TemplateId": 740303044,
+        "InfosCount": 1,
+        "Rating": 24
+      }
+    ]
+  },
+  {
+    "TemplateId": 543287365,
+    "Name": "Trinket_Helio_MovementReduction_IncDmgReduction",
+    "EquipSlot": 2,
+    "Rarity": 1,
+    "Tags": [
+      "1",
+      "Uncommon",
+      "Trinket",
+      "Hyper",
+      "MovementReduction",
+      "IncDmgReduction",
+      "Active"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 822217271,
+        "InfosCount": 2,
+        "Rating": 18
+      },
+      {
+        "TemplateId": 113199564,
+        "InfosCount": 1,
+        "Rating": 18
+      }
+    ]
+  },
+  {
+    "TemplateId": 88366719,
+    "Name": "Weapon_Omni_Strength",
+    "EquipSlot": 0,
+    "Rarity": 0,
+    "Tags": [
+      "0",
+      "Common",
+      "Weapon",
+      "Omni",
+      "Strength",
+      "Active"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 160986495,
+        "InfosCount": 2,
+        "Rating": 6
+      },
+      {
+        "TemplateId": 113199564,
+        "InfosCount": 1,
+        "Rating": 12
+      },
+      {
+        "TemplateId": 33804822,
+        "InfosCount": 1,
+        "Rating": 12
+      }
+    ]
+  },
+  {
+    "TemplateId": 405810032,
+    "Name": "Armor_Omni_DodgeDefensive",
+    "EquipSlot": 1,
+    "Rarity": 0,
+    "Tags": [
+      "0",
+      "Common",
+      "Armor",
+      "Omni",
+      "DodgeDefensive",
+      "Active"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 145283082,
+        "InfosCount": 1,
+        "Rating": 12
+      },
+      {
+        "TemplateId": 1665684894,
+        "InfosCount": 1,
+        "Rating": 12
+      },
+      {
+        "TemplateId": 740303044,
+        "InfosCount": 1,
+        "Rating": 12
+      }
+    ]
+  },
+  {
+    "TemplateId": 114556748,
+    "Name": "Armor_Evos_Energy_OnDamageTaken",
+    "EquipSlot": 1,
+    "Rarity": 0,
+    "Tags": [
+      "0",
+      "Common",
+      "Armor",
+      "Evos",
+      "Energy",
+      "OnDamageTaken"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 145283082,
+        "InfosCount": 1,
+        "Rating": 12
+      },
+      {
+        "TemplateId": 829230652,
+        "InfosCount": 1,
+        "Rating": 12
+      },
+      {
+        "TemplateId": 740303044,
+        "InfosCount": 1,
+        "Rating": 12
+      }
+    ]
+  },
+  {
+    "TemplateId": 1795783272,
+    "Name": "Weapon_Omni_BlockOffensive",
+    "EquipSlot": 0,
+    "Rarity": 2,
+    "Tags": [
+      "2",
+      "Rare",
+      "Weapon",
+      "Omni",
+      "BlockOffensive",
+      "Active"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 160986495,
+        "InfosCount": 2,
+        "Rating": 24
+      },
+      {
+        "TemplateId": 1219385112,
+        "InfosCount": 1,
+        "Rating": 24
+      },
+      {
+        "TemplateId": 33804822,
+        "InfosCount": 1,
+        "Rating": 24
+      }
+    ]
+  },
+  {
+    "TemplateId": 802639186,
+    "Name": "Armor_Omni_IncDmgDecrease",
+    "EquipSlot": 1,
+    "Rarity": 0,
+    "Tags": [
+      "0",
+      "Common",
+      "Armor",
+      "Omni",
+      "IncDmgDecrease",
+      "Active"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 145283082,
+        "InfosCount": 1,
+        "Rating": 12
+      },
+      {
+        "TemplateId": 740303044,
+        "InfosCount": 1,
+        "Rating": 12
+      },
+      {
+        "TemplateId": 235245433,
+        "InfosCount": 1,
+        "Rating": 12
+      }
+    ]
+  },
+  {
+    "TemplateId": 36624732,
+    "Name": "Weapon_Helio_Root_OnDamageGiven",
+    "EquipSlot": 0,
+    "Rarity": 1,
+    "Tags": [
+      "1",
+      "Uncommon",
+      "Weapon",
+      "Helio",
+      "Root",
+      "OnDamageGiven",
+      "Debuff",
+      "Active"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 160986495,
+        "InfosCount": 2,
+        "Rating": 18
+      },
+      {
+        "TemplateId": 1774523219,
+        "InfosCount": 1,
+        "Rating": 18
+      },
+      {
+        "TemplateId": 113199564,
+        "InfosCount": 1,
+        "Rating": 18
+      }
+    ]
+  },
+  {
+    "TemplateId": 944997092,
+    "Name": "Armor_Helio_CritDefensive",
+    "EquipSlot": 1,
+    "Rarity": 2,
+    "Tags": [
+      "2",
+      "Rare",
+      "Armor",
+      "Helio",
+      "CritDefensive",
+      "Active"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 145283082,
+        "InfosCount": 1,
+        "Rating": 24
+      },
+      {
+        "TemplateId": 196684972,
+        "InfosCount": 1,
+        "Rating": 24
+      },
+      {
+        "TemplateId": 740303044,
+        "InfosCount": 1,
+        "Rating": 24
+      }
+    ]
+  },
+  {
+    "TemplateId": 872992943,
+    "Name": "Armor_Helio_GlanceDefensive",
+    "EquipSlot": 1,
+    "Rarity": 2,
+    "Tags": [
+      "2",
+      "Rare",
+      "Armor",
+      "Helio",
+      "GlanceDefensive",
+      "Active"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 145283082,
+        "InfosCount": 1,
+        "Rating": 24
+      },
+      {
+        "TemplateId": 2103829111,
+        "InfosCount": 1,
+        "Rating": 24
+      },
+      {
+        "TemplateId": 740303044,
+        "InfosCount": 1,
+        "Rating": 24
+      }
+    ]
+  },
+  {
+    "TemplateId": 637547282,
+    "Name": "Exotic_Nix",
+    "EquipSlot": 2,
+    "Rarity": 4,
+    "Tags": [
+      "Exotic",
+      "NixGear",
+      "StrongholdLoot",
+      "HYBTStrongholdLoot",
+      "OmniStrongholdLoot",
+      "EvoSStrongholdLoot"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 1731083039,
+        "InfosCount": 1,
+        "Rating": 36
+      },
+      {
+        "TemplateId": 1121456954,
+        "InfosCount": 1,
+        "Rating": 36
+      },
+      {
+        "TemplateId": 1525273722,
+        "InfosCount": 1,
+        "Rating": 36
+      }
+    ]
+  },
+  {
+    "TemplateId": 248192845,
+    "Name": "Trinket_Helio_Defense_Stack_OnDamageTaken",
+    "EquipSlot": 2,
+    "Rarity": 2,
+    "Tags": [
+      "2",
+      "Rare",
+      "Trinket",
+      "Hyper",
+      "Defense",
+      "Stack",
+      "OnDamageTaken",
+      "Active",
+      "StrongholdLoot",
+      "HYBTStrongholdLoot"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 744150829,
+        "InfosCount": 1,
+        "Rating": 24
+      },
+      {
+        "TemplateId": 113199564,
+        "InfosCount": 1,
+        "Rating": 24
+      }
+    ]
+  },
+  {
+    "TemplateId": 972197887,
+    "Name": "Weapon_Hyper_DodgeBreak_OnDamageGiven",
+    "EquipSlot": 0,
+    "Rarity": 2,
+    "Tags": [
+      "2",
+      "Rare",
+      "Weapon",
+      "Hyper",
+      "DodgeBreak",
+      "OnDamageGiven",
+      "Debuff",
+      "Active"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 160986495,
+        "InfosCount": 2,
+        "Rating": 24
+      },
+      {
+        "TemplateId": 619918917,
+        "InfosCount": 1,
+        "Rating": 24
+      },
+      {
+        "TemplateId": 113199564,
+        "InfosCount": 1,
+        "Rating": 24
+      }
+    ]
+  },
+  {
+    "TemplateId": 1925865415,
+    "Name": "Weapon_Evos_Plasma_OnDamageGiven",
+    "EquipSlot": 0,
+    "Rarity": 1,
+    "Tags": [
+      "1",
+      "Uncommon",
+      "Weapon",
+      "Evos",
+      "Plasma",
+      "OnDamageGiven",
+      "DoT",
+      "Debuff",
+      "Active"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 160986495,
+        "InfosCount": 2,
+        "Rating": 18
+      },
+      {
+        "TemplateId": 1290934497,
+        "InfosCount": 1,
+        "Rating": 18
+      },
+      {
+        "TemplateId": 113199564,
+        "InfosCount": 1,
+        "Rating": 18
+      }
+    ]
+  },
+  {
+    "TemplateId": 287732312,
+    "Name": "Weapon_Helio_Energy_OnDamageGiven",
+    "EquipSlot": 0,
+    "Rarity": 2,
+    "Tags": [
+      "2",
+      "Rare",
+      "Weapon",
+      "Helio",
+      "Energy",
+      "OnDamageGiven",
+      "Active"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 160986495,
+        "InfosCount": 2,
+        "Rating": 24
+      },
+      {
+        "TemplateId": 600762624,
+        "InfosCount": 1,
+        "Rating": 24
+      },
+      {
+        "TemplateId": 33804822,
+        "InfosCount": 1,
+        "Rating": 24
+      }
+    ]
+  },
+  {
+    "TemplateId": 1792701082,
+    "Name": "Weapon_Helio_CritOffensive",
+    "EquipSlot": 0,
+    "Rarity": 0,
+    "Tags": [
+      "0",
+      "Common",
+      "Weapon",
+      "Helio",
+      "CritOffensive",
+      "Active"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 160986495,
+        "InfosCount": 2,
+        "Rating": 6
+      },
+      {
+        "TemplateId": 1525273722,
+        "InfosCount": 1,
+        "Rating": 12
+      },
+      {
+        "TemplateId": 33804822,
+        "InfosCount": 1,
+        "Rating": 12
+      }
+    ]
+  },
+  {
+    "TemplateId": 564042578,
+    "Name": "Weapon_Omni_CritDamage",
+    "EquipSlot": 0,
+    "Rarity": 1,
+    "Tags": [
+      "1",
+      "Uncommon",
+      "Weapon",
+      "Omni",
+      "CritDamage",
+      "Active"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 160986495,
+        "InfosCount": 2,
+        "Rating": 18
+      },
+      {
+        "TemplateId": 1121456954,
+        "InfosCount": 1,
+        "Rating": 18
+      },
+      {
+        "TemplateId": 33804822,
+        "InfosCount": 1,
+        "Rating": 18
+      }
+    ]
+  },
+  {
+    "TemplateId": 639497901,
+    "Name": "Armor_Hyper_Energy_OnDamageTaken",
+    "EquipSlot": 1,
+    "Rarity": 1,
+    "Tags": [
+      "1",
+      "Uncommon",
+      "Armor",
+      "Hyper",
+      "Energy",
+      "OnDamageTaken",
+      "Active"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 145283082,
+        "InfosCount": 1,
+        "Rating": 18
+      },
+      {
+        "TemplateId": 829230652,
+        "InfosCount": 1,
+        "Rating": 18
+      },
+      {
+        "TemplateId": 740303044,
+        "InfosCount": 1,
+        "Rating": 18
+      }
+    ]
+  },
+  {
+    "TemplateId": 1358200101,
+    "Name": "Weapon_Helio_Weak_OnDamageGiven",
+    "EquipSlot": 0,
+    "Rarity": 2,
+    "Tags": [
+      "2",
+      "Rare",
+      "Weapon",
+      "Helio",
+      "Weak",
+      "OnDamageGiven",
+      "Debuff",
+      "Active"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 160986495,
+        "InfosCount": 2,
+        "Rating": 24
+      },
+      {
+        "TemplateId": 537991681,
+        "InfosCount": 1,
+        "Rating": 24
+      },
+      {
+        "TemplateId": 113199564,
+        "InfosCount": 1,
+        "Rating": 24
+      }
+    ]
+  },
+  {
+    "TemplateId": 2122921124,
+    "Name": "Weapon_Omni_CritOffensive",
+    "EquipSlot": 0,
+    "Rarity": 1,
+    "Tags": [
+      "1",
+      "Uncommon",
+      "Weapon",
+      "Omni",
+      "CritOffensive",
+      "Active"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 160986495,
+        "InfosCount": 2,
+        "Rating": 18
+      },
+      {
+        "TemplateId": 1525273722,
+        "InfosCount": 1,
+        "Rating": 18
+      },
+      {
+        "TemplateId": 33804822,
+        "InfosCount": 1,
+        "Rating": 18
+      }
+    ]
+  },
+  {
+    "TemplateId": 1077980554,
+    "Name": "Armor_Hyper_IncDmgDecrease",
+    "EquipSlot": 1,
+    "Rarity": 0,
+    "Tags": [
+      "0",
+      "Common",
+      "Armor",
+      "Hyper",
+      "IncDmgDecrease",
+      "Active"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 145283082,
+        "InfosCount": 1,
+        "Rating": 12
+      },
+      {
+        "TemplateId": 740303044,
+        "InfosCount": 1,
+        "Rating": 12
+      },
+      {
+        "TemplateId": 235245433,
+        "InfosCount": 1,
+        "Rating": 12
+      }
+    ]
+  },
+  {
+    "TemplateId": 1430042577,
+    "Name": "Armor_Omni_Energize_OnDamageTaken",
+    "EquipSlot": 1,
+    "Rarity": 1,
+    "Tags": [
+      "1",
+      "Uncommon",
+      "Armor",
+      "Omni",
+      "Energize",
+      "OnDamageTaken",
+      "Buff",
+      "Active"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 145283082,
+        "InfosCount": 1,
+        "Rating": 18
+      },
+      {
+        "TemplateId": 1663191176,
+        "InfosCount": 1,
+        "Rating": 18
+      },
+      {
+        "TemplateId": 235245433,
+        "InfosCount": 1,
+        "Rating": 18
+      }
+    ]
+  },
+  {
+    "TemplateId": 1218680024,
+    "Name": "Weapon_Hyper_DodgeBreak_OnDamageGiven",
+    "EquipSlot": 0,
+    "Rarity": 1,
+    "Tags": [
+      "1",
+      "Uncommon",
+      "Weapon",
+      "Hyper",
+      "DodgeBreak",
+      "OnDamageGiven",
+      "Debuff",
+      "Active"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 160986495,
+        "InfosCount": 2,
+        "Rating": 18
+      },
+      {
+        "TemplateId": 619918917,
+        "InfosCount": 1,
+        "Rating": 18
+      },
+      {
+        "TemplateId": 113199564,
+        "InfosCount": 1,
+        "Rating": 18
+      }
+    ]
+  },
+  {
+    "TemplateId": 881629131,
+    "Name": "Weapon_Evos_GlanceOffensive",
+    "EquipSlot": 0,
+    "Rarity": 2,
+    "Tags": [
+      "2",
+      "Rare",
+      "Weapon",
+      "Evos",
+      "GlanceOffensive",
+      "Active"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 160986495,
+        "InfosCount": 2,
+        "Rating": 24
+      },
+      {
+        "TemplateId": 1484271328,
+        "InfosCount": 1,
+        "Rating": 24
+      },
+      {
+        "TemplateId": 33804822,
+        "InfosCount": 1,
+        "Rating": 24
+      }
+    ]
+  },
+  {
+    "TemplateId": 1369608944,
+    "Name": "Armor_Evos_Unstoppable_OnDamageGiven",
+    "EquipSlot": 1,
+    "Rarity": 2,
+    "Tags": [
+      "2",
+      "Rare",
+      "Armor",
+      "Evos",
+      "Unstoppable",
+      "OnDamageGiven",
+      "Buff",
+      "Active"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 145283082,
+        "InfosCount": 1,
+        "Rating": 24
+      },
+      {
+        "TemplateId": 1409422016,
+        "InfosCount": 1,
+        "Rating": 24
+      },
+      {
+        "TemplateId": 235245433,
+        "InfosCount": 1,
+        "Rating": 24
+      }
+    ]
+  },
+  {
+    "TemplateId": 2130903666,
+    "Name": "Armor_Evos_Unstoppable_OnDamageTaken",
+    "EquipSlot": 1,
+    "Rarity": 1,
+    "Tags": [
+      "1",
+      "Uncommon",
+      "Armor",
+      "Evos",
+      "Unstoppable",
+      "OnDamageTaken",
+      "Buff",
+      "Active"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 145283082,
+        "InfosCount": 1,
+        "Rating": 18
+      },
+      {
+        "TemplateId": 479481727,
+        "InfosCount": 1,
+        "Rating": 18
+      },
+      {
+        "TemplateId": 235245433,
+        "InfosCount": 1,
+        "Rating": 18
+      }
+    ]
+  },
+  {
+    "TemplateId": 1594814648,
+    "Name": "Exotic_SuRen_StatusImmunity",
+    "EquipSlot": 2,
+    "Rarity": 4,
+    "Tags": [
+      "Exotic",
+      "SuRenGear",
+      "StrongholdLoot",
+      "HYBTStrongholdLoot",
+      "OmniStrongholdLoot",
+      "EvoSStrongholdLoot"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 1289404108,
+        "InfosCount": 1,
+        "Rating": 36
+      },
+      {
+        "TemplateId": 1449156701,
+        "InfosCount": 1,
+        "Rating": 36
+      }
+    ]
+  },
+  {
+    "TemplateId": 1024030184,
+    "Name": "Weapon_Evos_ArmorBreak_OnDamageGiven",
+    "EquipSlot": 0,
+    "Rarity": 2,
+    "Tags": [
+      "2",
+      "Rare",
+      "Weapon",
+      "Evos",
+      "ArmorBreak",
+      "OnDamageGiven",
+      "Debuff",
+      "Active"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 160986495,
+        "InfosCount": 2,
+        "Rating": 24
+      },
+      {
+        "TemplateId": 1641567183,
+        "InfosCount": 1,
+        "Rating": 24
+      },
+      {
+        "TemplateId": 113199564,
+        "InfosCount": 1,
+        "Rating": 24
+      }
+    ]
+  },
+  {
+    "TemplateId": 1631301552,
+    "Name": "Weapon_Helio_GlanceOffensive",
+    "EquipSlot": 0,
+    "Rarity": 2,
+    "Tags": [
+      "2",
+      "Rare",
+      "Weapon",
+      "Helio",
+      "GlanceOffensive",
+      "Active"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 160986495,
+        "InfosCount": 2,
+        "Rating": 24
+      },
+      {
+        "TemplateId": 1484271328,
+        "InfosCount": 1,
+        "Rating": 24
+      },
+      {
+        "TemplateId": 33804822,
+        "InfosCount": 1,
+        "Rating": 24
+      }
+    ]
+  },
+  {
+    "TemplateId": 240231160,
+    "Name": "Trinket_Helio_AoE_Damage_OnKill",
+    "EquipSlot": 2,
+    "Rarity": 1,
+    "Tags": [
+      "1",
+      "Uncommon",
+      "Trinket",
+      "Omni",
+      "AoE",
+      "Damage",
+      "OnKill",
+      "Active"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 1765716549,
+        "InfosCount": 1,
+        "Rating": 18
+      },
+      {
+        "TemplateId": 113199564,
+        "InfosCount": 1,
+        "Rating": 18
+      }
+    ]
+  },
+  {
+    "TemplateId": 1965775212,
+    "Name": "Armor_Evos_IncDmgDecrease",
+    "EquipSlot": 1,
+    "Rarity": 0,
+    "Tags": [
+      "0",
+      "Common",
+      "Armor",
+      "Evos",
+      "IncDmgDecrease",
+      "Active"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 145283082,
+        "InfosCount": 1,
+        "Rating": 12
+      },
+      {
+        "TemplateId": 740303044,
+        "InfosCount": 1,
+        "Rating": 12
+      },
+      {
+        "TemplateId": 235245433,
+        "InfosCount": 1,
+        "Rating": 12
+      }
+    ]
+  },
+  {
+    "TemplateId": 1463384091,
+    "Name": "Weapon_Omni_CritDamage",
+    "EquipSlot": 0,
+    "Rarity": 2,
+    "Tags": [
+      "2",
+      "Rare",
+      "Weapon",
+      "Omni",
+      "CritDamage",
+      "Active"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 160986495,
+        "InfosCount": 2,
+        "Rating": 24
+      },
+      {
+        "TemplateId": 1121456954,
+        "InfosCount": 1,
+        "Rating": 24
+      },
+      {
+        "TemplateId": 33804822,
+        "InfosCount": 1,
+        "Rating": 24
+      }
+    ]
+  },
+  {
+    "TemplateId": 221334368,
+    "Name": "Armor_Helio_Haste_OnDamageGiven",
+    "EquipSlot": 1,
+    "Rarity": 1,
+    "Tags": [
+      "1",
+      "Uncommon",
+      "Armor",
+      "Helio",
+      "Haste",
+      "OnDamageGiven",
+      "Buff",
+      "Active"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 145283082,
+        "InfosCount": 1,
+        "Rating": 18
+      },
+      {
+        "TemplateId": 2071904819,
+        "InfosCount": 1,
+        "Rating": 18
+      },
+      {
+        "TemplateId": 235245433,
+        "InfosCount": 1,
+        "Rating": 18
+      }
+    ]
+  },
+  {
+    "TemplateId": 1679462899,
+    "Name": "Armor_Helio_Unstoppable_OnDamageGiven",
+    "EquipSlot": 1,
+    "Rarity": 1,
+    "Tags": [
+      "1",
+      "Uncommon",
+      "Armor",
+      "Helio",
+      "Unstoppable",
+      "OnDamageGiven",
+      "Buff",
+      "Active"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 145283082,
+        "InfosCount": 1,
+        "Rating": 18
+      },
+      {
+        "TemplateId": 1409422016,
+        "InfosCount": 1,
+        "Rating": 18
+      },
+      {
+        "TemplateId": 235245433,
+        "InfosCount": 1,
+        "Rating": 18
+      }
+    ]
+  },
+  {
+    "TemplateId": 1389168216,
+    "Name": "Armor_Evos_IncHealingIncrease",
+    "EquipSlot": 1,
+    "Rarity": 0,
+    "Tags": [
+      "0",
+      "Common",
+      "Armor",
+      "Evos",
+      "IncHealingIncrease",
+      "Active"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 145283082,
+        "InfosCount": 1,
+        "Rating": 12
+      },
+      {
+        "TemplateId": 235245433,
+        "InfosCount": 1,
+        "Rating": 12
+      },
+      {
+        "TemplateId": 740303044,
+        "InfosCount": 1,
+        "Rating": 12
+      }
+    ]
+  },
+  {
+    "TemplateId": 1763285176,
+    "Name": "Weapon_Hyper_Strength",
+    "EquipSlot": 0,
+    "Rarity": 2,
+    "Tags": [
+      "2",
+      "Rare",
+      "Weapon",
+      "Hyper",
+      "Strength",
+      "Active"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 160986495,
+        "InfosCount": 2,
+        "Rating": 24
+      },
+      {
+        "TemplateId": 113199564,
+        "InfosCount": 1,
+        "Rating": 24
+      },
+      {
+        "TemplateId": 33804822,
+        "InfosCount": 1,
+        "Rating": 24
+      }
+    ]
+  },
+  {
+    "TemplateId": 1522020168,
+    "Name": "Weapon_Evos_Expertise",
+    "EquipSlot": 0,
+    "Rarity": 2,
+    "Tags": [
+      "2",
+      "Rare",
+      "Weapon",
+      "Evos",
+      "Expertise",
+      "Active"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 160986495,
+        "InfosCount": 2,
+        "Rating": 24
+      },
+      {
+        "TemplateId": 33804822,
+        "InfosCount": 1,
+        "Rating": 24
+      },
+      {
+        "TemplateId": 113199564,
+        "InfosCount": 1,
+        "Rating": 24
+      }
+    ]
+  },
+  {
+    "TemplateId": 1576192897,
+    "Name": "Armor_Hyper_Energy_OnDamageTaken",
+    "EquipSlot": 1,
+    "Rarity": 2,
+    "Tags": [
+      "2",
+      "Rare",
+      "Armor",
+      "Hyper",
+      "Energy",
+      "OnDamageTaken",
+      "Active"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 145283082,
+        "InfosCount": 1,
+        "Rating": 24
+      },
+      {
+        "TemplateId": 829230652,
+        "InfosCount": 1,
+        "Rating": 24
+      },
+      {
+        "TemplateId": 740303044,
+        "InfosCount": 1,
+        "Rating": 24
+      }
+    ]
+  },
+  {
+    "TemplateId": 2050282842,
+    "Name": "Exotic_Asana_Reflect",
+    "EquipSlot": 2,
+    "Rarity": 4,
+    "Tags": [
+      "Exotic",
+      "AsanaGear",
+      "StrongholdLoot",
+      "HYBTStrongholdLoot",
+      "OmniStrongholdLoot",
+      "EvoSStrongholdLoot"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 241595320,
+        "InfosCount": 1,
+        "Rating": 36
+      },
+      {
+        "TemplateId": 1449156701,
+        "InfosCount": 1,
+        "Rating": 36
+      },
+      {
+        "TemplateId": 235245433,
+        "InfosCount": 1,
+        "Rating": 36
+      }
+    ]
+  },
+  {
+    "TemplateId": 1260427536,
+    "Name": "Trinket_Helio_MovementIncrease",
+    "EquipSlot": 2,
+    "Rarity": 1,
+    "Tags": [
+      "1",
+      "Uncommon",
+      "Trinket",
+      "Helio",
+      "MovementIncrease",
+      "Active"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 1776120167,
+        "InfosCount": 1,
+        "Rating": 18
+      },
+      {
+        "TemplateId": 113199564,
+        "InfosCount": 1,
+        "Rating": 18
+      }
+    ]
+  },
+  {
+    "TemplateId": 1753932036,
+    "Name": "Armor_Omni_IncHealingIncrease",
+    "EquipSlot": 1,
+    "Rarity": 1,
+    "Tags": [
+      "1",
+      "Uncommon",
+      "Armor",
+      "Omni",
+      "IncHealingIncrease",
+      "Active"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 145283082,
+        "InfosCount": 1,
+        "Rating": 18
+      },
+      {
+        "TemplateId": 235245433,
+        "InfosCount": 1,
+        "Rating": 18
+      },
+      {
+        "TemplateId": 740303044,
+        "InfosCount": 1,
+        "Rating": 18
+      }
+    ]
+  },
+  {
+    "TemplateId": 1180181908,
+    "Name": "Armor_Evos_Unstoppable_OnDamageGiven",
+    "EquipSlot": 1,
+    "Rarity": 1,
+    "Tags": [
+      "1",
+      "Uncommon",
+      "Armor",
+      "Evos",
+      "Unstoppable",
+      "OnDamageGiven",
+      "Buff",
+      "Active"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 145283082,
+        "InfosCount": 1,
+        "Rating": 18
+      },
+      {
+        "TemplateId": 1409422016,
+        "InfosCount": 1,
+        "Rating": 18
+      },
+      {
+        "TemplateId": 235245433,
+        "InfosCount": 1,
+        "Rating": 18
+      }
+    ]
+  },
+  {
+    "TemplateId": 1342145422,
+    "Name": "Trinket_Helio_StatusImmunity",
+    "EquipSlot": 2,
+    "Rarity": 2,
+    "Tags": [
+      "2",
+      "Rare",
+      "Trinket",
+      "Helio",
+      "StatusImmunity",
+      "StrongholdLoot"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 962186688,
+        "InfosCount": 1,
+        "Rating": 24
+      },
+      {
+        "TemplateId": 113199564,
+        "InfosCount": 1,
+        "Rating": 24
+      }
+    ]
+  },
+  {
+    "TemplateId": 526946122,
+    "Name": "Armor_Hyper_IncHealingIncrease",
+    "EquipSlot": 1,
+    "Rarity": 2,
+    "Tags": [
+      "2",
+      "Rare",
+      "Armor",
+      "Hyper",
+      "IncHealingIncrease",
+      "Active"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 145283082,
+        "InfosCount": 1,
+        "Rating": 24
+      },
+      {
+        "TemplateId": 235245433,
+        "InfosCount": 1,
+        "Rating": 24
+      },
+      {
+        "TemplateId": 740303044,
+        "InfosCount": 1,
+        "Rating": 24
+      }
+    ]
+  },
+  {
+    "TemplateId": 775675259,
+    "Name": "Armor_Evos_IncDmgDecrease",
+    "EquipSlot": 1,
+    "Rarity": 1,
+    "Tags": [
+      "1",
+      "Uncommon",
+      "Armor",
+      "Evos",
+      "IncDmgDecrease",
+      "Active"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 145283082,
+        "InfosCount": 1,
+        "Rating": 18
+      },
+      {
+        "TemplateId": 740303044,
+        "InfosCount": 1,
+        "Rating": 18
+      },
+      {
+        "TemplateId": 235245433,
+        "InfosCount": 1,
+        "Rating": 18
+      }
+    ]
+  },
+  {
+    "TemplateId": 936075753,
+    "Name": "Armor_Hyper_GlanceDefensive",
+    "EquipSlot": 1,
+    "Rarity": 0,
+    "Tags": [
+      "0",
+      "Common",
+      "Armor",
+      "Hyper",
+      "GlanceDefensive",
+      "Active"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 145283082,
+        "InfosCount": 1,
+        "Rating": 12
+      },
+      {
+        "TemplateId": 2103829111,
+        "InfosCount": 1,
+        "Rating": 12
+      },
+      {
+        "TemplateId": 740303044,
+        "InfosCount": 1,
+        "Rating": 12
+      }
+    ]
+  },
+  {
+    "TemplateId": 501572348,
+    "Name": "Weapon_Helio_Strength",
+    "EquipSlot": 0,
+    "Rarity": 1,
+    "Tags": [
+      "1",
+      "Uncommon",
+      "Weapon",
+      "Helio",
+      "Strength",
+      "Active"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 160986495,
+        "InfosCount": 2,
+        "Rating": 18
+      },
+      {
+        "TemplateId": 113199564,
+        "InfosCount": 1,
+        "Rating": 18
+      },
+      {
+        "TemplateId": 33804822,
+        "InfosCount": 1,
+        "Rating": 18
+      }
+    ]
+  },
+  {
+    "TemplateId": 1900526560,
+    "Name": "Weapon_Helio_DodgeOffensive",
+    "EquipSlot": 0,
+    "Rarity": 2,
+    "Tags": [
+      "2",
+      "Rare",
+      "Weapon",
+      "Helio",
+      "DodgeOffensive"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 160986495,
+        "InfosCount": 2,
+        "Rating": 24
+      },
+      {
+        "TemplateId": 2021253231,
+        "InfosCount": 1,
+        "Rating": 24
+      },
+      {
+        "TemplateId": 33804822,
+        "InfosCount": 1,
+        "Rating": 24
+      }
+    ]
+  },
+  {
+    "TemplateId": 383950671,
+    "Name": "Armor_Hyper_IncHealingIncrease",
+    "EquipSlot": 1,
+    "Rarity": 1,
+    "Tags": [
+      "1",
+      "Uncommon",
+      "Armor",
+      "Hyper",
+      "IncHealingIncrease",
+      "Active"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 145283082,
+        "InfosCount": 1,
+        "Rating": 18
+      },
+      {
+        "TemplateId": 235245433,
+        "InfosCount": 1,
+        "Rating": 18
+      },
+      {
+        "TemplateId": 740303044,
+        "InfosCount": 1,
+        "Rating": 18
+      }
+    ]
+  },
+  {
+    "TemplateId": 1329893767,
+    "Name": "Trinket_Helio_Vulnerable_Might_OnDamageGiven",
+    "EquipSlot": 2,
+    "Rarity": 2,
+    "Tags": [
+      "2",
+      "Rare",
+      "Trinket",
+      "Hyper",
+      "Vulnerable",
+      "Might",
+      "OnDamageGiven",
+      "Active",
+      "StrongholdLoot",
+      "HYBTStrongholdLoot"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 1801121639,
+        "InfosCount": 1,
+        "Rating": 24
+      },
+      {
+        "TemplateId": 113199564,
+        "InfosCount": 1,
+        "Rating": 24
+      }
+    ]
+  },
+  {
+    "TemplateId": 440773367,
+    "Name": "Armor_Omni_Energize_OnDamageTaken",
+    "EquipSlot": 1,
+    "Rarity": 2,
+    "Tags": [
+      "2",
+      "Rare",
+      "Armor",
+      "Omni",
+      "Energize",
+      "OnDamageTaken",
+      "Buff",
+      "Active"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 145283082,
+        "InfosCount": 1,
+        "Rating": 24
+      },
+      {
+        "TemplateId": 1663191176,
+        "InfosCount": 1,
+        "Rating": 24
+      },
+      {
+        "TemplateId": 235245433,
+        "InfosCount": 1,
+        "Rating": 24
+      }
+    ]
+  },
+  {
+    "TemplateId": 1365614489,
+    "Name": "Trinket_Helio_StatusImmunity",
+    "EquipSlot": 2,
+    "Rarity": 1,
+    "Tags": [
+      "1",
+      "Uncommon",
+      "Trinket",
+      "Helio",
+      "StatusImmunity"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 962186688,
+        "InfosCount": 1,
+        "Rating": 18
+      },
+      {
+        "TemplateId": 113199564,
+        "InfosCount": 1,
+        "Rating": 18
+      }
+    ]
+  },
+  {
+    "TemplateId": 1508183655,
+    "Name": "Trinket_Helio_EnergyMult",
+    "EquipSlot": 2,
+    "Rarity": 2,
+    "Tags": [
+      "2",
+      "Rare",
+      "Trinket",
+      "Helio",
+      "EnergyMult",
+      "Active",
+      "StrongholdLoot"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 2064930214,
+        "InfosCount": 1,
+        "Rating": 24
+      },
+      {
+        "TemplateId": 113199564,
+        "InfosCount": 1,
+        "Rating": 24
+      }
+    ]
+  },
+  {
+    "TemplateId": 1538107769,
+    "Name": "Trinket_Helio_Energy_OnTurnStart",
+    "EquipSlot": 2,
+    "Rarity": 1,
+    "Tags": [
+      "1",
+      "Uncommon",
+      "Trinket",
+      "Helio",
+      "Energy",
+      "OnTurnStart",
+      "Active"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 1491336243,
+        "InfosCount": 1,
+        "Rating": 18
+      },
+      {
+        "TemplateId": 113199564,
+        "InfosCount": 1,
+        "Rating": 18
+      }
+    ]
+  },
+  {
+    "TemplateId": 942846432,
+    "Name": "Armor_Helio_Unstoppable_OnDamageGiven",
+    "EquipSlot": 1,
+    "Rarity": 2,
+    "Tags": [
+      "2",
+      "Rare",
+      "Armor",
+      "Helio",
+      "Unstoppable",
+      "OnDamageGiven",
+      "Buff",
+      "Active"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 145283082,
+        "InfosCount": 1,
+        "Rating": 24
+      },
+      {
+        "TemplateId": 1409422016,
+        "InfosCount": 1,
+        "Rating": 24
+      },
+      {
+        "TemplateId": 235245433,
+        "InfosCount": 1,
+        "Rating": 24
+      }
+    ]
+  },
+  {
+    "TemplateId": 1363161519,
+    "Name": "Weapon_Helio_Root_OnDamageGiven",
+    "EquipSlot": 0,
+    "Rarity": 2,
+    "Tags": [
+      "2",
+      "Rare",
+      "Weapon",
+      "Helio",
+      "Root",
+      "OnDamageGiven",
+      "Debuff",
+      "Active"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 160986495,
+        "InfosCount": 2,
+        "Rating": 24
+      },
+      {
+        "TemplateId": 1774523219,
+        "InfosCount": 1,
+        "Rating": 24
+      },
+      {
+        "TemplateId": 113199564,
+        "InfosCount": 1,
+        "Rating": 24
+      }
+    ]
+  },
+  {
+    "TemplateId": 1041745122,
+    "Name": "Trinket_Helio_AoE_PercHeal_OnDeath",
+    "EquipSlot": 2,
+    "Rarity": 2,
+    "Tags": [
+      "2",
+      "Rare",
+      "Trinket",
+      "Evos",
+      "AoE",
+      "PercHeal",
+      "OnDeath",
+      "Active",
+      "StrongholdLoot",
+      "EvoSStrongholdLoot"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 442985987,
+        "InfosCount": 1,
+        "Rating": 24
+      },
+      {
+        "TemplateId": 113199564,
+        "InfosCount": 1,
+        "Rating": 24
+      }
+    ]
+  },
+  {
+    "TemplateId": 2023619879,
+    "Name": "Exotic_Helio_ChainDmg",
+    "EquipSlot": 2,
+    "Rarity": 4,
+    "Tags": [
+      "Exotic",
+      "HelioGear",
+      "StrongholdLoot",
+      "HYBTStrongholdLoot",
+      "OmniStrongholdLoot",
+      "EvoSStrongholdLoot"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 792827489,
+        "InfosCount": 1,
+        "Rating": 36
+      },
+      {
+        "TemplateId": 2021253231,
+        "InfosCount": 1,
+        "Rating": 36
+      }
+    ]
+  },
+  {
+    "TemplateId": 731960039,
+    "Name": "Weapon_Helio_GlanceOffensive",
+    "EquipSlot": 0,
+    "Rarity": 1,
+    "Tags": [
+      "1",
+      "Uncommon",
+      "Weapon",
+      "Helio",
+      "GlanceOffensive",
+      "Active"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 160986495,
+        "InfosCount": 2,
+        "Rating": 18
+      },
+      {
+        "TemplateId": 1484271328,
+        "InfosCount": 1,
+        "Rating": 18
+      },
+      {
+        "TemplateId": 33804822,
+        "InfosCount": 1,
+        "Rating": 18
+      }
+    ]
+  },
+  {
+    "TemplateId": 344948455,
+    "Name": "Armor_Hyper_Energize_OnDamageGiven",
+    "EquipSlot": 1,
+    "Rarity": 1,
+    "Tags": [
+      "1",
+      "Uncommon",
+      "Armor",
+      "Hyper",
+      "Energize",
+      "OnDamageGiven",
+      "Buff",
+      "Active"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 145283082,
+        "InfosCount": 1,
+        "Rating": 18
+      },
+      {
+        "TemplateId": 554524919,
+        "InfosCount": 1,
+        "Rating": 18
+      },
+      {
+        "TemplateId": 235245433,
+        "InfosCount": 1,
+        "Rating": 18
+      }
+    ]
+  },
+  {
+    "TemplateId": 1368154630,
+    "Name": "Weapon_Helio_CritOffensive",
+    "EquipSlot": 0,
+    "Rarity": 2,
+    "Tags": [
+      "2",
+      "Rare",
+      "Weapon",
+      "Helio",
+      "CritOffensive",
+      "Active"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 160986495,
+        "InfosCount": 2,
+        "Rating": 24
+      },
+      {
+        "TemplateId": 1525273722,
+        "InfosCount": 1,
+        "Rating": 24
+      },
+      {
+        "TemplateId": 33804822,
+        "InfosCount": 1,
+        "Rating": 24
+      }
+    ]
+  },
+  {
+    "TemplateId": 315061458,
+    "Name": "Armor_Helio_CritDefensive",
+    "EquipSlot": 1,
+    "Rarity": 1,
+    "Tags": [
+      "1",
+      "Uncommon",
+      "Armor",
+      "Helio",
+      "CritDefensive",
+      "Active"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 145283082,
+        "InfosCount": 1,
+        "Rating": 18
+      },
+      {
+        "TemplateId": 196684972,
+        "InfosCount": 1,
+        "Rating": 18
+      },
+      {
+        "TemplateId": 740303044,
+        "InfosCount": 1,
+        "Rating": 18
+      }
+    ]
+  },
+  {
+    "TemplateId": 1699367832,
+    "Name": "Weapon_Helio_Strength",
+    "EquipSlot": 0,
+    "Rarity": 0,
+    "Tags": [
+      "0",
+      "Common",
+      "Weapon",
+      "Helio",
+      "Strength",
+      "Active"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 160986495,
+        "InfosCount": 2,
+        "Rating": 6
+      },
+      {
+        "TemplateId": 113199564,
+        "InfosCount": 1,
+        "Rating": 12
+      },
+      {
+        "TemplateId": 33804822,
+        "InfosCount": 1,
+        "Rating": 12
+      }
+    ]
+  },
+  {
+    "TemplateId": 2071843502,
+    "Name": "Weapon_Helio_CritDamage",
+    "EquipSlot": 0,
+    "Rarity": 0,
+    "Tags": [
+      "0",
+      "Common",
+      "Weapon",
+      "Helio",
+      "CritDamage",
+      "Active"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 1121456954,
+        "InfosCount": 1,
+        "Rating": 6
+      },
+      {
+        "TemplateId": 33804822,
+        "InfosCount": 1,
+        "Rating": 12
+      }
+    ]
+  },
+  {
+    "TemplateId": 579551527,
+    "Name": "Armor_Helio_Unstoppable_OnDamageTaken",
+    "EquipSlot": 1,
+    "Rarity": 1,
+    "Tags": [
+      "1",
+      "Uncommon",
+      "Armor",
+      "Helio",
+      "Unstoppable",
+      "OnDamageTaken",
+      "Buff",
+      "Active"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 145283082,
+        "InfosCount": 1,
+        "Rating": 18
+      },
+      {
+        "TemplateId": 479481727,
+        "InfosCount": 1,
+        "Rating": 18
+      },
+      {
+        "TemplateId": 235245433,
+        "InfosCount": 1,
+        "Rating": 18
+      }
+    ]
+  },
+  {
+    "TemplateId": 78044616,
+    "Name": "Exotic_Garrison_Missiles",
+    "EquipSlot": 2,
+    "Rarity": 4,
+    "Tags": [
+      "Exotic",
+      "GarrisonGear",
+      "StrongholdLoot",
+      "HYBTStrongholdLoot",
+      "OmniStrongholdLoot",
+      "EvoSStrongholdLoot"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 849207928,
+        "InfosCount": 1,
+        "Rating": 36
+      },
+      {
+        "TemplateId": 740303044,
+        "InfosCount": 1,
+        "Rating": 36
+      },
+      {
+        "TemplateId": 196684972,
+        "InfosCount": 1,
+        "Rating": 36
+      }
+    ]
+  },
+  {
+    "TemplateId": 1261739554,
+    "Name": "Weapon_Omni_Rupture_OnDamageGiven",
+    "EquipSlot": 0,
+    "Rarity": 2,
+    "Tags": [
+      "2",
+      "Rare",
+      "Weapon",
+      "Omni",
+      "Rupture",
+      "OnDamageGiven",
+      "DoT",
+      "Debuff",
+      "Active"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 160986495,
+        "InfosCount": 2,
+        "Rating": 24
+      },
+      {
+        "TemplateId": 839699064,
+        "InfosCount": 1,
+        "Rating": 24
+      },
+      {
+        "TemplateId": 113199564,
+        "InfosCount": 1,
+        "Rating": 24
+      }
+    ]
+  },
+  {
+    "TemplateId": 277894851,
+    "Name": "Trinket_Helio_Strength_VsWounded",
+    "EquipSlot": 2,
+    "Rarity": 1,
+    "Tags": [
+      "1",
+      "Uncommon",
+      "Trinket",
+      "Omni",
+      "Strength",
+      "VsWounded",
+      "Active"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 567032034,
+        "InfosCount": 1,
+        "Rating": 18
+      },
+      {
+        "TemplateId": 113199564,
+        "InfosCount": 1,
+        "Rating": 18
+      }
+    ]
+  },
+  {
+    "TemplateId": 14499326,
+    "Name": "Armor_Evos_CritDefensive",
+    "EquipSlot": 1,
+    "Rarity": 0,
+    "Tags": [
+      "0",
+      "Common",
+      "Armor",
+      "Evos",
+      "CritDefensive",
+      "Active"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 145283082,
+        "InfosCount": 1,
+        "Rating": 12
+      },
+      {
+        "TemplateId": 196684972,
+        "InfosCount": 1,
+        "Rating": 12
+      },
+      {
+        "TemplateId": 740303044,
+        "InfosCount": 1,
+        "Rating": 12
+      }
+    ]
+  },
+  {
+    "TemplateId": 2034624780,
+    "Name": "Weapon_Helio_GlanceOffensive",
+    "EquipSlot": 0,
+    "Rarity": 0,
+    "Tags": [
+      "0",
+      "Common",
+      "Weapon",
+      "Helio",
+      "GlanceOffensive",
+      "Active"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 160986495,
+        "InfosCount": 2,
+        "Rating": 6
+      },
+      {
+        "TemplateId": 1484271328,
+        "InfosCount": 1,
+        "Rating": 12
+      },
+      {
+        "TemplateId": 33804822,
+        "InfosCount": 1,
+        "Rating": 12
+      }
+    ]
+  },
+  {
+    "TemplateId": 721686021,
+    "Name": "Armor_Hyper_GlanceDefensive",
+    "EquipSlot": 1,
+    "Rarity": 1,
+    "Tags": [
+      "1",
+      "Uncommon",
+      "Armor",
+      "Hyper",
+      "GlanceDefensive",
+      "Active"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 145283082,
+        "InfosCount": 1,
+        "Rating": 18
+      },
+      {
+        "TemplateId": 2103829111,
+        "InfosCount": 1,
+        "Rating": 18
+      },
+      {
+        "TemplateId": 740303044,
+        "InfosCount": 1,
+        "Rating": 18
+      }
+    ]
+  },
+  {
+    "TemplateId": 1566845499,
+    "Name": "Trinket_Helio_AoE_Damage_OnKill",
+    "EquipSlot": 2,
+    "Rarity": 2,
+    "Tags": [
+      "2",
+      "Rare",
+      "Trinket",
+      "Omni",
+      "AoE",
+      "Damage",
+      "OnKill",
+      "Active",
+      "StrongholdLoot",
+      "OmniStrongholdLoot"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 1765716549,
+        "InfosCount": 1,
+        "Rating": 24
+      },
+      {
+        "TemplateId": 113199564,
+        "InfosCount": 1,
+        "Rating": 24
+      }
+    ]
+  },
+  {
+    "TemplateId": 1906441155,
+    "Name": "Weapon_Omni_Rupture_OnDamageGiven",
+    "EquipSlot": 0,
+    "Rarity": 1,
+    "Tags": [
+      "1",
+      "Uncommon",
+      "Weapon",
+      "Omni",
+      "Rupture",
+      "OnDamageGiven",
+      "DoT",
+      "Debuff",
+      "Active"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 160986495,
+        "InfosCount": 2,
+        "Rating": 18
+      },
+      {
+        "TemplateId": 839699064,
+        "InfosCount": 1,
+        "Rating": 18
+      },
+      {
+        "TemplateId": 113199564,
+        "InfosCount": 1,
+        "Rating": 18
+      }
+    ]
+  },
+  {
+    "TemplateId": 704154579,
+    "Name": "Trinket_Helio_Might_OnVulnApply",
+    "EquipSlot": 2,
+    "Rarity": 1,
+    "Tags": [
+      "1",
+      "Uncommon",
+      "Trinket",
+      "Helio",
+      "Might",
+      "OnVulnApply"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 70884412,
+        "InfosCount": 1,
+        "Rating": 18
+      },
+      {
+        "TemplateId": 113199564,
+        "InfosCount": 1,
+        "Rating": 18
+      }
+    ]
+  },
+  {
+    "TemplateId": 647735364,
+    "Name": "Trinket_Helio_Strength_VsWounded",
+    "EquipSlot": 2,
+    "Rarity": 2,
+    "Tags": [
+      "2",
+      "Rare",
+      "Trinket",
+      "Omni",
+      "Strength",
+      "VsWounded",
+      "Active",
+      "StrongholdLoot",
+      "OmniStrongholdLoot"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 113199564,
+        "InfosCount": 1,
+        "Rating": 24
+      },
+      {
+        "TemplateId": 33804822,
+        "InfosCount": 1,
+        "Rating": 24
+      }
+    ]
+  },
+  {
+    "TemplateId": 1442699096,
+    "Name": "Trinket_Helio_Energy_OnTurnStart",
+    "EquipSlot": 2,
+    "Rarity": 2,
+    "Tags": [
+      "2",
+      "Rare",
+      "Trinket",
+      "Helio",
+      "Energy",
+      "OnTurnStart",
+      "Active",
+      "StrongholdLoot"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 1491336243,
+        "InfosCount": 1,
+        "Rating": 24
+      },
+      {
+        "TemplateId": 113199564,
+        "InfosCount": 1,
+        "Rating": 24
+      }
+    ]
+  },
+  {
+    "TemplateId": 230657119,
+    "Name": "Weapon_Helio_DodgeOffensive",
+    "EquipSlot": 0,
+    "Rarity": 1,
+    "Tags": [
+      "1",
+      "Uncommon",
+      "Weapon",
+      "Helio",
+      "DodgeOffensive"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 160986495,
+        "InfosCount": 2,
+        "Rating": 18
+      },
+      {
+        "TemplateId": 2021253231,
+        "InfosCount": 1,
+        "Rating": 18
+      },
+      {
+        "TemplateId": 33804822,
+        "InfosCount": 1,
+        "Rating": 18
+      }
+    ]
+  },
+  {
+    "TemplateId": 1405691383,
+    "Name": "Trinket_Helio_Might_OnVulnApply",
+    "EquipSlot": 2,
+    "Rarity": 2,
+    "Tags": [
+      "2",
+      "Rare",
+      "Trinket",
+      "Helio",
+      "Might",
+      "OnVulnApply",
+      "StrongholdLoot"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 70884412,
+        "InfosCount": 1,
+        "Rating": 24
+      },
+      {
+        "TemplateId": 113199564,
+        "InfosCount": 1,
+        "Rating": 24
+      }
+    ]
+  },
+  {
+    "TemplateId": 1990808101,
+    "Name": "Trinket_Helio_Damage_Proc_OnDamageGiven",
+    "EquipSlot": 2,
+    "Rarity": 1,
+    "Tags": [
+      "1",
+      "Uncommon",
+      "Trinket",
+      "Omni",
+      "Damage",
+      "Proc",
+      "OnDamageGiven",
+      "Active"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 2125375552,
+        "InfosCount": 1,
+        "Rating": 18
+      },
+      {
+        "TemplateId": 113199564,
+        "InfosCount": 1,
+        "Rating": 18
+      }
+    ]
+  },
+  {
+    "TemplateId": 1676759580,
+    "Name": "Armor_Omni_Haste_OnDamageGiven",
+    "EquipSlot": 1,
+    "Rarity": 2,
+    "Tags": [
+      "2",
+      "Rare",
+      "Armor",
+      "Omni",
+      "Haste",
+      "OnDamageGiven",
+      "Buff",
+      "Active"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 145283082,
+        "InfosCount": 1,
+        "Rating": 24
+      },
+      {
+        "TemplateId": 2071904819,
+        "InfosCount": 1,
+        "Rating": 24
+      },
+      {
+        "TemplateId": 235245433,
+        "InfosCount": 1,
+        "Rating": 24
+      }
+    ]
+  },
+  {
+    "TemplateId": 897645774,
+    "Name": "Weapon_Hyper_Expertise",
+    "EquipSlot": 0,
+    "Rarity": 0,
+    "Tags": [
+      "0",
+      "Common",
+      "Weapon",
+      "Hyper",
+      "Expertise",
+      "Active"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 160986495,
+        "InfosCount": 2,
+        "Rating": 6
+      },
+      {
+        "TemplateId": 33804822,
+        "InfosCount": 1,
+        "Rating": 12
+      },
+      {
+        "TemplateId": 113199564,
+        "InfosCount": 1,
+        "Rating": 12
+      }
+    ]
+  },
+  {
+    "TemplateId": 290553526,
+    "Name": "Armor_Helio_IncHealingIncrease",
+    "EquipSlot": 1,
+    "Rarity": 0,
+    "Tags": [
+      "0",
+      "Common",
+      "Armor",
+      "Helio",
+      "IncHealingIncrease",
+      "Active"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 145283082,
+        "InfosCount": 1,
+        "Rating": 12
+      },
+      {
+        "TemplateId": 235245433,
+        "InfosCount": 1,
+        "Rating": 12
+      },
+      {
+        "TemplateId": 740303044,
+        "InfosCount": 1,
+        "Rating": 12
+      }
+    ]
+  },
+  {
+    "TemplateId": 456969063,
+    "Name": "Weapon_Hyper_Expertise",
+    "EquipSlot": 0,
+    "Rarity": 1,
+    "Tags": [
+      "1",
+      "Uncommon",
+      "Weapon",
+      "Hyper",
+      "Expertise",
+      "Active"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 160986495,
+        "InfosCount": 2,
+        "Rating": 18
+      },
+      {
+        "TemplateId": 33804822,
+        "InfosCount": 1,
+        "Rating": 18
+      },
+      {
+        "TemplateId": 113199564,
+        "InfosCount": 1,
+        "Rating": 18
+      }
+    ]
+  },
+  {
+    "TemplateId": 1470745060,
+    "Name": "Armor_Hyper_Might_OnDamageGiven",
+    "EquipSlot": 1,
+    "Rarity": 2,
+    "Tags": [
+      "2",
+      "Rare",
+      "Armor",
+      "Hyper",
+      "Might",
+      "OnDamageGiven",
+      "Buff",
+      "Active"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 145283082,
+        "InfosCount": 1,
+        "Rating": 24
+      },
+      {
+        "TemplateId": 495521425,
+        "InfosCount": 1,
+        "Rating": 24
+      },
+      {
+        "TemplateId": 235245433,
+        "InfosCount": 1,
+        "Rating": 24
+      }
+    ]
+  },
+  {
+    "TemplateId": 550948650,
+    "Name": "Weapon_Hyper_BlockOffensive",
+    "EquipSlot": 0,
+    "Rarity": 2,
+    "Tags": [
+      "2",
+      "Rare",
+      "Weapon",
+      "Hyper",
+      "BlockOffensive",
+      "Active"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 160986495,
+        "InfosCount": 2,
+        "Rating": 24
+      },
+      {
+        "TemplateId": 1219385112,
+        "InfosCount": 1,
+        "Rating": 24
+      },
+      {
+        "TemplateId": 33804822,
+        "InfosCount": 1,
+        "Rating": 24
+      }
+    ]
+  },
+  {
+    "TemplateId": 513361366,
+    "Name": "Armor_Hyper_Energize_OnDamageTaken",
+    "EquipSlot": 1,
+    "Rarity": 2,
+    "Tags": [
+      "2",
+      "Rare",
+      "Armor",
+      "Hyper",
+      "Energize",
+      "OnDamageTaken",
+      "Buff",
+      "Active"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 145283082,
+        "InfosCount": 1,
+        "Rating": 24
+      },
+      {
+        "TemplateId": 1663191176,
+        "InfosCount": 1,
+        "Rating": 24
+      },
+      {
+        "TemplateId": 235245433,
+        "InfosCount": 1,
+        "Rating": 24
+      }
+    ]
+  },
+  {
+    "TemplateId": 1099463597,
+    "Name": "Weapon_Hyper_DodgeOffensive",
+    "EquipSlot": 0,
+    "Rarity": 2,
+    "Tags": [
+      "2",
+      "Rare",
+      "Weapon",
+      "Hyper",
+      "DodgeOffensive"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 160986495,
+        "InfosCount": 2,
+        "Rating": 24
+      },
+      {
+        "TemplateId": 2021253231,
+        "InfosCount": 1,
+        "Rating": 24
+      },
+      {
+        "TemplateId": 33804822,
+        "InfosCount": 1,
+        "Rating": 24
+      }
+    ]
+  },
+  {
+    "TemplateId": 679838642,
+    "Name": "Armor_Hyper_Energy_OnDamageTaken",
+    "EquipSlot": 1,
+    "Rarity": 0,
+    "Tags": [
+      "0",
+      "Common",
+      "Armor",
+      "Hyper",
+      "Energy",
+      "OnDamageTaken"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 145283082,
+        "InfosCount": 1,
+        "Rating": 12
+      },
+      {
+        "TemplateId": 829230652,
+        "InfosCount": 1,
+        "Rating": 12
+      },
+      {
+        "TemplateId": 740303044,
+        "InfosCount": 1,
+        "Rating": 12
+      }
+    ]
+  },
+  {
+    "TemplateId": 124265349,
+    "Name": "Weapon_Omni_Strength",
+    "EquipSlot": 0,
+    "Rarity": 2,
+    "Tags": [
+      "2",
+      "Rare",
+      "Weapon",
+      "Omni",
+      "Strength",
+      "Active"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 160986495,
+        "InfosCount": 2,
+        "Rating": 24
+      },
+      {
+        "TemplateId": 113199564,
+        "InfosCount": 1,
+        "Rating": 24
+      },
+      {
+        "TemplateId": 33804822,
+        "InfosCount": 1,
+        "Rating": 24
+      }
+    ]
+  },
+  {
+    "TemplateId": 1820543860,
+    "Name": "Armor_Helio_Energy_OnDamageTaken",
+    "EquipSlot": 1,
+    "Rarity": 2,
+    "Tags": [
+      "2",
+      "Rare",
+      "Armor",
+      "Helio",
+      "Energy",
+      "OnDamageTaken",
+      "Active"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 145283082,
+        "InfosCount": 1,
+        "Rating": 24
+      },
+      {
+        "TemplateId": 829230652,
+        "InfosCount": 1,
+        "Rating": 24
+      },
+      {
+        "TemplateId": 740303044,
+        "InfosCount": 1,
+        "Rating": 24
+      }
+    ]
+  },
+  {
+    "TemplateId": 849485100,
+    "Name": "Armor_Helio_GlanceDefensive",
+    "EquipSlot": 1,
+    "Rarity": 1,
+    "Tags": [
+      "1",
+      "Uncommon",
+      "Armor",
+      "Helio",
+      "GlanceDefensive",
+      "Active"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 145283082,
+        "InfosCount": 1,
+        "Rating": 18
+      },
+      {
+        "TemplateId": 2103829111,
+        "InfosCount": 1,
+        "Rating": 18
+      },
+      {
+        "TemplateId": 740303044,
+        "InfosCount": 1,
+        "Rating": 18
+      }
+    ]
+  },
+  {
+    "TemplateId": 2067525053,
+    "Name": "Weapon_Hyper_Volt_OnDamageGiven",
+    "EquipSlot": 0,
+    "Rarity": 2,
+    "Tags": [
+      "2",
+      "Rare",
+      "Weapon",
+      "Hyper",
+      "Volt",
+      "OnDamageGiven",
+      "DoT",
+      "Debuff",
+      "Active"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 160986495,
+        "InfosCount": 2,
+        "Rating": 24
+      },
+      {
+        "TemplateId": 1679998307,
+        "InfosCount": 1,
+        "Rating": 24
+      },
+      {
+        "TemplateId": 113199564,
+        "InfosCount": 1,
+        "Rating": 24
+      }
+    ]
+  },
+  {
+    "TemplateId": 1393991041,
+    "Name": "Weapon_Helio_Strength",
+    "EquipSlot": 0,
+    "Rarity": 2,
+    "Tags": [
+      "2",
+      "Rare",
+      "Weapon",
+      "Helio",
+      "Strength",
+      "Active"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 160986495,
+        "InfosCount": 2,
+        "Rating": 24
+      },
+      {
+        "TemplateId": 113199564,
+        "InfosCount": 1,
+        "Rating": 24
+      },
+      {
+        "TemplateId": 33804822,
+        "InfosCount": 1,
+        "Rating": 24
+      }
+    ]
+  },
+  {
+    "TemplateId": 35855076,
+    "Name": "Trinket_Helio_Defense_Stack_OnDamageTaken",
+    "EquipSlot": 2,
+    "Rarity": 1,
+    "Tags": [
+      "1",
+      "Uncommon",
+      "Trinket",
+      "Hyper",
+      "Defense",
+      "Stack",
+      "OnDamageTaken",
+      "Active"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 744150829,
+        "InfosCount": 1,
+        "Rating": 18
+      },
+      {
+        "TemplateId": 113199564,
+        "InfosCount": 1,
+        "Rating": 18
+      }
+    ]
+  },
+  {
+    "TemplateId": 965896799,
+    "Name": "Armor_Omni_Haste_OnDamageGiven",
+    "EquipSlot": 1,
+    "Rarity": 1,
+    "Tags": [
+      "1",
+      "Uncommon",
+      "Armor",
+      "Omni",
+      "Haste",
+      "OnDamageGiven",
+      "Buff",
+      "Active"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 145283082,
+        "InfosCount": 1,
+        "Rating": 18
+      },
+      {
+        "TemplateId": 2071904819,
+        "InfosCount": 1,
+        "Rating": 18
+      },
+      {
+        "TemplateId": 235245433,
+        "InfosCount": 1,
+        "Rating": 18
+      }
+    ]
+  },
+  {
+    "TemplateId": 757765773,
+    "Name": "Armor_Hyper_Might_OnDamageGiven",
+    "EquipSlot": 1,
+    "Rarity": 1,
+    "Tags": [
+      "1",
+      "Uncommon",
+      "Armor",
+      "Hyper",
+      "Might",
+      "OnDamageGiven",
+      "Buff",
+      "Active"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 145283082,
+        "InfosCount": 1,
+        "Rating": 18
+      },
+      {
+        "TemplateId": 495521425,
+        "InfosCount": 1,
+        "Rating": 18
+      },
+      {
+        "TemplateId": 235245433,
+        "InfosCount": 1,
+        "Rating": 18
+      }
+    ]
+  },
+  {
+    "TemplateId": 1855429643,
+    "Name": "Armor_Helio_IncDmgDecrease",
+    "EquipSlot": 1,
+    "Rarity": 0,
+    "Tags": [
+      "0",
+      "Common",
+      "Armor",
+      "Helio",
+      "IncDmgDecrease",
+      "Active"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 145283082,
+        "InfosCount": 1,
+        "Rating": 12
+      },
+      {
+        "TemplateId": 740303044,
+        "InfosCount": 1,
+        "Rating": 12
+      },
+      {
+        "TemplateId": 235245433,
+        "InfosCount": 1,
+        "Rating": 12
+      }
+    ]
+  },
+  {
+    "TemplateId": 2096485656,
+    "Name": "Armor_Evos_Might_OnDamageGiven",
+    "EquipSlot": 1,
+    "Rarity": 1,
+    "Tags": [
+      "1",
+      "Uncommon",
+      "Armor",
+      "Evos",
+      "Might",
+      "OnDamageGiven",
+      "Buff",
+      "Active"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 145283082,
+        "InfosCount": 1,
+        "Rating": 18
+      },
+      {
+        "TemplateId": 495521425,
+        "InfosCount": 1,
+        "Rating": 18
+      },
+      {
+        "TemplateId": 235245433,
+        "InfosCount": 1,
+        "Rating": 18
+      }
+    ]
+  },
+  {
+    "TemplateId": 983897134,
+    "Name": "Weapon_Helio_BlockOffensive",
+    "EquipSlot": 0,
+    "Rarity": 0,
+    "Tags": [
+      "0",
+      "Common",
+      "Weapon",
+      "Helio",
+      "BlockOffensive",
+      "Active"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 160986495,
+        "InfosCount": 2,
+        "Rating": 6
+      },
+      {
+        "TemplateId": 1219385112,
+        "InfosCount": 1,
+        "Rating": 12
+      },
+      {
+        "TemplateId": 33804822,
+        "InfosCount": 1,
+        "Rating": 12
+      }
+    ]
+  },
+  {
+    "TemplateId": 115556323,
+    "Name": "Weapon_Evos_Strength",
+    "EquipSlot": 0,
+    "Rarity": 1,
+    "Tags": [
+      "1",
+      "Uncommon",
+      "Weapon",
+      "Evos",
+      "Strength",
+      "Active"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 160986495,
+        "InfosCount": 2,
+        "Rating": 18
+      },
+      {
+        "TemplateId": 113199564,
+        "InfosCount": 1,
+        "Rating": 18
+      },
+      {
+        "TemplateId": 33804822,
+        "InfosCount": 1,
+        "Rating": 18
+      }
+    ]
+  },
+  {
+    "TemplateId": 1570384268,
+    "Name": "Exotic_Meridian",
+    "EquipSlot": 2,
+    "Rarity": 4,
+    "Tags": [
+      "Exotic",
+      "MeridianGear",
+      "StrongholdLoot",
+      "HYBTStrongholdLoot",
+      "OmniStrongholdLoot",
+      "EvoSStrongholdLoot"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 1449156701,
+        "InfosCount": 1,
+        "Rating": 36
+      },
+      {
+        "TemplateId": 113199564,
+        "InfosCount": 1,
+        "Rating": 36
+      },
+      {
+        "TemplateId": 1133958039,
+        "InfosCount": 1,
+        "Rating": 36
+      }
+    ]
+  },
+  {
+    "TemplateId": 1102462719,
+    "Name": "Armor_Hyper_Energize_OnDamageTaken",
+    "EquipSlot": 1,
+    "Rarity": 1,
+    "Tags": [
+      "1",
+      "Uncommon",
+      "Armor",
+      "Hyper",
+      "Energize",
+      "OnDamageTaken",
+      "Buff",
+      "Active"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 145283082,
+        "InfosCount": 1,
+        "Rating": 18
+      },
+      {
+        "TemplateId": 1663191176,
+        "InfosCount": 1,
+        "Rating": 18
+      },
+      {
+        "TemplateId": 235245433,
+        "InfosCount": 1,
+        "Rating": 18
+      }
+    ]
+  },
+  {
+    "TemplateId": 1115489392,
+    "Name": "Armor_Omni_Energy_OnDamageTaken",
+    "EquipSlot": 1,
+    "Rarity": 1,
+    "Tags": [
+      "1",
+      "Uncommon",
+      "Armor",
+      "Omni",
+      "Energy",
+      "OnDamageTaken",
+      "Active"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 145283082,
+        "InfosCount": 1,
+        "Rating": 18
+      },
+      {
+        "TemplateId": 829230652,
+        "InfosCount": 1,
+        "Rating": 18
+      },
+      {
+        "TemplateId": 740303044,
+        "InfosCount": 1,
+        "Rating": 18
+      }
+    ]
+  },
+  {
+    "TemplateId": 1280608694,
+    "Name": "Weapon_Omni_BlockOffensive",
+    "EquipSlot": 0,
+    "Rarity": 0,
+    "Tags": [
+      "0",
+      "Common",
+      "Weapon",
+      "Omni",
+      "BlockOffensive",
+      "Active"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 160986495,
+        "InfosCount": 2,
+        "Rating": 6
+      },
+      {
+        "TemplateId": 1219385112,
+        "InfosCount": 1,
+        "Rating": 12
+      },
+      {
+        "TemplateId": 33804822,
+        "InfosCount": 1,
+        "Rating": 12
+      }
+    ]
+  },
+  {
+    "TemplateId": 953753060,
+    "Name": "Trinket_Helio_CDR_OnKill",
+    "EquipSlot": 2,
+    "Rarity": 1,
+    "Tags": [
+      "1",
+      "Uncommon",
+      "Trinket",
+      "Helio",
+      "CDR",
+      "OnKill",
+      "Active"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 975655116,
+        "InfosCount": 1,
+        "Rating": 18
+      },
+      {
+        "TemplateId": 113199564,
+        "InfosCount": 1,
+        "Rating": 18
+      }
+    ]
+  },
+  {
+    "TemplateId": 1539569956,
+    "Name": "Trinket_Helio_Strength_VsMaxHealth",
+    "EquipSlot": 2,
+    "Rarity": 1,
+    "Tags": [
+      "1",
+      "Uncommon",
+      "Trinket",
+      "Evos",
+      "Strength",
+      "VsMaxHealth",
+      "Active"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 1377484715,
+        "InfosCount": 1,
+        "Rating": 18
+      },
+      {
+        "TemplateId": 113199564,
+        "InfosCount": 1,
+        "Rating": 18
+      }
+    ]
+  },
+  {
+    "TemplateId": 1503568007,
+    "Name": "Trinket_Helio_IncDmgIncrease_PowerMult",
+    "EquipSlot": 2,
+    "Rarity": 2,
+    "Tags": [
+      "2",
+      "Rare",
+      "Trinket",
+      "Omni",
+      "IncDmgIncrease",
+      "PowerMult",
+      "Active",
+      "StrongholdLoot",
+      "OmniStrongholdLoot"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 1051569060,
+        "InfosCount": 2,
+        "Rating": 24
+      },
+      {
+        "TemplateId": 113199564,
+        "InfosCount": 1,
+        "Rating": 24
+      }
+    ]
+  },
+  {
+    "TemplateId": 1031624862,
+    "Name": "Armor_Helio_IncDmgDecrease",
+    "EquipSlot": 1,
+    "Rarity": 1,
+    "Tags": [
+      "1",
+      "Uncommon",
+      "Armor",
+      "Helio",
+      "IncDmgDecrease",
+      "Active"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 145283082,
+        "InfosCount": 1,
+        "Rating": 18
+      },
+      {
+        "TemplateId": 740303044,
+        "InfosCount": 1,
+        "Rating": 18
+      },
+      {
+        "TemplateId": 235245433,
+        "InfosCount": 1,
+        "Rating": 18
+      }
+    ]
+  },
+  {
+    "TemplateId": 608758915,
+    "Name": "Trinket_Helio_Strength_VsMaxHealth",
+    "EquipSlot": 2,
+    "Rarity": 2,
+    "Tags": [
+      "2",
+      "Rare",
+      "Trinket",
+      "Evos",
+      "Strength",
+      "VsMaxHealth",
+      "Active",
+      "StrongholdLoot",
+      "EvoSStrongholdLoot"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 1377484715,
+        "InfosCount": 1,
+        "Rating": 24
+      },
+      {
+        "TemplateId": 113199564,
+        "InfosCount": 1,
+        "Rating": 24
+      }
+    ]
+  },
+  {
+    "TemplateId": 638031698,
+    "Name": "Armor_Evos_Might_OnDamageTaken",
+    "EquipSlot": 1,
+    "Rarity": 2,
+    "Tags": [
+      "2",
+      "Rare",
+      "Armor",
+      "Evos",
+      "Might",
+      "OnDamageTaken",
+      "Buff",
+      "Active"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 145283082,
+        "InfosCount": 1,
+        "Rating": 24
+      },
+      {
+        "TemplateId": 321640547,
+        "InfosCount": 1,
+        "Rating": 24
+      },
+      {
+        "TemplateId": 235245433,
+        "InfosCount": 1,
+        "Rating": 24
+      }
+    ]
+  },
+  {
+    "TemplateId": 1490630904,
+    "Name": "Weapon_Hyper_BlockOffensive",
+    "EquipSlot": 0,
+    "Rarity": 0,
+    "Tags": [
+      "0",
+      "Common",
+      "Weapon",
+      "Hyper",
+      "BlockOffensive",
+      "Active"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 160986495,
+        "InfosCount": 2,
+        "Rating": 6
+      },
+      {
+        "TemplateId": 1219385112,
+        "InfosCount": 1,
+        "Rating": 12
+      },
+      {
+        "TemplateId": 33804822,
+        "InfosCount": 1,
+        "Rating": 12
+      }
+    ]
+  },
+  {
+    "TemplateId": 1541960355,
+    "Name": "Trinket_Helio_IncDmgIncrease_PowerMult",
+    "EquipSlot": 2,
+    "Rarity": 1,
+    "Tags": [
+      "1",
+      "Uncommon",
+      "Trinket",
+      "Omni",
+      "IncDmgIncrease",
+      "PowerMult",
+      "Active"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 1051569060,
+        "InfosCount": 2,
+        "Rating": 18
+      },
+      {
+        "TemplateId": 113199564,
+        "InfosCount": 1,
+        "Rating": 18
+      }
+    ]
+  },
+  {
+    "TemplateId": 801757059,
+    "Name": "Trinket_Helio_AoE_PercHeal_OnDeath",
+    "EquipSlot": 2,
+    "Rarity": 1,
+    "Tags": [
+      "1",
+      "Uncommon",
+      "Trinket",
+      "Evos",
+      "AoE",
+      "PercHeal",
+      "OnDeath",
+      "Active"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 442985987,
+        "InfosCount": 1,
+        "Rating": 18
+      },
+      {
+        "TemplateId": 113199564,
+        "InfosCount": 1,
+        "Rating": 18
+      }
+    ]
+  },
+  {
+    "TemplateId": 171686438,
+    "Name": "Exotic_Pup_Boombox",
+    "EquipSlot": 2,
+    "Rarity": 4,
+    "Tags": [
+      "Exotic",
+      "PupGear",
+      "StrongholdLoot",
+      "HYBTStrongholdLoot",
+      "OmniStrongholdLoot",
+      "EvoSStrongholdLoot"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 2138263607,
+        "InfosCount": 1,
+        "Rating": 36
+      },
+      {
+        "TemplateId": 1449156701,
+        "InfosCount": 1,
+        "Rating": 36
+      }
+    ]
+  },
+  {
+    "TemplateId": 1395496375,
+    "Name": "Weapon_Hyper_Strength",
+    "EquipSlot": 0,
+    "Rarity": 1,
+    "Tags": [
+      "1",
+      "Uncommon",
+      "Weapon",
+      "Hyper",
+      "Strength",
+      "Active"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 160986495,
+        "InfosCount": 2,
+        "Rating": 18
+      },
+      {
+        "TemplateId": 113199564,
+        "InfosCount": 1,
+        "Rating": 18
+      },
+      {
+        "TemplateId": 33804822,
+        "InfosCount": 1,
+        "Rating": 18
+      }
+    ]
+  },
+  {
+    "TemplateId": 1689424762,
+    "Name": "Armor_Helio_Unstoppable_OnDamageTaken",
+    "EquipSlot": 1,
+    "Rarity": 2,
+    "Tags": [
+      "2",
+      "Rare",
+      "Armor",
+      "Helio",
+      "Unstoppable",
+      "OnDamageTaken",
+      "Buff",
+      "Active"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 145283082,
+        "InfosCount": 1,
+        "Rating": 24
+      },
+      {
+        "TemplateId": 479481727,
+        "InfosCount": 1,
+        "Rating": 24
+      },
+      {
+        "TemplateId": 235245433,
+        "InfosCount": 1,
+        "Rating": 24
+      }
+    ]
+  },
+  {
+    "TemplateId": 1768956977,
+    "Name": "Armor_Helio_IncHealingIncrease",
+    "EquipSlot": 1,
+    "Rarity": 1,
+    "Tags": [
+      "1",
+      "Uncommon",
+      "Armor",
+      "Helio",
+      "IncHealingIncrease",
+      "Active"
+    ],
+    "Stats": [
+      {
+        "TemplateId": 145283082,
+        "InfosCount": 1,
+        "Rating": 18
+      },
+      {
+        "TemplateId": 235245433,
+        "InfosCount": 1,
+        "Rating": 18
+      },
+      {
+        "TemplateId": 740303044,
+        "InfosCount": 1,
+        "Rating": 18
+      }
+    ]
+  }
+]

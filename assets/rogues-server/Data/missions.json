@@ -1,0 +1,1098 @@
+[
+  {
+    "MissionId": 19,
+    "RoomName": "13x25_Mission",
+    "Encounter": "13x25_Encounter",
+    "Map": "13x25",
+    "LocalizedName": "MapNode_13x25_Mission_Name",
+    "DisplayName": "13x25 Mission Test",
+    "IsHidden": false,
+    "ItemLevel": 1,
+    "MissionTags": [
+      {
+        "Tag": "Mission Test",
+        "Weight": -1,
+        "TagSet": 0
+      }
+    ],
+    "MissionTagRandomCount": [
+      0
+    ]
+  },
+  {
+    "MissionId": 34,
+    "RoomName": "13x25_ChaseA_Mission",
+    "Encounter": "13x25_ChaseA_Encounter",
+    "Map": "13x25",
+    "LocalizedName": "MapNode_13x25_ChaseA_Mission_Name",
+    "DisplayName": "13x25_ChaseA",
+    "IsHidden": false,
+    "ItemLevel": 1,
+    "MissionTags": [],
+    "MissionTagRandomCount": [
+      0
+    ]
+  },
+  {
+    "MissionId": 53,
+    "RoomName": "13x26_Skyway_Omni_A",
+    "Encounter": "13x26_Skyway_Omni_Cover_A_Encounter",
+    "Map": "13x26_Map",
+    "LocalizedName": "MapNode_13x26_Skyway_Omni_A_Name",
+    "DisplayName": "",
+    "IsHidden": false,
+    "ItemLevel": 0,
+    "MissionTags": [
+      {
+        "Tag": "Story",
+        "Weight": -1,
+        "TagSet": 0
+      },
+      {
+        "Tag": "OmniSwarm1",
+        "Weight": 1,
+        "TagSet": 0
+      },
+      {
+        "Tag": "OmniSwarm2",
+        "Weight": 1,
+        "TagSet": 0
+      }
+    ],
+    "MissionTagRandomCount": [
+      1
+    ]
+  },
+  {
+    "MissionId": 52,
+    "RoomName": "16x32_Skyway_Omni_A",
+    "Encounter": "16x32_Skyway_Omni_Cover_A_Encounter",
+    "Map": "16x32_Map",
+    "LocalizedName": "MapNode_16x32_Skyway_Omni_A_Name",
+    "DisplayName": "",
+    "IsHidden": false,
+    "ItemLevel": 0,
+    "MissionTags": [
+      {
+        "Tag": "Story",
+        "Weight": -1,
+        "TagSet": 0
+      },
+      {
+        "Tag": "OmniSwarm1",
+        "Weight": 1,
+        "TagSet": 0
+      },
+      {
+        "Tag": "OmniSwarm2",
+        "Weight": 1,
+        "TagSet": 0
+      }
+    ],
+    "MissionTagRandomCount": [
+      1
+    ]
+  },
+  {
+    "MissionId": 23,
+    "RoomName": "19x19_CoverE_Mission",
+    "Encounter": "19x19_CoverE_Encounter",
+    "Map": "19x19_VS_Map",
+    "LocalizedName": "MapNode_19x19_CoverE_Mission_Name",
+    "DisplayName": "19x19 CoverE (3 enemies)",
+    "IsHidden": false,
+    "ItemLevel": 1,
+    "MissionTags": [],
+    "MissionTagRandomCount": [
+      0
+    ]
+  },
+  {
+    "MissionId": 24,
+    "RoomName": "19x19_CoverF_Mission",
+    "Encounter": "19x19_CoverF_Encounter",
+    "Map": "19x19_VS_Map",
+    "LocalizedName": "MapNode_19x19_CoverF_Mission_Name",
+    "DisplayName": "19x19 CoverF (5 enemies)",
+    "IsHidden": false,
+    "ItemLevel": 1,
+    "MissionTags": [],
+    "MissionTagRandomCount": [
+      0
+    ]
+  },
+  {
+    "MissionId": 25,
+    "RoomName": "19x19_CoverG_Mission",
+    "Encounter": "19x19_CoverG_Encounter",
+    "Map": "19x19_VS_Map",
+    "LocalizedName": "MapNode_19x19_CoverG_Mission_Name",
+    "DisplayName": "19x19 CoverG (4 enemies)",
+    "IsHidden": false,
+    "ItemLevel": 1,
+    "MissionTags": [],
+    "MissionTagRandomCount": [
+      0
+    ]
+  },
+  {
+    "MissionId": 32,
+    "RoomName": "19x19_CoverH_Mission",
+    "Encounter": "19x19_CoverH_Encounter",
+    "Map": "19x19_VS_Map",
+    "LocalizedName": "MapNode_19x19_CoverH_Mission_Name",
+    "DisplayName": "19x19 CoverH",
+    "IsHidden": false,
+    "ItemLevel": 1,
+    "MissionTags": [],
+    "MissionTagRandomCount": [
+      0
+    ]
+  },
+  {
+    "MissionId": 31,
+    "RoomName": "19x19_CoverI_Mission",
+    "Encounter": "19x19_CoverI_Encounter",
+    "Map": "19x19_VS_Map",
+    "LocalizedName": "MapNode_19x19_CoverI_Mission_Name",
+    "DisplayName": "19x19 CoverI",
+    "IsHidden": false,
+    "ItemLevel": 1,
+    "MissionTags": [],
+    "MissionTagRandomCount": [
+      0
+    ]
+  },
+  {
+    "MissionId": 33,
+    "RoomName": "19x19_CoverJ_Mission",
+    "Encounter": "19x19_CoverJ_Encounter",
+    "Map": "19x19_VS_Map",
+    "LocalizedName": "MapNode_19x19_CoverJ_Mission_Name",
+    "DisplayName": "19x19 CoverJ",
+    "IsHidden": false,
+    "ItemLevel": 1,
+    "MissionTags": [],
+    "MissionTagRandomCount": [
+      0
+    ]
+  },
+  {
+    "MissionId": 37,
+    "RoomName": "19x19_CoverK_Assassinate_Mission",
+    "Encounter": "19x19_CoverK_Assassinate_Encounter",
+    "Map": "19x19_VS_Map",
+    "LocalizedName": "MapNode_19x19_CoverK_Assassinate_Mission_Name",
+    "DisplayName": "",
+    "IsHidden": false,
+    "ItemLevel": 1,
+    "MissionTags": [],
+    "MissionTagRandomCount": [
+      0
+    ]
+  },
+  {
+    "MissionId": 27,
+    "RoomName": "19x19_DefendHard_Mission",
+    "Encounter": "19x19_DefendHard_Encounter",
+    "Map": "19x19_VS_Map",
+    "LocalizedName": "MapNode_19x19_DefendHard_Mission_Name",
+    "DisplayName": "19x19 Defend Hard",
+    "IsHidden": false,
+    "ItemLevel": 1,
+    "MissionTags": [],
+    "MissionTagRandomCount": [
+      0
+    ]
+  },
+  {
+    "MissionId": 26,
+    "RoomName": "Too Good To Be True",
+    "Encounter": "19x19_DefendNormal_Encounter",
+    "Map": "19x19_VS_Map",
+    "LocalizedName": "MapNode_Too Good To Be True_Name",
+    "DisplayName": "Too Good To Be True",
+    "IsHidden": false,
+    "ItemLevel": 1,
+    "MissionTags": [],
+    "MissionTagRandomCount": [
+      0
+    ]
+  },
+  {
+    "MissionId": 20,
+    "RoomName": "19x19_Mission",
+    "Encounter": "19x19_Encounter",
+    "Map": "19x19_Map",
+    "LocalizedName": "MapNode_19x19_Mission_Name",
+    "DisplayName": "",
+    "IsHidden": false,
+    "ItemLevel": 1,
+    "MissionTags": [
+      {
+        "Tag": "Mission Test",
+        "Weight": -1,
+        "TagSet": 0
+      },
+      {
+        "Tag": "CoverSet_G",
+        "Weight": 1,
+        "TagSet": 0
+      },
+      {
+        "Tag": "CoverSet_B",
+        "Weight": 1,
+        "TagSet": 0
+      },
+      {
+        "Tag": "CoverSet_F",
+        "Weight": 1,
+        "TagSet": 0
+      },
+      {
+        "Tag": "CoverSet_E",
+        "Weight": 1,
+        "TagSet": 0
+      },
+      {
+        "Tag": "CoverSet_A",
+        "Weight": 1,
+        "TagSet": 0
+      },
+      {
+        "Tag": "CoverSet_D",
+        "Weight": 1,
+        "TagSet": 0
+      },
+      {
+        "Tag": "CoverSet_C",
+        "Weight": 1,
+        "TagSet": 0
+      }
+    ],
+    "MissionTagRandomCount": [
+      1
+    ]
+  },
+  {
+    "MissionId": 54,
+    "RoomName": "25x25_Skyway_Omni_A",
+    "Encounter": "25x25_Skyway_Omni_Cover_A_Encounter",
+    "Map": "25x25_Map",
+    "LocalizedName": "MapNode_25x25_Skyway_Omni_A_Name",
+    "DisplayName": "",
+    "IsHidden": false,
+    "ItemLevel": 0,
+    "MissionTags": [
+      {
+        "Tag": "Story",
+        "Weight": -1,
+        "TagSet": 0
+      },
+      {
+        "Tag": "OmniSwarm1",
+        "Weight": 1,
+        "TagSet": 0
+      },
+      {
+        "Tag": "OmniSwarm2",
+        "Weight": 1,
+        "TagSet": 0
+      }
+    ],
+    "MissionTagRandomCount": [
+      1
+    ]
+  },
+  {
+    "MissionId": 12,
+    "RoomName": "BenSandbox",
+    "Encounter": "Ben_Sandbox_Encounter",
+    "Map": "Ben_Sandbox_Map",
+    "LocalizedName": "MapNode_BenSandbox_Name",
+    "DisplayName": "",
+    "IsHidden": true,
+    "ItemLevel": 1,
+    "MissionTags": [
+      {
+        "Tag": "BenSandBox",
+        "Weight": -1,
+        "TagSet": 0
+      }
+    ],
+    "MissionTagRandomCount": [
+      0
+    ]
+  },
+  {
+    "MissionId": 29,
+    "RoomName": "Cloudspire",
+    "Encounter": "Skyway_Random5_Encounter",
+    "Map": "Skyway_Map",
+    "LocalizedName": "MapNode_Cloudspire_Name",
+    "DisplayName": "",
+    "IsHidden": false,
+    "ItemLevel": 1,
+    "MissionTags": [
+      {
+        "Tag": "Omni",
+        "Weight": 1,
+        "TagSet": 0
+      },
+      {
+        "Tag": "Hyperbotics",
+        "Weight": 1,
+        "TagSet": 0
+      }
+    ],
+    "MissionTagRandomCount": [
+      1
+    ]
+  },
+  {
+    "MissionId": 4,
+    "RoomName": "Convoy STORY",
+    "Encounter": "Convoy_Encounter_Story_01",
+    "Map": "Convoy_ParentMap",
+    "LocalizedName": "MapNode_Convoy STORY_Name",
+    "DisplayName": "Convoy",
+    "IsHidden": false,
+    "ItemLevel": 0,
+    "MissionTags": [
+      {
+        "Tag": "Story",
+        "Weight": -1,
+        "TagSet": 0
+      },
+      {
+        "Tag": "OmniSwarm1",
+        "Weight": 1,
+        "TagSet": 0
+      },
+      {
+        "Tag": "OmniSwarm2",
+        "Weight": 1,
+        "TagSet": 0
+      }
+    ],
+    "MissionTagRandomCount": [
+      1
+    ]
+  },
+  {
+    "MissionId": 10,
+    "RoomName": "Dark Net STORY",
+    "Encounter": "DarkNet_Encounter",
+    "Map": "DarkNet_ParentMap",
+    "LocalizedName": "MapNode_Dark Net STORY_Name",
+    "DisplayName": "Dark Net",
+    "IsHidden": true,
+    "ItemLevel": 1,
+    "MissionTags": [],
+    "MissionTagRandomCount": [
+      0
+    ]
+  },
+  {
+    "MissionId": 67,
+    "RoomName": "Dev Holo-Island",
+    "Encounter": "VRHoloscape_QATestZone_Encounter",
+    "Map": "VRHoloscape_ParentMap",
+    "LocalizedName": "MapNode_Dev Holo-Island_Name",
+    "DisplayName": "",
+    "IsHidden": false,
+    "ItemLevel": 1,
+    "MissionTags": [],
+    "MissionTagRandomCount": [
+      0
+    ]
+  },
+  {
+    "MissionId": 15,
+    "RoomName": "DrewTest Factory",
+    "Encounter": "DrewTest_Encounter_Factory",
+    "Map": "DrewTest_Factory",
+    "LocalizedName": "MapNode_DrewTest Factory_Name",
+    "DisplayName": "",
+    "IsHidden": true,
+    "ItemLevel": 1,
+    "MissionTags": [
+      {
+        "Tag": "Contract",
+        "Weight": -1,
+        "TagSet": 0
+      }
+    ],
+    "MissionTagRandomCount": []
+  },
+  {
+    "MissionId": 61,
+    "RoomName": "EvoS_Stronghold_Zoo",
+    "Encounter": "EvoS_Stronghold_Zoo_Encounter",
+    "Map": "ParentMap_EvoS_Stronghold_Zoo",
+    "LocalizedName": "MapNode_EvoS_Stronghold_Zoo_Name",
+    "DisplayName": "",
+    "IsHidden": false,
+    "ItemLevel": 1,
+    "MissionTags": [],
+    "MissionTagRandomCount": [
+      0
+    ]
+  },
+  {
+    "MissionId": 62,
+    "RoomName": "EvoS_Stronghold_Zoo_ScriptTest",
+    "Encounter": "EvoS_Stronghold_Zoo_Bugged_Encounter",
+    "Map": "ParentMap_EvoS_Stronghold_Zoo",
+    "LocalizedName": "MapNode_EvoS_Stronghold_Zoo_ScriptTest_Name",
+    "DisplayName": "",
+    "IsHidden": false,
+    "ItemLevel": 1,
+    "MissionTags": [],
+    "MissionTagRandomCount": []
+  },
+  {
+    "MissionId": 39,
+    "RoomName": "Hybot_CoverE",
+    "Encounter": "19x19_Hybot_CoverE_Encounter",
+    "Map": "19x19_VS_Map",
+    "LocalizedName": "MapNode_Hybot_CoverE_Name",
+    "DisplayName": "",
+    "IsHidden": false,
+    "ItemLevel": 1,
+    "MissionTags": [],
+    "MissionTagRandomCount": [
+      0
+    ]
+  },
+  {
+    "MissionId": 40,
+    "RoomName": "Hybot_CoverF",
+    "Encounter": "19x19_Hybot_CoverF_Encounter",
+    "Map": "19x19_VS_Map",
+    "LocalizedName": "MapNode_Hybot_CoverF_Name",
+    "DisplayName": "",
+    "IsHidden": false,
+    "ItemLevel": 1,
+    "MissionTags": [],
+    "MissionTagRandomCount": [
+      0
+    ]
+  },
+  {
+    "MissionId": 41,
+    "RoomName": "Hybot_CoverG",
+    "Encounter": "19x19_Hybot_CoverG_Encounter",
+    "Map": "19x19_VS_Map",
+    "LocalizedName": "MapNode_Hybot_CoverG_Name",
+    "DisplayName": "",
+    "IsHidden": false,
+    "ItemLevel": 1,
+    "MissionTags": [],
+    "MissionTagRandomCount": [
+      0
+    ]
+  },
+  {
+    "MissionId": 42,
+    "RoomName": "Hybot_CoverH",
+    "Encounter": "19x19_Hybot_CoverH_Encounter",
+    "Map": "19x19_VS_Map",
+    "LocalizedName": "MapNode_Hybot_CoverH_Name",
+    "DisplayName": "",
+    "IsHidden": false,
+    "ItemLevel": 1,
+    "MissionTags": [],
+    "MissionTagRandomCount": [
+      0
+    ]
+  },
+  {
+    "MissionId": 43,
+    "RoomName": "Hybot_CoverI",
+    "Encounter": "19x19_Hybot_CoverI_Encounter",
+    "Map": "19x19_VS_Map",
+    "LocalizedName": "MapNode_Hybot_CoverI_Name",
+    "DisplayName": "",
+    "IsHidden": false,
+    "ItemLevel": 1,
+    "MissionTags": [],
+    "MissionTagRandomCount": [
+      0
+    ]
+  },
+  {
+    "MissionId": 44,
+    "RoomName": "Hybot_CoverJ",
+    "Encounter": "19x19_Hybot_CoverJ_Encounter",
+    "Map": "19x19_VS_Map",
+    "LocalizedName": "MapNode_Hybot_CoverJ_Name",
+    "DisplayName": "",
+    "IsHidden": false,
+    "ItemLevel": 1,
+    "MissionTags": [],
+    "MissionTagRandomCount": [
+      0
+    ]
+  },
+  {
+    "MissionId": 38,
+    "RoomName": "Hyperbotics_Stronghold",
+    "Encounter": "Hyperbotics_Stronghold_Encounter",
+    "Map": "ShipyardDocks_ParentMap",
+    "LocalizedName": "MapNode_Hyperbotics_Stronghold_Name",
+    "DisplayName": "",
+    "IsHidden": false,
+    "ItemLevel": 1,
+    "MissionTags": [],
+    "MissionTagRandomCount": [
+      1
+    ]
+  },
+  {
+    "MissionId": 0,
+    "RoomName": "Jailbreak I",
+    "Encounter": "EvosZoo_Encounter_Pop_02",
+    "Map": "EvosZoo_Deathmatch",
+    "LocalizedName": "MapNode_Jailbreak I_Name",
+    "DisplayName": "Jailbreak",
+    "IsHidden": true,
+    "ItemLevel": 1,
+    "MissionTags": [
+      {
+        "Tag": "Omni",
+        "Weight": 2,
+        "TagSet": 0
+      },
+      {
+        "Tag": "Evos",
+        "Weight": 1,
+        "TagSet": 0
+      },
+      {
+        "Tag": "soloTempFrontend",
+        "Weight": -1,
+        "TagSet": 0
+      }
+    ],
+    "MissionTagRandomCount": [
+      1
+    ]
+  },
+  {
+    "MissionId": 1,
+    "RoomName": "Jailbreak II",
+    "Encounter": "EvosZoo_Encounter_Pop_02",
+    "Map": "EvosZoo_Deathmatch",
+    "LocalizedName": "MapNode_Jailbreak II_Name",
+    "DisplayName": "Jailbreak",
+    "IsHidden": true,
+    "ItemLevel": 20,
+    "MissionTags": [
+      {
+        "Tag": "Omni",
+        "Weight": 5,
+        "TagSet": 0
+      },
+      {
+        "Tag": "Evos",
+        "Weight": 1,
+        "TagSet": 0
+      }
+    ],
+    "MissionTagRandomCount": [
+      1
+    ]
+  },
+  {
+    "MissionId": 2,
+    "RoomName": "Jailbreak III",
+    "Encounter": "EvosZoo_Encounter_Pop_02",
+    "Map": "EvosZoo_Deathmatch",
+    "LocalizedName": "MapNode_Jailbreak III_Name",
+    "DisplayName": "Jailbreak",
+    "IsHidden": true,
+    "ItemLevel": 40,
+    "MissionTags": [
+      {
+        "Tag": "Omni",
+        "Weight": 5,
+        "TagSet": 0
+      },
+      {
+        "Tag": "Evos",
+        "Weight": 1,
+        "TagSet": 0
+      }
+    ],
+    "MissionTagRandomCount": [
+      1
+    ]
+  },
+  {
+    "MissionId": 3,
+    "RoomName": "Jailbreak IV",
+    "Encounter": "EvosZoo_Encounter_Pop_02",
+    "Map": "EvosZoo_Deathmatch",
+    "LocalizedName": "MapNode_Jailbreak IV_Name",
+    "DisplayName": "Jailbreak",
+    "IsHidden": true,
+    "ItemLevel": 60,
+    "MissionTags": [
+      {
+        "Tag": "Omni",
+        "Weight": 5,
+        "TagSet": 0
+      },
+      {
+        "Tag": "Evos",
+        "Weight": 1,
+        "TagSet": 0
+      }
+    ],
+    "MissionTagRandomCount": [
+      1
+    ]
+  },
+  {
+    "MissionId": 13,
+    "RoomName": "Mark_Testing_Mission",
+    "Encounter": "Mark_Testing_Encounter",
+    "Map": "Mark_Testing",
+    "LocalizedName": "MapNode_Mark_Testing_Mission_Name",
+    "DisplayName": "",
+    "IsHidden": true,
+    "ItemLevel": 1,
+    "MissionTags": [
+      {
+        "Tag": "Omni",
+        "Weight": -1,
+        "TagSet": 0
+      }
+    ],
+    "MissionTagRandomCount": []
+  },
+  {
+    "MissionId": 45,
+    "RoomName": "Omni_Assassinate",
+    "Encounter": "19x19_Omni_CoverK_Assassinate_Encounter",
+    "Map": "19x19_VS_Map",
+    "LocalizedName": "MapNode_Omni_Assassinate_Name",
+    "DisplayName": "",
+    "IsHidden": false,
+    "ItemLevel": 1,
+    "MissionTags": [],
+    "MissionTagRandomCount": []
+  },
+  {
+    "MissionId": 36,
+    "RoomName": "Omni_Stronghold",
+    "Encounter": "VRHoloscape_Omni_Stronghold_Encounter",
+    "Map": "ParentMap_Omni_Stronghold_v2",
+    "LocalizedName": "MapNode_Omni_Stronghold_Name",
+    "DisplayName": "",
+    "IsHidden": false,
+    "ItemLevel": 1,
+    "MissionTags": [],
+    "MissionTagRandomCount": [
+      1
+    ]
+  },
+  {
+    "MissionId": 66,
+    "RoomName": "Omni_Stronghold_v2",
+    "Encounter": "Omni_Stronghold_v2_Encounter",
+    "Map": "ParentMap_Omni_Stronghold_v3",
+    "LocalizedName": "MapNode_Omni_Stronghold_v2_Name",
+    "DisplayName": "",
+    "IsHidden": false,
+    "ItemLevel": 0,
+    "MissionTags": [
+      {
+        "Tag": "Story",
+        "Weight": -1,
+        "TagSet": 0
+      }
+    ],
+    "MissionTagRandomCount": [
+      1
+    ]
+  },
+  {
+    "MissionId": 56,
+    "RoomName": "Reactor_Intro",
+    "Encounter": "ReactorCore_Intro_Encounter",
+    "Map": "ReactorCore_Intro_ParentMap",
+    "LocalizedName": "MapNode_Reactor_Intro_Name",
+    "DisplayName": "Into the Reactor",
+    "IsHidden": false,
+    "ItemLevel": 1,
+    "MissionTags": [],
+    "MissionTagRandomCount": [
+      0
+    ]
+  },
+  {
+    "MissionId": 71,
+    "RoomName": "Return to the Reactor (All Trusts)",
+    "Encounter": "ReactorCore_Endgame_AllTrusts_Encounter",
+    "Map": "ReactorCore_Intro_ParentMap",
+    "LocalizedName": "MapNode_Return to the Reactor (All Trusts)_Name",
+    "DisplayName": "",
+    "IsHidden": false,
+    "ItemLevel": 1,
+    "MissionTags": [],
+    "MissionTagRandomCount": [
+      0
+    ]
+  },
+  {
+    "MissionId": 68,
+    "RoomName": "Return to the Reactor (EvoS \u002B Hyperbotics)",
+    "Encounter": "ReactorCore_Endgame_EvoS_Hyperbotics_Encounter",
+    "Map": "ReactorCore_Intro_ParentMap",
+    "LocalizedName": "MapNode_Return to the Reactor (EvoS \u002B Hyperbotics)_Name",
+    "DisplayName": "",
+    "IsHidden": false,
+    "ItemLevel": 1,
+    "MissionTags": [],
+    "MissionTagRandomCount": [
+      0
+    ]
+  },
+  {
+    "MissionId": 69,
+    "RoomName": "Return to the Reactor (EvoS \u002B Omni)",
+    "Encounter": "ReactorCore_Endgame_EvoS_Omni_Encounter",
+    "Map": "ReactorCore_Intro_ParentMap",
+    "LocalizedName": "MapNode_Return to the Reactor (EvoS \u002B Omni)_Name",
+    "DisplayName": "",
+    "IsHidden": false,
+    "ItemLevel": 1,
+    "MissionTags": [],
+    "MissionTagRandomCount": [
+      0
+    ]
+  },
+  {
+    "MissionId": 65,
+    "RoomName": "Return to the Reactor (EvoS)",
+    "Encounter": "ReactorCore_Endgame_EvoS_Encounter",
+    "Map": "ReactorCore_Intro_ParentMap",
+    "LocalizedName": "MapNode_Return to the Reactor (EvoS)_Name",
+    "DisplayName": "",
+    "IsHidden": false,
+    "ItemLevel": 1,
+    "MissionTags": [],
+    "MissionTagRandomCount": [
+      0
+    ]
+  },
+  {
+    "MissionId": 70,
+    "RoomName": "Return to the Reactor (Hyper \u002B Omni)",
+    "Encounter": "ReactorCore_Endgame_Hyperbotics_Omni_Encounter",
+    "Map": "ReactorCore_Intro_ParentMap",
+    "LocalizedName": "MapNode_Return to the Reactor (Hyper \u002B Omni)_Name",
+    "DisplayName": "",
+    "IsHidden": false,
+    "ItemLevel": 1,
+    "MissionTags": [],
+    "MissionTagRandomCount": [
+      0
+    ]
+  },
+  {
+    "MissionId": 64,
+    "RoomName": "Return to the Reactor (Hyperbotics)",
+    "Encounter": "ReactorCore_Endgame_Hyperbotics_Encounter",
+    "Map": "ReactorCore_Intro_ParentMap",
+    "LocalizedName": "MapNode_Return to the Reactor (Hyperbotics)_Name",
+    "DisplayName": "Return to the Reactor (Hyperbotics)",
+    "IsHidden": false,
+    "ItemLevel": 1,
+    "MissionTags": [],
+    "MissionTagRandomCount": [
+      0
+    ]
+  },
+  {
+    "MissionId": 72,
+    "RoomName": "Return to the Reactor (No Trusts)",
+    "Encounter": "ReactorCore_Endgame_None_Encounter",
+    "Map": "ReactorCore_Intro_ParentMap",
+    "LocalizedName": "MapNode_Return to the Reactor (No Trusts)_Name",
+    "DisplayName": "",
+    "IsHidden": false,
+    "ItemLevel": 1,
+    "MissionTags": [],
+    "MissionTagRandomCount": [
+      0
+    ]
+  },
+  {
+    "MissionId": 57,
+    "RoomName": "Return to the Reactor",
+    "Encounter": "ReactorCore_Endgame_Omni_Encounter",
+    "Map": "ReactorCore_Intro_ParentMap",
+    "LocalizedName": "MapNode_Return to the Reactor_Name",
+    "DisplayName": "",
+    "IsHidden": false,
+    "ItemLevel": 1,
+    "MissionTags": [],
+    "MissionTagRandomCount": [
+      0
+    ]
+  },
+  {
+    "MissionId": 7,
+    "RoomName": "Robot Disassembly",
+    "Encounter": "RobotFactory_Contract_Encounter",
+    "Map": "RobotFactory_Contract",
+    "LocalizedName": "MapNode_Robot Disassembly_Name",
+    "DisplayName": "",
+    "IsHidden": true,
+    "ItemLevel": 5,
+    "MissionTags": [
+      {
+        "Tag": "Group0",
+        "Weight": 1,
+        "TagSet": 0
+      },
+      {
+        "Tag": "Group1",
+        "Weight": 1,
+        "TagSet": 0
+      }
+    ],
+    "MissionTagRandomCount": [
+      1
+    ]
+  },
+  {
+    "MissionId": 8,
+    "RoomName": "Rooftops STORY",
+    "Encounter": "Rooftops_Encounter_Story",
+    "Map": "Rooftops_ParentMap",
+    "LocalizedName": "MapNode_Rooftops STORY_Name",
+    "DisplayName": "",
+    "IsHidden": false,
+    "ItemLevel": 0,
+    "MissionTags": [
+      {
+        "Tag": "Story",
+        "Weight": -1,
+        "TagSet": 0
+      }
+    ],
+    "MissionTagRandomCount": [
+      1
+    ]
+  },
+  {
+    "MissionId": 11,
+    "RoomName": "ShipyardDocks Playspace",
+    "Encounter": "ShipyardDocks_Encounter_Test01",
+    "Map": "ShipyardDocks_ParentMap",
+    "LocalizedName": "MapNode_ShipyardDocks Playspace_Name",
+    "DisplayName": "",
+    "IsHidden": true,
+    "ItemLevel": 0,
+    "MissionTags": [
+      {
+        "Tag": "Story",
+        "Weight": -1,
+        "TagSet": 0
+      },
+      {
+        "Tag": "OmniSwarm1",
+        "Weight": 1,
+        "TagSet": 0
+      },
+      {
+        "Tag": "OmniSwarm2",
+        "Weight": 1,
+        "TagSet": 0
+      }
+    ],
+    "MissionTagRandomCount": [
+      1
+    ]
+  },
+  {
+    "MissionId": 14,
+    "RoomName": "SkywayAttack Cover Route Test",
+    "Encounter": "SkywayAttack_ParentMap_Encounter_CoverLayoutsOnly",
+    "Map": "SkywayAttack_ParentMap",
+    "LocalizedName": "MapNode_SkywayAttack Cover Route Test_Name",
+    "DisplayName": "",
+    "IsHidden": false,
+    "ItemLevel": 1,
+    "MissionTags": [
+      {
+        "Tag": "LeftCover1",
+        "Weight": 1,
+        "TagSet": 0
+      },
+      {
+        "Tag": "RightCover2",
+        "Weight": 1,
+        "TagSet": 1
+      },
+      {
+        "Tag": "LeftCover2",
+        "Weight": 1,
+        "TagSet": 0
+      },
+      {
+        "Tag": "Route1",
+        "Weight": 1,
+        "TagSet": 2
+      },
+      {
+        "Tag": "RightCover1",
+        "Weight": 1,
+        "TagSet": 1
+      },
+      {
+        "Tag": "Omni",
+        "Weight": 1,
+        "TagSet": 3
+      },
+      {
+        "Tag": "Hyperbotics",
+        "Weight": 1,
+        "TagSet": 3
+      },
+      {
+        "Tag": "Evos",
+        "Weight": 1,
+        "TagSet": 3
+      },
+      {
+        "Tag": "Evos_Veteran",
+        "Weight": 1,
+        "TagSet": 3
+      }
+    ],
+    "MissionTagRandomCount": [
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  {
+    "MissionId": 55,
+    "RoomName": "SkywayAttack Dynamic NPCs",
+    "Encounter": "SkywayAttack_ParentMap_Encounter_DynamicNPCs",
+    "Map": "SkywayAttack_ParentMap",
+    "LocalizedName": "MapNode_SkywayAttack Dynamic NPCs_Name",
+    "DisplayName": "",
+    "IsHidden": false,
+    "ItemLevel": 1,
+    "MissionTags": [
+      {
+        "Tag": "LeftCover1",
+        "Weight": 1,
+        "TagSet": 0
+      },
+      {
+        "Tag": "RightCover2",
+        "Weight": 1,
+        "TagSet": 1
+      },
+      {
+        "Tag": "LeftCover2",
+        "Weight": 1,
+        "TagSet": 0
+      },
+      {
+        "Tag": "Route1",
+        "Weight": 1,
+        "TagSet": 2
+      },
+      {
+        "Tag": "RightCover1",
+        "Weight": 1,
+        "TagSet": 1
+      },
+      {
+        "Tag": "Omni",
+        "Weight": 1,
+        "TagSet": 3
+      },
+      {
+        "Tag": "Hyperbotics",
+        "Weight": 1,
+        "TagSet": 3
+      }
+    ],
+    "MissionTagRandomCount": [
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  {
+    "MissionId": 9,
+    "RoomName": "VR Holoscape",
+    "Encounter": "VRHoloscape_Encounter",
+    "Map": "VRHoloscape_ParentMap",
+    "LocalizedName": "MapNode_VR Holoscape_Name",
+    "DisplayName": "",
+    "IsHidden": false,
+    "ItemLevel": 1,
+    "MissionTags": [
+      {
+        "Tag": "TestGroup1",
+        "Weight": -1,
+        "TagSet": 0
+      },
+      {
+        "Tag": "Cover1",
+        "Weight": 1,
+        "TagSet": 0
+      },
+      {
+        "Tag": "Cover2",
+        "Weight": 1,
+        "TagSet": 0
+      },
+      {
+        "Tag": "Cover3",
+        "Weight": 1,
+        "TagSet": 0
+      }
+    ],
+    "MissionTagRandomCount": [
+      1
+    ]
+  },
+  {
+    "MissionId": 30,
+    "RoomName": "Winter Cloudspire",
+    "Encounter": "SkywaySnow_Random5_Encounter",
+    "Map": "SkywaySnow_Map",
+    "LocalizedName": "MapNode_Winter Cloudspire_Name",
+    "DisplayName": "",
+    "IsHidden": false,
+    "ItemLevel": 1,
+    "MissionTags": [
+      {
+        "Tag": "Omni",
+        "Weight": 1,
+        "TagSet": 0
+      },
+      {
+        "Tag": "Hyperbotics",
+        "Weight": 1,
+        "TagSet": 0
+      }
+    ],
+    "MissionTagRandomCount": [
+      1
+    ]
+  }
+]

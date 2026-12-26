@@ -870,6 +870,16 @@
       "placeholder": "Путь загрузки Atlas Rogues",
       "start": "Скачать или восстановить Atlas Rogues",
       "overallProgress": "Общий прогресс"
+    },
+    "relay": {
+      "title": "Co-op Relay-сервер",
+      "running": "Запущен",
+      "stopped": "Остановлен",
+      "description": "Хостите кооперативные игры Atlas Rogues без проброса портов. Запускать это должен только хост кооператива — присоединяющимся игрокам это НЕ нужно.",
+      "startButton": "Запустить Co-op Relay",
+      "stopButton": "Остановить Relay-сервер",
+      "missingCreds": "Укажите имя пользователя и пароль Atlas Rogues в Настройках, чтобы запустить Co-op Relay-сервер.",
+      "missingBinary": "Файл AtlasRoguesServer.exe не найден в assets/rogues-server."
     }
   }
 }

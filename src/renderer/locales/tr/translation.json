@@ -870,6 +870,16 @@
       "placeholder": "Atlas Rogues indirme yolu",
       "start": "Atlas Rogues İndir veya Onar",
       "overallProgress": "Genel İlerleme"
+    },
+    "relay": {
+      "title": "Co-op Relay Sunucusu",
+      "running": "Çalışıyor",
+      "stopped": "Durduruldu",
+      "description": "Port yönlendirme olmadan Atlas Rogues co-op oturumları barındırın. Bunu yalnızca co-op oyununu kuran (host) kişi çalıştırmalıdır — katılan oyuncuların buna ihtiyacı YOKTUR.",
+      "startButton": "Co-op Relay Başlat",
+      "stopButton": "Relay Sunucusunu Durdur",
+      "missingCreds": "Co-op Relay Sunucusunu başlatmak için Ayarlar bölümüne Atlas Rogues Kullanıcı Adı ve Şifrenizi girin.",
+      "missingBinary": "AtlasRoguesServer.exe dosyası assets/rogues-server içinde bulunamadı."
     }
   }
 }
