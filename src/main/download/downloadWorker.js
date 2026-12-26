@@ -73,7 +73,9 @@ function download(url, location, oneTry, progressCallback) {
               bytesDone += chunk.length;
               if (bytesDone - lastUpdate >= updateInterval) {
                 const percent =
-                  size > 0 ? Math.min(100, Math.floor((bytesDone / size) * 100)) : 0;
+                  size > 0
+                    ? Math.min(100, Math.floor((bytesDone / size) * 100))
+                    : 0;
                 if (progressCallback) {
                   progressCallback(bytesDone, percent);
                 }
