@@ -1,6 +1,13 @@
 *       text    eol=lf
 *.exe   binary
+*.dll   binary
+*.pdb   binary
+*.so    binary
+*.dylib binary
+*.node  binary
+*.cer   binary
 *.png   binary
+*.webp  binary
 *.jpg   binary
 *.jpeg  binary
 *.ico   binary
