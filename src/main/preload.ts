@@ -79,6 +79,7 @@ export type Channels =
   | 'getLogContent'
   | 'open-folder'
   | 'message'
+  | 'rogues-branch-message'
   | 'translate'
   | 'translateReturn'
   | 'getReplayData'
@@ -206,12 +207,12 @@ const electronHandler = {
       storeStatus = status;
       ipcRenderer.invoke('set-discord-rpc-status', status);
     },
-    updateBranch(branch: branch) {
-      ipcRenderer.invoke('update-branch', branch);
+    updateBranch(branch: branch, gameId?: string) {
+      ipcRenderer.invoke('update-branch', branch, gameId);
     },
 
-    checkBranch(branch: branch) {
-      ipcRenderer.invoke('check-branch', branch);
+    checkBranch(branch: branch, gameId?: string) {
+      ipcRenderer.invoke('check-branch', branch, gameId);
     },
     cancelDownloadBranch() {
       ipcRenderer.invoke('cancelDownload');

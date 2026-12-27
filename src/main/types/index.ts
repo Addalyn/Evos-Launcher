@@ -82,6 +82,8 @@ export interface Config {
   roguesLaunchArgs?: string;
   roguesRunAs?: string;
   roguesLogsPath?: string;
+  roguesBranch?: string;
+  roguesSelectedArguments?: Record<string, string | null>;
 }
 
 /**
@@ -109,6 +111,7 @@ export interface LaunchOptions {
   roguesUsername?: string;
   roguesPassword?: string;
   customArgs?: string[];
+  coopSessionId?: string;
 }
 
 /**

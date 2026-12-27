@@ -1,5 +1,5 @@
 {
-  "version": "4.1.4",
+  "version": "4.1.5",
   "description": "An Atlas Reactor Launcher",
   "keywords": [
     "Atlas Reacor"
@@ -225,6 +225,14 @@
   "build": {
     "productName": "Evos-Launcher",
     "appId": "baby.addalyn.evoslauncher",
+    "protocols": [
+      {
+        "name": "Atlas Rogues Protocol",
+        "schemes": [
+          "atlasrogues"
+        ]
+      }
+    ],
     "asar": true,
     "asarUnpack": [
       "**/*.{node,dll}",

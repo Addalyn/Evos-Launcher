@@ -93,6 +93,27 @@
       "stopButton": "Stop Relay Server",
       "missingCreds": "Enter your Atlas Rogues Username and Password in Settings to start the Co-op Relay Server.",
       "missingBinary": "AtlasRoguesServer.exe was not found in assets/rogues-server."
+    },
+    "coop": {
+      "title": "Co-op Sessions",
+      "activeCount": "{{count}} active",
+      "refresh": "Refresh sessions",
+      "loading": "Loading co-op sessions...",
+      "empty": "No active co-op sessions right now. Host a game or click refresh to check again.",
+      "loadError": "Could not load co-op sessions right now.",
+      "retry": "Retry",
+      "joinButton": "Join",
+      "players": "{{players}} / {{maxPlayers}} players",
+      "relayed": "Relayed",
+      "locked": "Locked",
+      "open": "Open",
+      "full": "Full",
+      "copyLink": "Copy join link",
+      "copied": "Copied!",
+      "alreadyRunning": "Close Atlas Rogues before joining another session",
+      "sessionLocked": "This session is locked",
+      "sessionFull": "This session is full",
+      "updatedAt": "Updated {{time}}"
     }
   },
   "tournament": {
@@ -311,6 +332,7 @@
     "branchContent": "The selected branch ({{branch}}) has been updated!",
     "branchInvalid": "The selected branch ({{branch}})  is either invalid or has been deleted. Please choose a new branch in the settings to download the files.",
     "branchOutdated": "The current branch ({{branch}}) is outdated.",
+    "branchUnavailable": "No branches are available from the server yet.",
     "removed": "Removed",
     "recommended": "Recommended",
     "labelPrimaryColor": "Primary Color",

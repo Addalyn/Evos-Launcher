@@ -7,7 +7,16 @@
  */
 
 /* eslint global-require: off, no-console: off, promise/always-return: off */
-import { BrowserWindow, app, shell, Tray, Menu, nativeImage } from 'electron';
+import {
+  BrowserWindow,
+  app,
+  dialog,
+  shell,
+  Tray,
+  Menu,
+  nativeImage,
+} from 'electron';
+import fs from 'fs';
 import path from 'path';
 import regedit from 'regedit';
 import log from 'electron-log';
@@ -20,7 +29,12 @@ import {
   authResultLinked,
   setMainWindow,
 } from './services/discordService';
-import { createConfigFile } from './config';
+import { createConfigFile, readConfig } from './config';
+import {
+  launchGame,
+  parseCustomArgsString,
+  parseRoguesProtocolSessionId,
+} from './services/gameService';
 import { stopRoguesRelay } from './services/roguesRelayService';
 import { createMainWindow, createSplashWindow } from './windows/windowManager';
 import { setAuthCallbacks } from './discord/services/auth';
@@ -48,7 +62,130 @@ if (process.platform === 'win32') {
 
 let mainWindow: BrowserWindow | null = null;
 let tray: Tray | null = null;
+let pendingProtocolUri: string | null = null;
 log.transports.file.level = 'info';
+
+const ROGUES_PROTOCOL_SCHEME = 'atlasrogues';
+
+/**
+ * Extracts an `atlasrogues://` protocol URI from an argv list if present.
+ */
+function findProtocolUriInArgv(argv: string[]): string | null {
+  const match = argv.find(
+    (arg) => typeof arg === 'string' && /^atlasrogues:\/\//i.test(arg.trim()),
+  );
+  return match ? match.trim() : null;
+}
+
+/**
+ * Handles an incoming `atlasrogues://` protocol URI by extracting the co-op session ID
+ * and launching Atlas Rogues with `-o CoOpAutoLaunchSessionId=<sessionId>`.
+ */
+async function handleRoguesProtocolUri(uri: string): Promise<void> {
+  const sessionId = parseRoguesProtocolSessionId(uri);
+  if (!sessionId) {
+    log.warn(`Ignoring unrecognized Atlas Rogues protocol URI: ${uri}`);
+    return;
+  }
+
+  log.info(`Handling Atlas Rogues protocol join for session: ${sessionId}`);
+
+  try {
+    const config = await readConfig();
+    const roguesExePath = (config?.roguesExePath || '').trim();
+
+    if (!roguesExePath || !fs.existsSync(roguesExePath)) {
+      if (mainWindow && !mainWindow.isDestroyed()) {
+        if (mainWindow.isMinimized()) mainWindow.restore();
+        mainWindow.show();
+        mainWindow.focus();
+      }
+      dialog.showErrorBox(
+        'Atlas Rogues Not Configured',
+        'Please select your Atlas Rogues executable in Evos Launcher Settings before joining a co-op session.',
+      );
+      return;
+    }
+
+    const userName = config?.activeUser?.user || 'player';
+    const customArgs = parseCustomArgsString(config?.roguesLaunchArgs);
+    const selectedArguments = config?.roguesSelectedArguments || {};
+
+    launchGame(
+      {
+        gameId: 'atlas-rogues',
+        exePath: roguesExePath,
+        ip: config?.roguesServerIp || 'rouges.evos.live:6051',
+        name: userName,
+        runAs: config?.roguesRunAs || '',
+        roguesUsername: config?.roguesUsername || '',
+        roguesPassword: config?.roguesPassword || '',
+        customArgs,
+        coopSessionId: sessionId,
+      },
+      'false',
+      selectedArguments,
+      undefined,
+      (startedKey) => {
+        BrowserWindow.getAllWindows().forEach((win) => {
+          if (win && !win.isDestroyed()) {
+            win.webContents.send('setActiveGame', startedKey, true);
+          }
+        });
+      },
+    );
+  } catch (error) {
+    log.error('Failed to launch Atlas Rogues from protocol URI:', error);
+    dialog.showErrorBox(
+      'Failed to Join Atlas Rogues Co-op Session',
+      error instanceof Error ? error.message : String(error),
+    );
+  }
+}
+
+// Register `atlasrogues://` custom URL protocol handler
+if (process.defaultApp) {
+  if (process.argv.length >= 2) {
+    app.setAsDefaultProtocolClient(ROGUES_PROTOCOL_SCHEME, process.execPath, [
+      path.resolve(process.argv[1]),
+    ]);
+  }
+} else {
+  app.setAsDefaultProtocolClient(ROGUES_PROTOCOL_SCHEME);
+}
+
+// Capture any protocol URI passed on cold start
+pendingProtocolUri = findProtocolUriInArgv(process.argv);
+
+// Ensure single instance so `atlasrogues://` links forward to the running launcher
+const gotTheLock = app.requestSingleInstanceLock();
+if (!gotTheLock) {
+  app.quit();
+} else {
+  app.on('second-instance', (_event, commandLine) => {
+    const protocolUri = findProtocolUriInArgv(commandLine);
+    if (mainWindow && !mainWindow.isDestroyed()) {
+      if (mainWindow.isMinimized()) mainWindow.restore();
+      mainWindow.show();
+      mainWindow.focus();
+    }
+    if (protocolUri) {
+      handleRoguesProtocolUri(protocolUri);
+    }
+  });
+}
+
+// macOS custom protocol handler
+app.on('open-url', (event, url) => {
+  event.preventDefault();
+  if (/^atlasrogues:\/\//i.test(url)) {
+    if (app.isReady()) {
+      handleRoguesProtocolUri(url);
+    } else {
+      pendingProtocolUri = url;
+    }
+  }
+});
 
 if (process.env.NODE_ENV === 'production') {
   const sourceMapSupport = require('source-map-support');
@@ -324,22 +461,29 @@ app.on('window-all-closed', () => {
   }
 });
 
-app
-  .whenReady()
-  .then(() => {
-    const appUserModelId =
-      process.env.APP_EDITION === 'lite'
-        ? 'baby.addalyn.evoslauncher.lite'
-        : 'baby.addalyn.evoslauncher';
-    app.setAppUserModelId(appUserModelId);
-    createWindow();
-    app.on('activate', () => {
-      // On macOS it's common to re-create a window in the app when the
-      // dock icon is clicked and there are no other windows open.
-      if (mainWindow === null) createWindow();
-    });
-  })
-  .catch(log.info);
+if (gotTheLock) {
+  app
+    .whenReady()
+    .then(() => {
+      const appUserModelId =
+        process.env.APP_EDITION === 'lite'
+          ? 'baby.addalyn.evoslauncher.lite'
+          : 'baby.addalyn.evoslauncher';
+      app.setAppUserModelId(appUserModelId);
+      createWindow();
+      if (pendingProtocolUri) {
+        const uriToHandle = pendingProtocolUri;
+        pendingProtocolUri = null;
+        handleRoguesProtocolUri(uriToHandle);
+      }
+      app.on('activate', () => {
+        // On macOS it's common to re-create a window in the app when the
+        // dock icon is clicked and there are no other windows open.
+        if (mainWindow === null) createWindow();
+      });
+    })
+    .catch(log.info);
+}
 
 // Export functions that might be needed by other modules
 // eslint-disable-next-line import/prefer-default-export

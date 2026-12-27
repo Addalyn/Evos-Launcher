@@ -12,6 +12,7 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import {
   getBranches,
+  getRoguesBranches,
   getSpecialNames,
   getTicket,
   logout,
@@ -63,7 +64,8 @@ export default function useNavbar() {
 
   // Local state
   const [isDev, setIsDev] = useState<boolean>(false);
-  const [branchesData, setBranchesData] = useState<Branches>();
+  const [reactorBranchesData, setReactorBranchesData] = useState<Branches>();
+  const [roguesBranchesData, setRoguesBranchesData] = useState<Branches>();
   const [error, setError] = useState();
   const [isPatching] = useState<boolean>(false);
   const [account] = useState<{ locked?: boolean } | undefined>();
@@ -80,13 +82,23 @@ export default function useNavbar() {
     const fetchBranches = async () => {
       try {
         const response = await getBranches();
-        setBranchesData(response.data);
+        setReactorBranchesData(response.data);
       } catch (err) {
         // Silently handle branch fetch error
       }
     };
 
+    const fetchRoguesBranches = async () => {
+      try {
+        const response = await getRoguesBranches();
+        setRoguesBranchesData(response.data);
+      } catch (err) {
+        // Silently handle Atlas Rogues branch fetch error
+      }
+    };
+
     fetchBranches();
+    fetchRoguesBranches();
   }, []);
 
   // Destructured store values
@@ -117,7 +129,22 @@ export default function useNavbar() {
     roguesPassword,
     roguesLaunchArgs,
     roguesRunAs,
+    roguesBranch,
+    setRoguesBranch,
+    roguesOldBranch,
+    setRoguesOldBranch,
+    roguesNeedPatching,
+    roguesLocked,
+    setRoguesLocked,
+    setRoguesNoBranchDownload,
   } = evosStore;
+
+  const isRogues = activeGame === 'atlas-rogues';
+  const branchesData = isRogues ? roguesBranchesData : reactorBranchesData;
+  const activeBranch = isRogues ? roguesBranch : branch;
+  const activeOldBranch = isRogues ? roguesOldBranch : oldBranch;
+  const activeLocked = isRogues ? roguesLocked : locked;
+  const activeNeedPatching = isRogues ? roguesNeedPatching : needPatching;
 
   // Redirect root route to Atlas Rogues overview (or login if logged out) when Atlas Rogues is active
   useEffect(() => {
@@ -258,19 +285,45 @@ export default function useNavbar() {
   // Handlers
   const handleChangeBranch = useCallback(
     (event: React.ChangeEvent<HTMLInputElement>) => {
-      setNoBranchDownload(false);
       const selectedValue = event.target.value;
+      if (activeGame === 'atlas-rogues') {
+        setRoguesNoBranchDownload(false);
+        setRoguesOldBranch(roguesBranch);
+        setRoguesBranch(selectedValue);
+        setRoguesLocked(true);
+        if (roguesBranchesData && roguesBranchesData[selectedValue]) {
+          withElectron((electron) => {
+            electron.ipcRenderer.updateBranch(
+              roguesBranchesData[selectedValue],
+              'atlas-rogues',
+            );
+          });
+        }
+        return;
+      }
+
+      setNoBranchDownload(false);
       setOldBranch(branch);
       setBranch(selectedValue);
       setLocked(true);
-      if (branchesData) {
+      if (reactorBranchesData && reactorBranchesData[selectedValue]) {
         withElectron((electron) => {
-          electron.ipcRenderer.updateBranch(branchesData[selectedValue]);
+          electron.ipcRenderer.updateBranch(
+            reactorBranchesData[selectedValue],
+            'atlas-reactor',
+          );
         });
       }
     },
     [
-      branchesData,
+      activeGame,
+      roguesBranchesData,
+      roguesBranch,
+      setRoguesBranch,
+      setRoguesOldBranch,
+      setRoguesLocked,
+      setRoguesNoBranchDownload,
+      reactorBranchesData,
       branch,
       setBranch,
       setOldBranch,
@@ -285,14 +338,17 @@ export default function useNavbar() {
       setOldBranch(branch);
       setBranch(branchName);
       setLocked(true);
-      if (branchesData) {
+      if (reactorBranchesData && reactorBranchesData[branchName]) {
         withElectron((electron) => {
-          electron.ipcRenderer.updateBranch(branchesData[branchName]);
+          electron.ipcRenderer.updateBranch(
+            reactorBranchesData[branchName],
+            'atlas-reactor',
+          );
         });
       }
     },
     [
-      branchesData,
+      reactorBranchesData,
       branch,
       setBranch,
       setOldBranch,
@@ -532,10 +588,10 @@ export default function useNavbar() {
     authenticatedUsers,
     isDownloading,
     noLogEnabled,
-    needPatching,
-    branch,
-    locked,
-    oldBranch,
+    needPatching: activeNeedPatching,
+    branch: activeBranch,
+    locked: activeLocked,
+    oldBranch: activeOldBranch,
     // Handlers
     handleSelectGame,
     handleChangeBranch,
