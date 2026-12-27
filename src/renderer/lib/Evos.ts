@@ -615,6 +615,60 @@ export async function getBranches() {
   return axios.get<Branches>(baseUrl);
 }
 
+export const ROGUES_BUILDS_BASE_URL = 'http://rouges.evos.live/builds';
+
+export async function getRoguesBranches() {
+  return axios.get<Branches>(
+    `${ROGUES_BUILDS_BASE_URL}/builds.json?rand=${Math.random()}`,
+  );
+}
+
+export const ROGUES_COOP_SESSIONS_URL = 'http://rouges.evos.live/join/api.json';
+
+export interface RoguesCoopSession {
+  sessionId: string;
+  host: string;
+  players: number;
+  maxPlayers: number;
+  locked: boolean;
+  status: string;
+  relayed: boolean;
+  joinUrl: string;
+  inGameLink: string;
+  protocolUri: string;
+  shareLink: string;
+  createdUtc: string;
+}
+
+export interface RoguesCoopSessionsResponse {
+  updatedUtc: string;
+  count: number;
+  sessions: RoguesCoopSession[];
+}
+
+export async function getRoguesCoopSessions() {
+  return axios.get<RoguesCoopSessionsResponse>(
+    `${ROGUES_COOP_SESSIONS_URL}?rand=${Math.random()}`,
+  );
+}
+
+export function extractRoguesSessionId(
+  session: Pick<RoguesCoopSession, 'sessionId' | 'protocolUri'>,
+): string {
+  if (session.sessionId && session.sessionId.trim()) {
+    return session.sessionId.trim();
+  }
+  const uri = (session.protocolUri || '').trim();
+  const withoutQuery = uri.split(/[?#]/)[0].replace(/\/+$/, '');
+  const segments = withoutQuery
+    .replace(/^atlasrogues:\/\//i, '')
+    .split('/')
+    .filter(Boolean);
+  return segments.length > 0
+    ? decodeURIComponent(segments[segments.length - 1]).trim()
+    : '';
+}
+
 export interface Proxy {
   ip: string;
   [key: string]: string | undefined;

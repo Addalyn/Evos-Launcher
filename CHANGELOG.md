@@ -1,5 +1,29 @@
 # Evos Launcher Changelog
 
+# [4.1.5] - 2026-12-27
+
+## Features & Improvements
+
+- **Atlas Rogues Branch Support**:
+  - Added full branch selection, automatic SHA-1 checksum verification, and patching for **Atlas Rogues** (`http://rouges.evos.live/builds/builds.json`), matching the Atlas Reactor branch workflow.
+  - Enabled the sidebar **Branch** selector and **Settings → Branch** tab for Atlas Rogues with independent persisted state (`roguesBranch` and `roguesSelectedArguments`) so Atlas Reactor and Atlas Rogues branches do not conflict.
+  - Added support for per-branch `-o` launch arguments when launching Atlas Rogues and automatic parent directory creation when patching nested files (such as `AtlasRogues_Data/Managed/...`).
+  - Added dedicated `'rogues-branch-message'` IPC progress updates and Play button gating while Atlas Rogues branch updates are being applied.
+- **Atlas Rogues Live Co-op Sessions**:
+  - Added a live **Co-op Sessions** card on the Atlas Rogues Overview page backed by `http://rouges.evos.live/join/api.json` with automatic 15-second polling, manual refresh, active session count, host/player count/status/relayed badges, share-link copy button, and 1-click **Join**.
+  - Added `-o CoOpAutoLaunchSessionId=<sessionId>` launch support when joining a co-op session.
+  - Registered the `atlasrogues://` custom URL protocol in Electron (`app.setAsDefaultProtocolClient`, single-instance lock, cold-start, `second-instance`, and `open-url` handlers) and `package.json` (`build.protocols`) so clicking `atlasrogues://game/.../<sessionId>` links from a browser or Discord automatically launches Atlas Rogues into that session.
+- **CI / PR Test Builds**:
+  - Updated `.github/workflows/test.yml` to run lint, TypeScript typecheck, and `--publish never` Electron packaging across `windows-latest` and `ubuntu-latest` (`full` and `lite` editions) on pull requests and `workflow_dispatch`, uploading downloadable installers as 14-day GitHub Actions artifacts.
+  - Updated splash screen version badge to `v4.1.5`.
+
+## Bug Fixes
+
+- **Atlas Rogues Co-op Relay Server Binaries & UI**:
+  - Added `.gitattributes` binary rules to prevent Git line-ending conversion on `.dll` / `.exe` files and updated the bundled `assets/rogues-server/` self-contained .NET runtime binaries so `AtlasRoguesServer.exe` launches cleanly without `hostfxr.dll` (`HRESULT: 0x800700C1`) or missing assembly errors.
+  - Adjusted the **Start Co-op Relay** button layout on the Atlas Rogues Overview page so the button label displays cleanly without clipping.
+
+
 # [4.1.4] - 2026-12-26
 
 ## Features & Improvements

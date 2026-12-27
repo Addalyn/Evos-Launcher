@@ -72,7 +72,7 @@ export default function GameLaunchButton({
   const hasActiveGame = Boolean(activeGames[processKey]);
 
   if (isRogues) {
-    if (!isAuthenticated || isDownloading) {
+    if (!isAuthenticated || isDownloading || isPatching || needPatching) {
       return null;
     }
   } else if (

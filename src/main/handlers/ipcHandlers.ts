@@ -130,8 +130,12 @@ client.on('disconnected', () => {
  * @param win - The browser window to send the message to
  * @param text - The status text to send
  */
-function sendStatusToWindow(win: BrowserWindow, text: string): void {
-  win?.webContents?.send('message', text);
+function sendStatusToWindow(
+  win: BrowserWindow,
+  text: string,
+  channel = 'message',
+): void {
+  win?.webContents?.send(channel, text);
 }
 
 /**
@@ -167,26 +171,36 @@ async function downloadGame(
   url: string,
   i: number,
   win: BrowserWindow,
+  channel = 'message',
 ): Promise<boolean> {
   try {
+    const targetFullPath = path.join(filedirectory, fileName);
+    const targetDir = path.dirname(targetFullPath);
+    if (!fs.existsSync(targetDir)) {
+      fs.mkdirSync(targetDir, { recursive: true });
+    }
     await download(win, url, {
-      directory: filedirectory,
+      directory: targetDir,
       showBadge: true,
-      filename: fileName,
+      filename: path.basename(targetFullPath),
       showProgressBar: true,
       overwrite: true,
       onProgress: (status) => {
         const percent = Math.round(status.percent * 100);
-        sendStatusToWindow(win, `Downloading: ${fileName} ${percent}%`);
+        sendStatusToWindow(
+          win,
+          `Downloading: ${fileName} ${percent}%`,
+          channel,
+        );
       },
       onCancel: () => {
-        sendStatusToWindow(win, 'Download cancelled');
+        sendStatusToWindow(win, 'Download cancelled', channel);
       },
     });
     return true;
   } catch (error) {
     log.error('Download failed:', error);
-    sendStatusToWindow(win, 'Download failed');
+    sendStatusToWindow(win, 'Download failed', channel);
     return false;
   }
 }
@@ -621,7 +635,10 @@ export function setupIpcHandlers(mainWindow: BrowserWindow | null): void {
         if (config) {
           enableAllChat = config.showAllChat;
           minimizeToTray = config.minimizeToTray || 'false';
-          selectedArguments = config.selectedArguments || {};
+          selectedArguments =
+            launchOptions.gameId === 'atlas-rogues'
+              ? config.roguesSelectedArguments || {}
+              : config.selectedArguments || {};
         }
       } catch (error) {
         log.info('Error reading config for game launch:', error);
@@ -1056,172 +1073,220 @@ export function setupIpcHandlers(mainWindow: BrowserWindow | null): void {
     event.reply('getAssetPath', assetPath);
   });
 
-  ipcMain.handle('check-branch', async (event, args: Branch) => {
-    if (args === undefined) {
-      sendStatusToWindow(mainWindow as BrowserWindow, `branchInvalid`);
-      return;
-    }
-    try {
+  ipcMain.handle(
+    'check-branch',
+    async (event, args: Branch, gameId?: GameId) => {
+      const isRogues = gameId === 'atlas-rogues';
+      const channel = isRogues ? 'rogues-branch-message' : 'message';
+
+      if (args === undefined) {
+        sendStatusToWindow(
+          mainWindow as BrowserWindow,
+          'branchInvalid',
+          channel,
+        );
+        return;
+      }
+      try {
+        const config = await readConfig();
+        const exePath = isRogues
+          ? config?.roguesExePath || ''
+          : config?.exePath || '';
+
+        if (exePath !== '' && Array.isArray(args.files)) {
+          const basePath = path.dirname(exePath);
+
+          const downloadResults = await Promise.all(
+            args.files.map(async (file) => {
+              const filePath = path.join(basePath, file.path);
+              const exists = fs.existsSync(filePath);
+
+              if (exists) {
+                try {
+                  const actualChecksum = await calculateFileChecksum(filePath);
+                  const isChecksumValid =
+                    actualChecksum.toUpperCase() ===
+                    file.checksum.toUpperCase();
+                  return { file: file.path, success: isChecksumValid };
+                } catch (error) {
+                  return { file: file.path, success: false };
+                }
+              } else {
+                return { file: file.path, success: false };
+              }
+            }),
+          );
+
+          const failedDownloads = downloadResults
+            .filter((result) => !result.success)
+            .map((result) => result.file);
+
+          if (failedDownloads.length !== 0) {
+            sendStatusToWindow(
+              mainWindow as BrowserWindow,
+              'branchOutdated',
+              channel,
+            );
+          }
+        }
+      } catch (error) {
+        log.error('Error while checking the branch:', error);
+      }
+    },
+  );
+
+  ipcMain.handle(
+    'update-branch',
+    async (event, args: Branch, gameId?: GameId) => {
+      const isRogues = gameId === 'atlas-rogues';
+      const channel = isRogues ? 'rogues-branch-message' : 'message';
+      const buildsBaseUrl = isRogues
+        ? 'http://rouges.evos.live/builds'
+        : 'https://builds.evos.live';
+
       let exePath = '';
-      const config = await readConfig();
-      exePath = config?.exePath || '';
+      try {
+        const config = await readConfig();
+        exePath = isRogues
+          ? config?.roguesExePath || ''
+          : config?.exePath || '';
+      } catch (error) {
+        log.info('Error while reading the config file:', error);
+      }
 
       if (exePath !== '') {
         const basePath = path.dirname(exePath);
+        const failedDownloads: string[] = [];
+        let failedDownloadReasons = '';
 
-        const downloadResults = await Promise.all(
-          args.files.map(async (file) => {
-            const filePath = path.join(basePath, file.path);
-            const exists = fs.existsSync(filePath);
+        const processFile = async (file: {
+          path: string;
+          checksum: string;
+        }) => {
+          const filePath = path.join(basePath, file.path);
+          const downloadPath = `${filePath}.download`;
 
-            if (exists) {
-              try {
-                const actualChecksum = await calculateFileChecksum(filePath);
-                const isChecksumValid =
-                  actualChecksum.toUpperCase() === file.checksum.toUpperCase();
-                return { file: file.path, success: isChecksumValid };
-              } catch (error) {
-                return { file: file.path, success: false };
+          try {
+            // Check if the file exists and has a matching checksum
+            if (fs.existsSync(filePath)) {
+              const existingChecksum = await calculateFileChecksum(filePath);
+              const isChecksumValid =
+                existingChecksum.toUpperCase() === file.checksum.toUpperCase();
+
+              if (isChecksumValid) {
+                log.info(`File is up to date: ${filePath}`);
+                return true;
               }
-            } else {
-              return { file: file.path, success: false };
             }
-          }),
-        );
 
-        const failedDownloads = downloadResults
-          .filter((result) => !result.success)
-          .map((result) => result.file);
+            const encodedFilePath = file.path
+              .split('/')
+              .map((seg) => encodeURIComponent(seg))
+              .join('/');
 
-        if (failedDownloads.length !== 0) {
-          sendStatusToWindow(mainWindow as BrowserWindow, `branchOutdated`);
-        }
-      }
-    } catch (error) {
-      log.error('Error while checking the branch:', error);
-    }
-  });
+            // Download the file to a temporary .download path
+            const downloadSuccess = await downloadGame(
+              basePath,
+              `${file.path}.download`,
+              `${buildsBaseUrl}/${args.path}/${encodedFilePath}`,
+              0,
+              mainWindow as BrowserWindow,
+              channel,
+            );
 
-  ipcMain.handle('update-branch', async (event, args: Branch) => {
-    let exePath = '';
-    try {
-      const config = await readConfig();
-      exePath = config?.exePath || '';
-    } catch (error) {
-      log.info('Error while reading the config file:', error);
-    }
+            if (!downloadSuccess) {
+              failedDownloadReasons = `Failed to download: ${file.path}`;
+              return false;
+            }
 
-    if (exePath !== '') {
-      const basePath = path.dirname(exePath);
-      const failedDownloads: string[] = [];
-      let failedDownloadReasons = '';
+            // Check file accessibility
+            const isAccessible = await checkFileAccessibility(downloadPath);
 
-      const processFile = async (file: { path: string; checksum: string }) => {
-        const filePath = path.join(basePath, file.path);
-        const downloadPath = `${filePath}.download`;
+            if (!isAccessible) {
+              log.info(`File is not accessible: ${downloadPath}`);
+              failedDownloadReasons = `File is not accessible: ${downloadPath}`;
+              return false;
+            }
+
+            // Validate checksum
+            const actualChecksum = await calculateFileChecksum(downloadPath);
+            const isChecksumValid =
+              actualChecksum.toUpperCase() === file.checksum.toUpperCase();
+
+            if (!isChecksumValid) {
+              failedDownloadReasons = `Checksum mismatch: ${file.path}`;
+              return false;
+            }
+
+            // Backup the original file, if it exists
+            if (fs.existsSync(filePath)) {
+              const backupPath = `${filePath}.bak`;
+              fs.renameSync(filePath, backupPath);
+            }
+
+            // Check original file accessibility
+            const isAccessibleOriginalFile =
+              await checkFileAccessibility(filePath);
+
+            if (!isAccessibleOriginalFile) {
+              log.info(`Original File is not accessible: ${filePath}`);
+              failedDownloadReasons = `File is not accessible: ${filePath}`;
+              return false;
+            }
+
+            // Replace the original file with the downloaded .download file
+            fs.renameSync(downloadPath, filePath);
+
+            return true;
+          } catch (error) {
+            log.info(`Error while processing file: ${file.path}`, error);
+            // @ts-ignore
+            failedDownloadReasons = error.toString();
+            return false;
+          }
+        };
+
+        const files = Array.isArray(args?.files) ? args.files : [];
+        const processFiles = files.reduce(async (previousPromise, file) => {
+          await previousPromise;
+          const success = await processFile(file);
+          if (!success) {
+            failedDownloads.push(file.path);
+          }
+        }, Promise.resolve());
 
         try {
-          // Check if the file exists and has a matching checksum
-          if (fs.existsSync(filePath)) {
-            const existingChecksum = await calculateFileChecksum(filePath);
-            const isChecksumValid =
-              existingChecksum.toUpperCase() === file.checksum.toUpperCase();
+          await processFiles;
 
-            if (isChecksumValid) {
-              log.info(`File is up to date: ${filePath}`);
-              return true;
-            }
+          if (failedDownloads.length === 0) {
+            sendStatusToWindow(
+              mainWindow as BrowserWindow,
+              'completed',
+              channel,
+            );
+          } else {
+            sendStatusToWindow(
+              mainWindow as BrowserWindow,
+              `Error: The following files failed to download: ${failedDownloads.join(', ')}\nReason: ${failedDownloadReasons}`,
+              channel,
+            );
           }
-
-          // Download the file to a temporary .download path
-          const downloadSuccess = await downloadGame(
-            basePath,
-            `${file.path}.download`,
-            `https://builds.evos.live/${args.path}/${file.path}`,
-            0,
-            mainWindow as BrowserWindow,
-          );
-
-          if (!downloadSuccess) {
-            failedDownloadReasons = `Failed to download: ${file.path}`;
-            return false;
-          }
-
-          // Check file accessibility
-          const isAccessible = await checkFileAccessibility(downloadPath);
-
-          if (!isAccessible) {
-            log.info(`File is not accessible: ${downloadPath}`);
-            failedDownloadReasons = `File is not accessible: ${downloadPath}`;
-            return false;
-          }
-
-          // Validate checksum
-          const actualChecksum = await calculateFileChecksum(downloadPath);
-          const isChecksumValid =
-            actualChecksum.toUpperCase() === file.checksum.toUpperCase();
-
-          if (!isChecksumValid) {
-            failedDownloadReasons = `Checksum mismatch: ${file.path}`;
-            return false;
-          }
-
-          // Backup the original file, if it exists
-          if (fs.existsSync(filePath)) {
-            const backupPath = `${filePath}.bak`;
-            fs.renameSync(filePath, backupPath);
-          }
-
-          // Check original file accessibility
-          const isAccessibleOriginalFile =
-            await checkFileAccessibility(filePath);
-
-          if (!isAccessibleOriginalFile) {
-            log.info(`Original File is not accessible: ${filePath}`);
-            failedDownloadReasons = `File is not accessible: ${filePath}`;
-            return false;
-          }
-
-          // Replace the original file with the downloaded .download file
-          fs.renameSync(downloadPath, filePath);
-
-          return true;
         } catch (error) {
-          log.info(`Error while processing file: ${file.path}`, error);
-          // @ts-ignore
-          failedDownloadReasons = error.toString();
-          return false;
-        }
-      };
-      const processFiles = args.files.reduce(async (previousPromise, file) => {
-        await previousPromise;
-        const success = await processFile(file);
-        if (!success) {
-          failedDownloads.push(file.path);
-        }
-      }, Promise.resolve());
-
-      try {
-        await processFiles;
-
-        if (failedDownloads.length === 0) {
-          sendStatusToWindow(mainWindow as BrowserWindow, 'completed');
-        } else {
           sendStatusToWindow(
             mainWindow as BrowserWindow,
-            `Error: The following files failed to download: ${failedDownloads.join(', ')}\nReason: ${failedDownloadReasons}`,
+            `Error: ${error}`,
+            channel,
           );
         }
-      } catch (error) {
-        sendStatusToWindow(mainWindow as BrowserWindow, `Error: ${error}`);
+      } else {
+        sendStatusToWindow(
+          mainWindow as BrowserWindow,
+          'Error could not find exePath',
+          channel,
+        );
       }
-    } else {
-      sendStatusToWindow(
-        mainWindow as BrowserWindow,
-        'Error could not find exePath',
-      );
-    }
-  });
+    },
+  );
 
   /**
    * Recursively finds TypeScript and JavaScript source files

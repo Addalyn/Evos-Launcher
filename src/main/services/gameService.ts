@@ -15,6 +15,47 @@ import { Games, LaunchOptions } from '../types';
 import log from 'electron-log';
 
 /**
+ * Parses a raw CLI arguments string into tokens while preserving quoted segments.
+ */
+export function parseCustomArgsString(rawArgs?: string): string[] {
+  if (!rawArgs || !rawArgs.trim()) return [];
+  const matches = rawArgs.match(/(?:[^\s"]+|"[^"]*")+/g);
+  if (!matches) return [];
+  return matches.map((token) => token.replace(/^"(.*)"$/, '$1'));
+}
+
+/**
+ * Extracts a co-op session ID from an `atlasrogues://` protocol URI
+ * (e.g. `atlasrogues://game/155/region/live/0da71cec-5e3a-4443-9574-10bbcf24ea74`).
+ *
+ * @param uri - The incoming protocol URI
+ * @returns The extracted session ID, or null if the URI is invalid
+ */
+export function parseRoguesProtocolSessionId(uri: string): string | null {
+  const trimmed = (uri || '').trim();
+  if (!/^atlasrogues:\/\//i.test(trimmed)) {
+    return null;
+  }
+
+  const withoutQuery = trimmed.split(/[?#]/)[0].replace(/\/+$/, '');
+  const segments = withoutQuery
+    .replace(/^atlasrogues:\/\//i, '')
+    .split('/')
+    .filter(Boolean);
+
+  if (segments.length === 0) {
+    return null;
+  }
+
+  const sessionId = decodeURIComponent(segments[segments.length - 1]).trim();
+  if (!sessionId || !/^[A-Za-z0-9._-]+$/.test(sessionId)) {
+    return null;
+  }
+
+  return sessionId;
+}
+
+/**
  * Registry of currently running game processes, indexed by player username.
  */
 const games: Games = {};
@@ -195,6 +236,7 @@ export function launchGame(
     noLogEnabled: launchOptions.noLogEnabled,
     hasRoguesUsername: Boolean(launchOptions.roguesUsername),
     hasRoguesPassword: Boolean(launchOptions.roguesPassword),
+    hasCoopSessionId: Boolean(launchOptions.coopSessionId),
     customArgs: launchOptions.customArgs,
     selectedArguments: isRogues ? undefined : selectedArguments,
   });
@@ -228,6 +270,17 @@ export function launchGame(
     const roguesPass = launchOptions.roguesPassword || '';
     if (roguesPass) {
       args.push('-o', `PlatformPassword=${roguesPass}`);
+    }
+
+    Object.entries(selectedArguments || {}).forEach(([key, value]) => {
+      const formattedValue = value !== null ? `=${value}` : '';
+      args.push('-o');
+      args.push(`${key}${formattedValue}`);
+    });
+
+    const coopSessionId = (launchOptions.coopSessionId || '').trim();
+    if (coopSessionId) {
+      args.push('-o', `CoOpAutoLaunchSessionId=${coopSessionId}`);
     }
 
     if (launchOptions.customArgs && launchOptions.customArgs.length > 0) {

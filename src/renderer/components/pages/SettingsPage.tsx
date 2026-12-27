@@ -10,8 +10,11 @@ import {
   Branches,
   changePassword,
   getBranches,
+  getRoguesBranches,
   logout,
 } from 'renderer/lib/Evos';
+import { isValidExePath } from 'renderer/lib/Error';
+import { isValidRoguesExePath } from '../generic/navbar/useNavbar';
 import React, { ChangeEvent, useEffect, useState } from 'react';
 import { isElectronApp, withElectron } from 'renderer/utils/electronUtils';
 import EvosStore from 'renderer/lib/EvosStore';
@@ -127,6 +130,12 @@ export default function SettingsPage() {
     setRoguesRunAs,
     roguesLogsPath,
     setRoguesLogsPath,
+    roguesBranch,
+    setRoguesBranch,
+    roguesSelectedArguments,
+    setRoguesSelectedArguments,
+    roguesLocked,
+    setRoguesLocked,
   } = EvosStore();
 
   const isRogues = activeGame === 'atlas-rogues';
@@ -140,6 +149,9 @@ export default function SettingsPage() {
   }>({ type: null, text: '' });
   const { t } = useTranslation();
   const [branchesData, setBranchesData] = useState<Branches>();
+  const [reactorBranchesError, setReactorBranchesError] = useState(false);
+  const [roguesBranchesData, setRoguesBranchesData] = useState<Branches>();
+  const [roguesBranchesError, setRoguesBranchesError] = useState(false);
   const [selectedArgumentsTemp, setSelectedArgumentsTemp] =
     useState<SelectedArguments>({});
   const [isElectron, setIsElectron] = useState(false);
@@ -147,26 +159,59 @@ export default function SettingsPage() {
 
   useEffect(() => {
     const getBranchesInfo = async () => {
-      const response = await getBranches();
-      const { data }: { data: Branches } = response;
-      setBranchesData(data as Branches);
-      const defaultArguments: Record<string, string | null> = {};
-      const branchData = data[branch];
-      if (branchData) {
-        branchData.arguments?.forEach((arg) => {
-          if (!arg.showOnlyDev || isDev) {
-            defaultArguments[arg.key] =
-              selectedArguments[arg.key] || arg.defaultValue || null;
-          } else {
-            defaultArguments[arg.key] = arg.defaultValue;
-          }
-        });
-        setSelectedArgumentsTemp(defaultArguments);
+      try {
+        const response = await getBranches();
+        const { data }: { data: Branches } = response;
+        setBranchesData(data as Branches);
+        setReactorBranchesError(false);
+        const defaultArguments: Record<string, string | null> = {};
+        const branchData = data[branch];
+        if (branchData) {
+          branchData.arguments?.forEach((arg) => {
+            if (!arg.showOnlyDev || isDev) {
+              defaultArguments[arg.key] =
+                selectedArguments[arg.key] || arg.defaultValue || null;
+            } else {
+              defaultArguments[arg.key] = arg.defaultValue;
+            }
+          });
+          setSelectedArgumentsTemp(defaultArguments);
+        }
+      } catch {
+        setReactorBranchesError(true);
       }
     };
     getBranchesInfo();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [branch, setBranchesData, setSelectedArguments]);
+
+  useEffect(() => {
+    const getRoguesBranchesInfo = async () => {
+      try {
+        const response = await getRoguesBranches();
+        const { data }: { data: Branches } = response;
+        setRoguesBranchesData(data as Branches);
+        setRoguesBranchesError(false);
+        const defaultArguments: Record<string, string | null> = {};
+        const branchData = data[roguesBranch];
+        if (branchData && Array.isArray(branchData.arguments)) {
+          branchData.arguments.forEach((arg) => {
+            if (!arg.showOnlyDev || isDev) {
+              defaultArguments[arg.key] =
+                roguesSelectedArguments[arg.key] || arg.defaultValue || null;
+            } else {
+              defaultArguments[arg.key] = arg.defaultValue;
+            }
+          });
+          setRoguesSelectedArguments(defaultArguments);
+        }
+      } catch {
+        setRoguesBranchesError(true);
+      }
+    };
+    getRoguesBranchesInfo();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [roguesBranch, isDev]);
 
   useEffect(() => {
     setIsElectron(isElectronApp());
@@ -217,6 +262,17 @@ export default function SettingsPage() {
     );
     if (filePath) {
       setRoguesExePath(filePath);
+      if (roguesBranchesData && roguesBranchesData[roguesBranch]) {
+        setRoguesLocked(true);
+        setTimeout(() => {
+          withElectron((electron) =>
+            electron.ipcRenderer.updateBranch(
+              roguesBranchesData[roguesBranch],
+              'atlas-rogues',
+            ),
+          );
+        }, 1000);
+      }
     }
   };
 
@@ -337,18 +393,52 @@ export default function SettingsPage() {
     const selectedValue = event.target.value;
     setBranch(selectedValue);
     setLocked(true);
-    if (branchesData) {
+    if (branchesData && branchesData[selectedValue]) {
       withElectron((electron) =>
-        electron.ipcRenderer.updateBranch(branchesData[selectedValue]),
+        electron.ipcRenderer.updateBranch(
+          branchesData[selectedValue],
+          'atlas-reactor',
+        ),
+      );
+    }
+  };
+
+  const handleChangeRoguesBranch = (
+    event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
+  ) => {
+    const selectedValue = event.target.value;
+    setRoguesBranch(selectedValue);
+    setRoguesLocked(true);
+    if (roguesBranchesData && roguesBranchesData[selectedValue]) {
+      withElectron((electron) =>
+        electron.ipcRenderer.updateBranch(
+          roguesBranchesData[selectedValue],
+          'atlas-rogues',
+        ),
       );
     }
   };
 
   const handleRefresh = () => {
-    if (branchesData) {
+    if (branchesData && branchesData[branch]) {
       setLocked(true);
       withElectron((electron) =>
-        electron.ipcRenderer.updateBranch(branchesData[branch]),
+        electron.ipcRenderer.updateBranch(
+          branchesData[branch],
+          'atlas-reactor',
+        ),
+      );
+    }
+  };
+
+  const handleRefreshRogues = () => {
+    if (roguesBranchesData && roguesBranchesData[roguesBranch]) {
+      setRoguesLocked(true);
+      withElectron((electron) =>
+        electron.ipcRenderer.updateBranch(
+          roguesBranchesData[roguesBranch],
+          'atlas-rogues',
+        ),
       );
     }
   };
@@ -370,6 +460,13 @@ export default function SettingsPage() {
       ...prevSelected,
       [key]: value,
     }));
+  };
+
+  const handleRoguesArgumentChange = (key: string, value: string) => {
+    setRoguesSelectedArguments({
+      ...roguesSelectedArguments,
+      [key]: value,
+    });
   };
 
   useEffect(() => {
@@ -532,18 +629,29 @@ export default function SettingsPage() {
     {
       key: 'branch',
       label: t('settings.branch', 'Branch'),
-      hidden: isRogues || !isElectron || !activeUser || activeUser.token === '',
+      hidden: !isElectron || !activeUser || activeUser.token === '',
       content: (
         <BranchSection
-          exePath={exePath}
-          locked={locked}
-          branch={branch}
+          isValidExe={
+            isRogues
+              ? isValidRoguesExePath(roguesExePath)
+              : isValidExePath(exePath)
+          }
+          locked={isRogues ? roguesLocked : locked}
+          branch={isRogues ? roguesBranch : branch}
           isDev={isDev}
-          branchesData={branchesData as Branches}
-          selectedArguments={selectedArguments}
-          onChangeBranch={handleChangeBranch}
-          onRefresh={handleRefresh}
-          onArgumentChange={handleArgumentChange}
+          branchesData={isRogues ? roguesBranchesData : branchesData}
+          branchesError={isRogues ? roguesBranchesError : reactorBranchesError}
+          selectedArguments={
+            isRogues ? roguesSelectedArguments : selectedArguments
+          }
+          onChangeBranch={
+            isRogues ? handleChangeRoguesBranch : handleChangeBranch
+          }
+          onRefresh={isRogues ? handleRefreshRogues : handleRefresh}
+          onArgumentChange={
+            isRogues ? handleRoguesArgumentChange : handleArgumentChange
+          }
         />
       ),
     },

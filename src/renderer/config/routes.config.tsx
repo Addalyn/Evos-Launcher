@@ -54,7 +54,7 @@ import QuestsPage from 'renderer/components/pages/QuestsPage';
  * @returns {React.ReactElement} The wrapped page content
  */
 function StandardLayout({ children }: { children: React.ReactNode }) {
-  const { activeUser, activeGame } = EvosStore();
+  const { activeUser } = EvosStore();
 
   const isAuthenticated = useCallback(() => {
     return (
@@ -72,7 +72,7 @@ function StandardLayout({ children }: { children: React.ReactNode }) {
         <NotificationMessage />
         <AdminMessage />
         <VersionUpdater />
-        {activeGame === 'atlas-reactor' && <BranchUpdater />}
+        <BranchUpdater />
         <ChatWidget />
         {children}
       </Box>

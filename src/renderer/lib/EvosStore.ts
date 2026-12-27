@@ -234,6 +234,20 @@ export interface EvosStoreState {
   setRoguesRunAs: (runAs: string) => Promise<void>;
   roguesLogsPath: string;
   setRoguesLogsPath: (logsPath: string) => Promise<void>;
+  roguesBranch: string;
+  setRoguesBranch: (branch: string) => Promise<void>;
+  roguesOldBranch: string;
+  setRoguesOldBranch: (branch: string) => void;
+  roguesSelectedArguments: Record<string, string | null>;
+  setRoguesSelectedArguments: (
+    selectedArguments: Record<string, string | null>,
+  ) => Promise<void>;
+  roguesNeedPatching: boolean;
+  setRoguesNeedPatching: (isPatching: boolean) => void;
+  roguesLocked: boolean;
+  setRoguesLocked: (locked: boolean) => void;
+  roguesNoBranchDownload: boolean;
+  setRoguesNoBranchDownload: (nodownload: boolean) => void;
 }
 
 const EvosStore = create<EvosStoreState>((set, get) => ({
@@ -286,6 +300,12 @@ const EvosStore = create<EvosStoreState>((set, get) => ({
   roguesLaunchArgs: '',
   roguesRunAs: 'wine',
   roguesLogsPath: '',
+  roguesBranch: 'Stable',
+  roguesOldBranch: '',
+  roguesSelectedArguments: {},
+  roguesNeedPatching: false,
+  roguesLocked: false,
+  roguesNoBranchDownload: false,
 
   setStats: async (stats: string) => {
     set({ stats });
@@ -445,6 +465,8 @@ const EvosStore = create<EvosStoreState>((set, get) => ({
       roguesLaunchArgs,
       roguesRunAs,
       roguesLogsPath,
+      roguesBranch,
+      roguesSelectedArguments,
     ] = await Promise.all([
       get().getFromStorage('mode') as string,
       get().getFromStorage('authenticatedUsers') as AuthUser[],
@@ -488,6 +510,11 @@ const EvosStore = create<EvosStoreState>((set, get) => ({
       get().getFromStorage('roguesLaunchArgs') as string,
       get().getFromStorage('roguesRunAs') as string,
       get().getFromStorage('roguesLogsPath') as string,
+      get().getFromStorage('roguesBranch') as string,
+      get().getFromStorage('roguesSelectedArguments') as Record<
+        string,
+        string | null
+      >,
     ]);
 
     let users: AuthUser[] = [];
@@ -567,6 +594,8 @@ const EvosStore = create<EvosStoreState>((set, get) => ({
       roguesLaunchArgs: roguesLaunchArgs || '',
       roguesRunAs: roguesRunAs || 'wine',
       roguesLogsPath: roguesLogsPath || '',
+      roguesBranch: roguesBranch || 'Stable',
+      roguesSelectedArguments: roguesSelectedArguments || {},
     });
     get().switchUser(activeUser?.user || users[0]?.user || '');
   },
@@ -869,6 +898,37 @@ const EvosStore = create<EvosStoreState>((set, get) => ({
   setRoguesLogsPath: async (roguesLogsPath: string) => {
     set({ roguesLogsPath });
     await get().setToStorage('roguesLogsPath', roguesLogsPath);
+  },
+
+  setRoguesBranch: async (roguesBranch: string) => {
+    set({ roguesBranch });
+    await get().setToStorage('roguesBranch', roguesBranch);
+  },
+
+  setRoguesOldBranch: (roguesOldBranch: string) => {
+    set({ roguesOldBranch });
+  },
+
+  setRoguesSelectedArguments: async (
+    roguesSelectedArguments: Record<string, string | null>,
+  ) => {
+    set({ roguesSelectedArguments });
+    await get().setToStorage(
+      'roguesSelectedArguments',
+      roguesSelectedArguments,
+    );
+  },
+
+  setRoguesNeedPatching: (roguesNeedPatching: boolean) => {
+    set({ roguesNeedPatching });
+  },
+
+  setRoguesLocked: (roguesLocked: boolean) => {
+    set({ roguesLocked });
+  },
+
+  setRoguesNoBranchDownload: (roguesNoBranchDownload: boolean) => {
+    set({ roguesNoBranchDownload });
   },
 }));
 

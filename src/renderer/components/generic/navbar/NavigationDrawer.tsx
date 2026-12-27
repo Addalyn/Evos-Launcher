@@ -156,17 +156,19 @@ export default function NavigationDrawer({
         </Typography>
       </Box>
 
-      {activeGame === 'atlas-reactor' && branchesData && isAuthenticated && (
-        <Box sx={{ px: 1.5, pt: 1 }}>
-          <BranchSelector
-            branchesData={branchesData}
-            branch={branch}
-            locked={locked}
-            isDev={isDev}
-            onBranchChange={onBranchChange}
-          />
-        </Box>
-      )}
+      {branchesData &&
+        Object.keys(branchesData).length > 0 &&
+        isAuthenticated && (
+          <Box sx={{ px: 1.5, pt: 1 }}>
+            <BranchSelector
+              branchesData={branchesData}
+              branch={branch}
+              locked={locked}
+              isDev={isDev}
+              onBranchChange={onBranchChange}
+            />
+          </Box>
+        )}
 
       {pages.map((page) => {
         if (!isAuthenticated && page.special && page.href === '/login') {

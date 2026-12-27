@@ -44,6 +44,8 @@ export const defaultConfig: Config = {
   roguesLaunchArgs: '',
   roguesRunAs: process.platform === 'linux' ? 'wine' : '',
   roguesLogsPath: '',
+  roguesBranch: 'Stable',
+  roguesSelectedArguments: {},
 };
 
 export const configFilePath = path.join(app.getPath('userData'), 'config.json');

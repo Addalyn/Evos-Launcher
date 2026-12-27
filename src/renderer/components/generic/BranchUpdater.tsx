@@ -4,12 +4,12 @@ import BaseDialog from './BaseDialog';
 import { withElectron } from 'renderer/utils/electronUtils';
 import { useTranslation } from 'react-i18next';
 import EvosStore from 'renderer/lib/EvosStore';
-import { Branches, getBranches } from 'renderer/lib/Evos';
+import { Branches, getBranches, getRoguesBranches } from 'renderer/lib/Evos';
 import useNavbar from './navbar/useNavbar';
 
 function BranchUpdater() {
   const {
-    setBranch,
+    activeGame,
     setNeedPatching,
     needPatching,
     setLocked,
@@ -17,8 +17,35 @@ function BranchUpdater() {
     branch,
     nobranchDownload,
     setNoBranchDownload,
+    roguesExePath,
+    roguesBranch,
+    roguesNeedPatching,
+    setRoguesNeedPatching,
+    roguesLocked,
+    setRoguesLocked,
+    roguesNoBranchDownload,
+    setRoguesNoBranchDownload,
     activeUser,
   } = EvosStore();
+
+  const isRogues = activeGame === 'atlas-rogues';
+  const activeBranch = isRogues ? roguesBranch : branch;
+  const activeNeedPatching = isRogues ? roguesNeedPatching : needPatching;
+  const activeLocked = isRogues ? roguesLocked : locked;
+  const activeNoBranchDownload = isRogues
+    ? roguesNoBranchDownload
+    : nobranchDownload;
+  const setActiveNeedPatching = isRogues
+    ? setRoguesNeedPatching
+    : setNeedPatching;
+  const setActiveLocked = isRogues ? setRoguesLocked : setLocked;
+  const setActiveNoBranchDownload = isRogues
+    ? setRoguesNoBranchDownload
+    : setNoBranchDownload;
+  const ipcChannel = isRogues ? 'rogues-branch-message' : 'message';
+  const gameKey = isRogues
+    ? `atlas-rogues:${activeUser?.user || ''}`
+    : (activeUser?.user as string);
 
   const { activeGames } = useNavbar();
   const [message, setMessage] = useState('');
@@ -27,95 +54,156 @@ function BranchUpdater() {
   const { t } = useTranslation();
 
   useEffect(() => {
+    let cancelled = false;
+    setBranchesData(undefined);
+
     const getBranchesInfo = async () => {
-      const response = await getBranches();
-      const { data } = response;
-      setBranchesData(data);
+      try {
+        const response = isRogues
+          ? await getRoguesBranches()
+          : await getBranches();
+        if (!cancelled) {
+          setBranchesData(response.data);
+        }
+      } catch {
+        if (!cancelled) {
+          setBranchesData(undefined);
+        }
+      }
     };
     getBranchesInfo();
-  }, [branch, setBranchesData]);
+
+    return () => {
+      cancelled = true;
+    };
+  }, [activeGame, isRogues, activeBranch]);
 
   useEffect(() => {
+    setMessage('');
+
     function handleMessage(...args: unknown[]) {
       const event = args[0] as string;
       setMessage(event);
     }
-    withElectron((electron) =>
-      electron.ipcRenderer.on('message', handleMessage),
+
+    const removeListener = withElectron(
+      (electron) => electron.ipcRenderer.on(ipcChannel, handleMessage),
+      null,
     );
+
     return () => {
-      // Optionally remove listener if needed
+      removeListener?.();
     };
-  }, []);
+  }, [ipcChannel]);
 
   useEffect(() => {
     // eslint-disable-next-line no-undef
     let intervalId: string | number | NodeJS.Timeout | undefined;
+    // eslint-disable-next-line no-undef
+    let timeoutId: string | number | NodeJS.Timeout | undefined;
 
-    if (branch !== '') {
+    const shouldCheck =
+      activeBranch !== '' && (!isRogues || roguesExePath.trim() !== '');
+
+    if (shouldCheck) {
       const getBranchesInfo = async () => {
-        const response = await getBranches();
-        const { data }: { data: Branches } = response;
-        if (data && !locked) {
-          // time out 3seconds
-          setTimeout(() => {
-            window.electron.ipcRenderer.checkBranch(data[branch]);
-          }, 5000);
+        try {
+          const response = isRogues
+            ? await getRoguesBranches()
+            : await getBranches();
+          const { data }: { data: Branches } = response;
+          if (data && !activeLocked) {
+            if (isRogues && !data[activeBranch]) {
+              return;
+            }
+            timeoutId = setTimeout(() => {
+              withElectron((electron) =>
+                electron.ipcRenderer.checkBranch(
+                  data[activeBranch],
+                  activeGame,
+                ),
+              );
+            }, 5000);
+          }
+        } catch {
+          // Silently ignore if builds.json is unavailable
         }
       };
 
       getBranchesInfo();
 
-      // check it every 5minutes when not in game
-      if (!activeGames[activeUser?.user as string]) {
+      // check it every 5 minutes when not in game
+      if (!activeGames[gameKey]) {
         intervalId = setInterval(getBranchesInfo, 5 * 60 * 1000);
       } else {
         clearInterval(intervalId);
       }
     }
-    return () => clearInterval(intervalId);
-  }, [activeGames, activeUser?.user, branch, locked, needPatching, t]);
+    return () => {
+      clearInterval(intervalId);
+      clearTimeout(timeoutId);
+    };
+  }, [
+    activeGame,
+    isRogues,
+    roguesExePath,
+    activeGames,
+    gameKey,
+    activeBranch,
+    activeLocked,
+    activeNeedPatching,
+    t,
+  ]);
 
   useEffect(() => {
     if (message === 'completed') {
       setMessage('');
       setBranchReady(true);
-      setNeedPatching(false);
-      setLocked(false);
+      setActiveNeedPatching(false);
+      setActiveLocked(false);
     }
     if (message.includes('branchOutdated')) {
-      if (branchesData && !locked && !needPatching && !nobranchDownload) {
-        setNeedPatching(true);
-        setLocked(true);
+      if (
+        branchesData &&
+        branchesData[activeBranch] &&
+        !activeLocked &&
+        !activeNeedPatching &&
+        !activeNoBranchDownload
+      ) {
+        setActiveNeedPatching(true);
+        setActiveLocked(true);
         setTimeout(() => {
           withElectron((electron) =>
-            electron.ipcRenderer.updateBranch(branchesData[branch]),
+            electron.ipcRenderer.updateBranch(
+              branchesData[activeBranch],
+              activeGame,
+            ),
           );
         }, 5000);
       }
     }
     if (message.includes('branchInvalid')) {
-      setNeedPatching(true);
+      setActiveNeedPatching(true);
     }
     if (message.includes('Downloading:')) {
-      setNeedPatching(true);
+      setActiveNeedPatching(true);
     }
     if (message.includes('Error')) {
-      setLocked(false);
-      setNeedPatching(false);
-      setNoBranchDownload(true);
+      setActiveLocked(false);
+      setActiveNeedPatching(false);
+      setActiveNoBranchDownload(true);
     }
   }, [
     message,
-    setNeedPatching,
-    setBranch,
-    setLocked,
-    setNoBranchDownload,
+    activeGame,
+    setActiveNeedPatching,
+    setActiveLocked,
+    setActiveNoBranchDownload,
     branchesData,
-    branch,
-    locked,
-    needPatching,
-    nobranchDownload,
+    activeBranch,
+    activeLocked,
+    activeNeedPatching,
+    activeNoBranchDownload,
   ]);
 
   return (
@@ -123,7 +211,7 @@ function BranchUpdater() {
       {branchReady && (
         <BaseDialog
           title={t('settings.branchTitle')}
-          content={t('settings.branchContent', { branch })}
+          content={t('settings.branchContent', { branch: activeBranch })}
           dismissText={t('replay.close')}
           onDismiss={() => setBranchReady(!branchReady)}
         />
@@ -135,7 +223,7 @@ function BranchUpdater() {
             sx={{ display: 'flex', alignItems: 'center', height: '65px' }}
           >
             <div style={{ display: 'flex', alignItems: 'center' }}>
-              {t(`settings.${message}`, { branch })}
+              {t(`settings.${message}`, { branch: activeBranch })}
             </div>
           </Alert>
         </Paper>
@@ -157,7 +245,7 @@ function BranchUpdater() {
             >
               <div style={{ display: 'flex', alignItems: 'center' }}>
                 {message === 'branchInvalid'
-                  ? t(`settings.${message}`, { branch })
+                  ? t(`settings.${message}`, { branch: activeBranch })
                   : message}
               </div>
             </Alert>

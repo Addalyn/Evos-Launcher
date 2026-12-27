@@ -13,11 +13,19 @@ import {
   Button,
   Chip,
   CircularProgress,
+  IconButton,
   Paper,
   Stack,
+  Tooltip,
   Typography,
 } from '@mui/material';
+import CheckIcon from '@mui/icons-material/Check';
+import ContentCopyIcon from '@mui/icons-material/ContentCopy';
+import GroupsIcon from '@mui/icons-material/Groups';
 import HubIcon from '@mui/icons-material/Hub';
+import LockIcon from '@mui/icons-material/Lock';
+import LoginIcon from '@mui/icons-material/Login';
+import RefreshIcon from '@mui/icons-material/Refresh';
 import SettingsIcon from '@mui/icons-material/Settings';
 import SportsEsportsIcon from '@mui/icons-material/SportsEsports';
 import StopCircleIcon from '@mui/icons-material/StopCircle';
@@ -25,11 +33,27 @@ import TextSnippetIcon from '@mui/icons-material/TextSnippet';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import EvosStore from 'renderer/lib/EvosStore';
+import {
+  extractRoguesSessionId,
+  getRoguesCoopSessions,
+  RoguesCoopSession,
+} from 'renderer/lib/Evos';
 import { isElectronApp, withElectron } from 'renderer/utils/electronUtils';
 import {
   isValidRoguesExePath,
   parseCustomLaunchArgs,
 } from '../generic/navbar/useNavbar';
+
+function formatRelativeAge(utcString: string): string {
+  const timestamp = Date.parse(utcString);
+  if (Number.isNaN(timestamp)) return '';
+  const diffSec = Math.max(0, Math.floor((Date.now() - timestamp) / 1000));
+  if (diffSec < 60) return `${diffSec}s ago`;
+  const diffMin = Math.floor(diffSec / 60);
+  if (diffMin < 60) return `${diffMin}m ago`;
+  const diffHours = Math.floor(diffMin / 60);
+  return `${diffHours}h ago`;
+}
 
 interface CertStatus {
   supported: boolean;
@@ -71,6 +95,12 @@ export default function RoguesHomePage(): React.ReactElement | null {
   const [certBusy, setCertBusy] = useState<boolean>(false);
   const [relayStatus, setRelayStatus] = useState<RelayStatus | null>(null);
   const [relayBusy, setRelayBusy] = useState<boolean>(false);
+  const [coopSessions, setCoopSessions] = useState<RoguesCoopSession[]>([]);
+  const [coopUpdatedUtc, setCoopUpdatedUtc] = useState<string | null>(null);
+  const [coopLoading, setCoopLoading] = useState<boolean>(true);
+  const [coopRefreshing, setCoopRefreshing] = useState<boolean>(false);
+  const [coopError, setCoopError] = useState<boolean>(false);
+  const [copiedSessionId, setCopiedSessionId] = useState<string | null>(null);
 
   const isAuthenticated =
     activeUser !== null &&
@@ -106,11 +136,42 @@ export default function RoguesHomePage(): React.ReactElement | null {
     }
   }, [isElectron]);
 
+  const fetchCoopSessions = useCallback(async (isInitial = false) => {
+    if (isInitial) {
+      setCoopLoading(true);
+    } else {
+      setCoopRefreshing(true);
+    }
+    try {
+      const response = await getRoguesCoopSessions();
+      const sessions = Array.isArray(response.data?.sessions)
+        ? response.data.sessions
+        : [];
+      setCoopSessions(sessions);
+      setCoopUpdatedUtc(response.data?.updatedUtc || null);
+      setCoopError(false);
+    } catch {
+      setCoopError(true);
+    } finally {
+      setCoopLoading(false);
+      setCoopRefreshing(false);
+    }
+  }, []);
+
   useEffect(() => {
     if (!isAuthenticated) {
       navigate('/login', { replace: true });
     }
   }, [isAuthenticated, navigate]);
+
+  useEffect(() => {
+    if (!isAuthenticated) return undefined;
+    fetchCoopSessions(true);
+    const intervalId = setInterval(() => {
+      fetchCoopSessions(false);
+    }, 15000);
+    return () => clearInterval(intervalId);
+  }, [isAuthenticated, fetchCoopSessions]);
 
   useEffect(() => {
     if (isAuthenticated && isElectron) {
@@ -251,15 +312,64 @@ export default function RoguesHomePage(): React.ReactElement | null {
     });
   };
 
+  const handleJoinCoopSession = (session: RoguesCoopSession) => {
+    if (!isAuthenticated) {
+      navigate('/login');
+      return;
+    }
+
+    if (!isExeValid) {
+      navigate('/settings');
+      return;
+    }
+
+    if (isRunning) {
+      return;
+    }
+
+    const sessionId = extractRoguesSessionId(session);
+    if (!sessionId) {
+      return;
+    }
+
+    setIsRunning(true);
+    const customArgs = parseCustomLaunchArgs(roguesLaunchArgs);
+    withElectron((electron) => {
+      electron.ipcRenderer.sendMessage('launch-game', {
+        launchOptions: {
+          gameId: 'atlas-rogues',
+          exePath: roguesExePath,
+          ip: roguesServerIp,
+          name: userName,
+          runAs: roguesRunAs,
+          roguesUsername,
+          roguesPassword,
+          customArgs,
+          coopSessionId: sessionId,
+        },
+      });
+    });
+  };
+
+  const handleCopyJoinLink = async (session: RoguesCoopSession) => {
+    const linkToCopy =
+      session.shareLink || session.joinUrl || session.protocolUri;
+    if (!linkToCopy) return;
+    try {
+      await navigator.clipboard.writeText(linkToCopy);
+      setCopiedSessionId(session.sessionId);
+      setTimeout(() => {
+        setCopiedSessionId((prev) =>
+          prev === session.sessionId ? null : prev,
+        );
+      }, 2000);
+    } catch {
+      // Ignore clipboard permission errors
+    }
+  };
+
   if (!isAuthenticated) {
     return null;
-  }
-
-  let relayButtonIcon: React.ReactElement = <HubIcon />;
-  if (relayBusy) {
-    relayButtonIcon = <CircularProgress size={18} color="inherit" />;
-  } else if (relayStatus?.running) {
-    relayButtonIcon = <StopCircleIcon />;
   }
 
   return (
@@ -479,6 +589,318 @@ export default function RoguesHomePage(): React.ReactElement | null {
         </Alert>
       )}
 
+      {/* Active Co-op Sessions Card */}
+      <Paper
+        elevation={0}
+        sx={{
+          p: { xs: 2.5, md: 3 },
+          mb: 3,
+          borderRadius: '16px',
+          background: 'rgba(255, 255, 255, 0.04)',
+          border: '1px solid rgba(255, 152, 0, 0.2)',
+        }}
+      >
+        <Stack
+          direction="row"
+          justifyContent="space-between"
+          alignItems="center"
+          spacing={2}
+          mb={2}
+        >
+          <Stack direction="row" spacing={1.25} alignItems="center">
+            <GroupsIcon sx={{ color: '#ffb74d' }} />
+            <Typography variant="h6" sx={{ fontWeight: 700 }}>
+              {t('rogues.coop.title', 'Co-op Sessions')}
+            </Typography>
+            <Chip
+              size="small"
+              color={coopSessions.length > 0 ? 'warning' : 'default'}
+              label={t('rogues.coop.activeCount', '{{count}} active', {
+                count: coopSessions.length,
+              })}
+              sx={{ fontWeight: 700 }}
+            />
+          </Stack>
+
+          <Stack direction="row" spacing={1} alignItems="center">
+            {coopUpdatedUtc && !Number.isNaN(Date.parse(coopUpdatedUtc)) && (
+              <Typography
+                variant="caption"
+                color="text.secondary"
+                sx={{ display: { xs: 'none', sm: 'block' } }}
+              >
+                {t('rogues.coop.updatedAt', 'Updated {{time}}', {
+                  time: new Date(coopUpdatedUtc).toLocaleTimeString(),
+                })}
+              </Typography>
+            )}
+            <Tooltip title={t('rogues.coop.refresh', 'Refresh sessions')}>
+              <span>
+                <IconButton
+                  size="small"
+                  onClick={() => fetchCoopSessions(false)}
+                  disabled={coopLoading || coopRefreshing}
+                  sx={{
+                    color: '#ffcc80',
+                    border: '1px solid rgba(255, 183, 77, 0.25)',
+                    '&:hover': {
+                      background: 'rgba(255, 152, 0, 0.12)',
+                    },
+                  }}
+                >
+                  {coopRefreshing ? (
+                    <CircularProgress size={18} color="inherit" />
+                  ) : (
+                    <RefreshIcon fontSize="small" />
+                  )}
+                </IconButton>
+              </span>
+            </Tooltip>
+          </Stack>
+        </Stack>
+
+        {coopLoading && (
+          <Stack
+            direction="row"
+            spacing={1.5}
+            alignItems="center"
+            justifyContent="center"
+            sx={{ py: 3 }}
+          >
+            <CircularProgress size={20} color="warning" />
+            <Typography variant="body2" color="text.secondary">
+              {t('rogues.coop.loading', 'Loading co-op sessions...')}
+            </Typography>
+          </Stack>
+        )}
+
+        {!coopLoading && coopError && (
+          <Alert
+            severity="warning"
+            action={
+              <Button
+                color="inherit"
+                size="small"
+                onClick={() => fetchCoopSessions(false)}
+              >
+                {t('rogues.coop.retry', 'Retry')}
+              </Button>
+            }
+            sx={{ borderRadius: '10px' }}
+          >
+            {t(
+              'rogues.coop.loadError',
+              'Could not load co-op sessions right now.',
+            )}
+          </Alert>
+        )}
+
+        {!coopLoading && !coopError && coopSessions.length === 0 && (
+          <Box
+            sx={{
+              py: 3,
+              px: 2,
+              textAlign: 'center',
+              borderRadius: '12px',
+              background: 'rgba(255, 255, 255, 0.02)',
+              border: '1px dashed rgba(255, 255, 255, 0.12)',
+            }}
+          >
+            <Typography variant="body2" color="text.secondary">
+              {t(
+                'rogues.coop.empty',
+                'No active co-op sessions right now. Host a game or click refresh to check again.',
+              )}
+            </Typography>
+          </Box>
+        )}
+
+        {!coopLoading && !coopError && coopSessions.length > 0 && (
+          <Stack spacing={1.5}>
+            {coopSessions.map((session) => {
+              const isFull = session.players >= session.maxPlayers;
+              const isOpen =
+                session.status.toLowerCase() === 'open' &&
+                !session.locked &&
+                !isFull;
+              const joinDisabled =
+                !isElectron || !isExeValid || isRunning || !isOpen;
+              const isCopied = copiedSessionId === session.sessionId;
+              const ageLabel = formatRelativeAge(session.createdUtc);
+
+              let joinTooltip = '';
+              if (!isExeValid) {
+                joinTooltip = t(
+                  'rogues.errorExe',
+                  'Select your Atlas Rogues executable in Settings first',
+                );
+              } else if (isRunning) {
+                joinTooltip = t(
+                  'rogues.coop.alreadyRunning',
+                  'Close Atlas Rogues before joining another session',
+                );
+              } else if (session.locked) {
+                joinTooltip = t(
+                  'rogues.coop.sessionLocked',
+                  'This session is locked',
+                );
+              } else if (isFull) {
+                joinTooltip = t(
+                  'rogues.coop.sessionFull',
+                  'This session is full',
+                );
+              }
+
+              let statusLabel = session.status;
+              let statusColor: 'success' | 'warning' | 'default' = 'default';
+              if (session.locked) {
+                statusLabel = t('rogues.coop.locked', 'Locked');
+                statusColor = 'warning';
+              } else if (isFull) {
+                statusLabel = t('rogues.coop.full', 'Full');
+                statusColor = 'default';
+              } else if (session.status.toLowerCase() === 'open') {
+                statusLabel = t('rogues.coop.open', 'Open');
+                statusColor = 'success';
+              }
+
+              return (
+                <Paper
+                  key={session.sessionId}
+                  elevation={0}
+                  sx={{
+                    p: 2,
+                    borderRadius: '12px',
+                    background: 'rgba(255, 255, 255, 0.03)',
+                    border: '1px solid rgba(255, 255, 255, 0.08)',
+                    transition: 'border-color 0.2s ease, background 0.2s ease',
+                    '&:hover': {
+                      borderColor: 'rgba(255, 152, 0, 0.35)',
+                      background: 'rgba(255, 152, 0, 0.04)',
+                    },
+                  }}
+                >
+                  <Stack
+                    direction={{ xs: 'column', sm: 'row' }}
+                    justifyContent="space-between"
+                    alignItems={{ xs: 'flex-start', sm: 'center' }}
+                    spacing={1.5}
+                  >
+                    <Box>
+                      <Stack
+                        direction="row"
+                        spacing={1}
+                        alignItems="center"
+                        flexWrap="wrap"
+                        useFlexGap
+                        mb={0.5}
+                      >
+                        <Typography
+                          variant="subtitle1"
+                          sx={{ fontWeight: 700 }}
+                        >
+                          {session.host}
+                        </Typography>
+                        <Chip
+                          size="small"
+                          color={statusColor}
+                          icon={
+                            session.locked ? (
+                              <LockIcon sx={{ fontSize: '14px !important' }} />
+                            ) : undefined
+                          }
+                          label={statusLabel}
+                          sx={{ fontWeight: 700, height: 22 }}
+                        />
+                        {session.relayed && (
+                          <Chip
+                            size="small"
+                            color="info"
+                            variant="outlined"
+                            label={t('rogues.coop.relayed', 'Relayed')}
+                            sx={{ fontWeight: 600, height: 22 }}
+                          />
+                        )}
+                      </Stack>
+                      <Stack direction="row" spacing={1.5} alignItems="center">
+                        <Typography variant="body2" color="text.secondary">
+                          {t(
+                            'rogues.coop.players',
+                            '{{players}} / {{maxPlayers}} players',
+                            {
+                              players: session.players,
+                              maxPlayers: session.maxPlayers,
+                            },
+                          )}
+                        </Typography>
+                        {ageLabel && (
+                          <Typography variant="caption" color="text.secondary">
+                            • {ageLabel}
+                          </Typography>
+                        )}
+                      </Stack>
+                    </Box>
+
+                    <Stack direction="row" spacing={1} alignItems="center">
+                      <Tooltip
+                        title={
+                          isCopied
+                            ? t('rogues.coop.copied', 'Copied!')
+                            : t('rogues.coop.copyLink', 'Copy join link')
+                        }
+                      >
+                        <IconButton
+                          size="small"
+                          onClick={() => handleCopyJoinLink(session)}
+                          sx={{
+                            color: isCopied ? '#66bb6a' : 'text.secondary',
+                            border: '1px solid rgba(255, 255, 255, 0.12)',
+                          }}
+                        >
+                          {isCopied ? (
+                            <CheckIcon fontSize="small" />
+                          ) : (
+                            <ContentCopyIcon fontSize="small" />
+                          )}
+                        </IconButton>
+                      </Tooltip>
+
+                      <Tooltip title={joinTooltip}>
+                        <span>
+                          <Button
+                            variant="contained"
+                            size="small"
+                            disabled={joinDisabled}
+                            startIcon={<LoginIcon />}
+                            onClick={() => handleJoinCoopSession(session)}
+                            sx={{
+                              px: 2.25,
+                              py: 0.75,
+                              borderRadius: '10px',
+                              fontWeight: 700,
+                              textTransform: 'none',
+                              background:
+                                'linear-gradient(135deg, #e65100 0%, #ff9800 100%)',
+                              boxShadow: '0 4px 14px rgba(255, 111, 0, 0.3)',
+                              '&:hover': {
+                                background:
+                                  'linear-gradient(135deg, #ef6c00 0%, #ffa726 100%)',
+                              },
+                            }}
+                          >
+                            {t('rogues.coop.joinButton', 'Join')}
+                          </Button>
+                        </span>
+                      </Tooltip>
+                    </Stack>
+                  </Stack>
+                </Paper>
+              );
+            })}
+          </Stack>
+        )}
+      </Paper>
+
       {/* Co-op Host Relay Server Card */}
       {isElectron && (
         <Paper
@@ -541,7 +963,6 @@ export default function RoguesHomePage(): React.ReactElement | null {
                 (relayStatus !== null && !relayStatus.available) ||
                 (!relayStatus?.running && !hasRelayCredentials)
               }
-              startIcon={relayButtonIcon}
               onClick={handleToggleRelay}
               sx={{
                 px: 3,

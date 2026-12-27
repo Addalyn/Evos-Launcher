@@ -73,7 +73,7 @@ export default function BranchSelector({
         id="branch-select"
         select
         label={t('settings.selectBranch')}
-        value={branch}
+        value={branchesData[branch] ? branch : ''}
         onChange={onBranchChange}
         variant="filled"
         size="small"

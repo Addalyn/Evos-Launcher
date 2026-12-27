@@ -13,15 +13,15 @@ import {
 } from '@mui/material';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import { useTranslation } from 'react-i18next';
-import { isValidExePath } from 'renderer/lib/Error';
 import { Branches } from 'renderer/lib/Evos';
 
 type Props = {
-  exePath: string;
+  isValidExe: boolean;
   locked: boolean;
   branch: string;
   isDev: boolean;
-  branchesData: Branches;
+  branchesData: Branches | undefined;
+  branchesError: boolean;
   selectedArguments: Record<string, string | null>;
   onChangeBranch: (e: any) => void;
   onRefresh: () => void;
@@ -29,11 +29,12 @@ type Props = {
 };
 
 export default function BranchSection({
-  exePath,
+  isValidExe,
   locked,
   branch,
   isDev,
   branchesData,
+  branchesError,
   selectedArguments,
   onChangeBranch,
   onRefresh,
@@ -43,10 +44,23 @@ export default function BranchSection({
 
   return (
     <SectionCard title={t('settings.branch', 'Branch')}>
-      {!branchesData && isValidExePath(exePath) && (
+      {!isValidExe && (
+        <Typography variant="body2" color="text.secondary">
+          {t('errors.errorExe')}
+        </Typography>
+      )}
+      {isValidExe && !branchesData && !branchesError && (
         <Skeleton variant="rectangular" width="100%" height={350} />
       )}
-      {branchesData && isValidExePath(exePath) && (
+      {isValidExe && !branchesData && branchesError && (
+        <Typography variant="body2" color="text.secondary">
+          {t(
+            'settings.branchUnavailable',
+            'No branches are available from the server yet.',
+          )}
+        </Typography>
+      )}
+      {branchesData && isValidExe && (
         <>
           <Typography variant="caption">
             {t('settings.selectBranchHelper')}
@@ -57,7 +71,7 @@ export default function BranchSection({
                 id="branch-select"
                 select
                 label={t('settings.selectBranch')}
-                value={branch}
+                value={branchesData[branch] ? branch : ''}
                 onChange={onChangeBranch}
                 variant="outlined"
                 disabled={locked}
