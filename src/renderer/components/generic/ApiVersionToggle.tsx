@@ -19,11 +19,12 @@ import {
 import { useTranslation } from 'react-i18next';
 import { Api as ApiIcon } from '@mui/icons-material';
 import EvosStore from 'renderer/lib/EvosStore';
+import type { StatsApiVersion } from 'renderer/lib/strapi';
 
 /**
  * Valid API version types
  */
-type ApiVersion = 'production' | 'v1';
+type ApiVersion = StatsApiVersion;
 
 /**
  * ApiVersionToggle component for selecting between different API versions.
@@ -93,7 +94,7 @@ export default function ApiVersionToggle(): React.ReactElement {
             {/* Production API Option (Current) */}
             <MenuItem value="production">
               <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-                <Typography>2025-2026</Typography>
+                <Typography>2027</Typography>
                 <Typography
                   variant="caption"
                   color="primary"
@@ -104,7 +105,17 @@ export default function ApiVersionToggle(): React.ReactElement {
               </Box>
             </MenuItem>
 
-            {/* Legacy API Option */}
+            {/* v2 Archived API Option */}
+            <MenuItem value="v2">
+              <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+                <Typography>2025-2026</Typography>
+                <Typography variant="caption" color="text.secondary">
+                  (Legacy)
+                </Typography>
+              </Box>
+            </MenuItem>
+
+            {/* v1 Legacy API Option */}
             <MenuItem value="v1">
               <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
                 <Typography>2023-2024</Typography>

@@ -288,7 +288,8 @@
       "logsFolderPlaceholder": "Wird automatisch aus dem Spielordner erkannt",
       "selectLogsFolder": "Logs-/Spielstände-Ordner auswählen",
       "resetAuto": "Auf Auto zurücksetzen"
-    }
+    },
+    "branchUnavailable": "Derzeit sind noch keine Branches auf dem Server verfügbar."
   },
   "titles": {
     "5": "O.G.",
@@ -881,6 +882,58 @@
       "stopButton": "Relay-Server stoppen",
       "missingCreds": "Gib deinen Atlas-Rogues-Benutzernamen und dein Passwort in den Einstellungen ein, um den Koop-Relay-Server zu starten.",
       "missingBinary": "AtlasRoguesServer.exe wurde nicht in assets/rogues-server gefunden."
+    },
+    "coop": {
+      "title": "Koop-Sitzungen",
+      "activeCount": "{{count}} aktiv",
+      "refresh": "Sitzungen aktualisieren",
+      "loading": "Koop-Sitzungen werden geladen...",
+      "empty": "Derzeit keine aktiven Koop-Sitzungen. Hoste ein Spiel oder aktualisiere die Liste.",
+      "loadError": "Koop-Sitzungen konnten derzeit nicht geladen werden.",
+      "retry": "Erneut versuchen",
+      "joinButton": "Beitreten",
+      "players": "{{players}} / {{maxPlayers}} Spieler",
+      "relayed": "Relay",
+      "locked": "Gesperrt",
+      "open": "Offen",
+      "full": "Voll",
+      "copyLink": "Beitrittslink kopieren",
+      "copied": "Kopiert!",
+      "alreadyRunning": "Schließe Atlas Rogues, bevor du einer anderen Sitzung beitrittst",
+      "sessionLocked": "Diese Sitzung ist gesperrt",
+      "sessionFull": "Diese Sitzung ist voll",
+      "updatedAt": "Aktualisiert {{time}}"
+    },
+    "lfg": {
+      "title": "Gruppensuche (LFG)",
+      "activeCount": "{{count}} offen",
+      "createButton": "LFG erstellen",
+      "refresh": "LFG-Liste aktualisieren",
+      "loading": "LFG-Einträge werden geladen...",
+      "empty": "Noch keine LFG-Gruppen vorhanden. Klicke auf LFG erstellen, um ein Team zu bilden!",
+      "loadError": "LFG-Einträge konnten derzeit nicht geladen werden.",
+      "retry": "Erneut versuchen",
+      "joinGroup": "Gruppe beitreten",
+      "leaveGroup": "Gruppe verlassen",
+      "launchSession": "Starten & Beitreten",
+      "bumpButton": "Verlängern (+12h)",
+      "deleteButton": "Schließen",
+      "attachSession": "Sitzung verknüpfen",
+      "hostBadge": "Host",
+      "open": "Offen",
+      "full": "Voll",
+      "membersCount": "{{current}} / {{max}} Spieler",
+      "expiresIn": "Läuft ab in {{time}}",
+      "dialogTitle": "Atlas Rogues LFG erstellen",
+      "titleLabel": "Gruppentitel / Ziel",
+      "titlePlaceholder": "z. B. Koop-Kampagne - Suche Support",
+      "sessionLabel": "Aktive Koop-Sitzung verknüpfen (Optional)",
+      "sessionNone": "Keine (zuerst Gruppe bilden)",
+      "cancel": "Abbrechen",
+      "submit": "LFG veröffentlichen",
+      "posting": "Wird veröffentlicht...",
+      "alreadyHosting": "Du hast bereits einen aktiven LFG-Eintrag — schließe ihn, bevor du einen neuen erstellst.",
+      "sessionLinked": "Sitzung verknüpft"
     }
   }
 }

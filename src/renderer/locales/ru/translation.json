@@ -437,7 +437,8 @@
       "logsFolderPlaceholder": "Определяется автоматически по папке игры",
       "selectLogsFolder": "Выбрать папку логов/сохранений",
       "resetAuto": "Сбросить на Авто"
-    }
+    },
+    "branchUnavailable": "На сервере пока нет доступных веток."
   },
   "maps": {
     "map": "Карта",
@@ -880,6 +881,58 @@
       "stopButton": "Остановить Relay-сервер",
       "missingCreds": "Укажите имя пользователя и пароль Atlas Rogues в Настройках, чтобы запустить Co-op Relay-сервер.",
       "missingBinary": "Файл AtlasRoguesServer.exe не найден в assets/rogues-server."
+    },
+    "coop": {
+      "title": "Кооп-сессии",
+      "activeCount": "{{count}} активных",
+      "refresh": "Обновить сессии",
+      "loading": "Загрузка кооп-сессий...",
+      "empty": "Сейчас нет активных кооп-сессий. Создайте игру или нажмите «Обновить», чтобы проверить снова.",
+      "loadError": "Не удалось загрузить кооп-сессии.",
+      "retry": "Повторить",
+      "joinButton": "Присоединиться",
+      "players": "{{players}} / {{maxPlayers}} игроков",
+      "relayed": "Релей",
+      "locked": "Закрыта",
+      "open": "Открыта",
+      "full": "Заполнена",
+      "copyLink": "Копировать ссылку",
+      "copied": "Скопировано!",
+      "alreadyRunning": "Закройте Atlas Rogues перед подключением к другой сессии",
+      "sessionLocked": "Эта сессия закрыта",
+      "sessionFull": "Эта сессия заполнена",
+      "updatedAt": "Обновлено {{time}}"
+    },
+    "lfg": {
+      "title": "Поиск группы (LFG)",
+      "activeCount": "{{count}} открытых",
+      "createButton": "Создать LFG",
+      "refresh": "Обновить список LFG",
+      "loading": "Загрузка объявлений LFG...",
+      "empty": "Объявлений LFG пока нет. Нажмите «Создать LFG», чтобы собрать команду!",
+      "loadError": "Не удалось загрузить объявления LFG.",
+      "retry": "Повторить",
+      "joinGroup": "Вступить",
+      "leaveGroup": "Покинуть",
+      "launchSession": "Запустить и войти",
+      "bumpButton": "Продлить (+12ч)",
+      "deleteButton": "Закрыть",
+      "attachSession": "Привязать сессию",
+      "hostBadge": "Хост",
+      "open": "Открыто",
+      "full": "Заполнено",
+      "membersCount": "{{current}} / {{max}} игроков",
+      "expiresIn": "Истекает через {{time}}",
+      "dialogTitle": "Создать LFG для Atlas Rogues",
+      "titleLabel": "Название / цель группы",
+      "titlePlaceholder": "напр. Кооп-кампания — нужен саппорт",
+      "sessionLabel": "Привязать активную кооп-сессию (необязательно)",
+      "sessionNone": "Нет (сначала собрать группу)",
+      "cancel": "Отмена",
+      "submit": "Опубликовать LFG",
+      "posting": "Публикация...",
+      "alreadyHosting": "У вас уже есть активное объявление LFG — закройте его, прежде чем создать новое.",
+      "sessionLinked": "Сессия привязана"
     }
   }
 }

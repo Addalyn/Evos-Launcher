@@ -140,7 +140,7 @@ interface CharacterStatsChartProps {
   data: CharacterStats[];
   player: string;
   map: string;
-  apiVersion: 'v1' | 'production';
+  apiVersion: 'v1' | 'v2' | 'production';
 }
 
 const names = [

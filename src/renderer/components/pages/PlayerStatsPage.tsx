@@ -26,7 +26,6 @@ import {
   Grid,
   Skeleton,
 } from '@mui/material';
-import useWindowDimensions from 'renderer/lib/useWindowDimensions';
 import EvosStore from 'renderer/lib/EvosStore';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { PlayerData, getPlayerData, logout } from 'renderer/lib/Evos';
@@ -126,9 +125,6 @@ export default function PlayerStatsPage() {
   /** Player data retrieved from the API */
   const [playerData, setPlayerData] = useState<PlayerData>();
 
-  /** Current window dimensions for responsive design */
-  const { width } = useWindowDimensions();
-
   /** Application store containing user authentication data */
   const {
     activeUser,
@@ -172,12 +168,6 @@ export default function PlayerStatsPage() {
       setPlayerSearch(searchParams.get('player') as string);
     }
   }, [searchParams, activeUser]);
-
-  /** Calculated drawer width for responsive tab display */
-  const drawerWidth =
-    width !== null && width < 916
-      ? window.innerWidth - 100
-      : window.innerWidth - 300;
 
   /**
    * Handles tab change events
@@ -451,7 +441,7 @@ export default function PlayerStatsPage() {
           aria-label="Map Tabs"
           variant="scrollable"
           scrollButtons="auto"
-          sx={{ width: drawerWidth }}
+          sx={{ maxWidth: '100%' }}
         >
           {mapTabs.map((label, index) => (
             <Tab label={t(`maps.${label}`)} key={index} {...a11yProps(index)} />

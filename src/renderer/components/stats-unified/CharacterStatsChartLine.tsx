@@ -14,7 +14,11 @@ import ChartDataLabels from 'chartjs-plugin-datalabels';
 import { Line } from 'react-chartjs-2';
 import { useTranslation } from 'react-i18next';
 import { Skeleton } from '@mui/material';
-import { strapiClient } from 'renderer/lib/strapi';
+import {
+  getStatsBaseUrl,
+  getStrapiClient,
+  StatsApiVersion,
+} from 'renderer/lib/strapi';
 
 ChartJS.register(
   CategoryScale,
@@ -30,7 +34,7 @@ interface CharacterStatsChartLineProps {
   character: string;
   player: string;
   map: string;
-  apiVersion: 'v1' | 'production';
+  apiVersion: StatsApiVersion;
 }
 
 interface Stats {
@@ -104,13 +108,10 @@ const fetchInfo = async (
   map: string,
   player: string,
   character: string,
-  apiVersion: 'v1' | 'production',
+  apiVersion: StatsApiVersion,
 ) => {
   try {
-    const baseUrl =
-      apiVersion === 'v1'
-        ? 'https://stats-v1.evos.live/api/'
-        : 'https://stats-production.evos.live/api/';
+    const baseUrl = `${getStatsBaseUrl(apiVersion)}api/`;
 
     // Build URL with Strapi v4 query format
     const params = new URLSearchParams();
@@ -158,29 +159,11 @@ const getAverage = async (
   map: string,
   player: string,
   character: string,
-  apiVersion: 'v1' | 'production',
+  apiVersion: StatsApiVersion,
 ) => {
   try {
-    // Use the appropriate strapi client for the API version
-    if (apiVersion === 'v1') {
-      const { strapiClientv1 } = await import('renderer/lib/strapi');
-      const strapi = strapiClientv1
-        .from<Data>(
-          `stats/average?character=${encodeURIComponent(character)}&user=${encodeURIComponent(player)}${map !== 'All Maps' ? `&map=${encodeURIComponent(map)}` : ''}`,
-        )
-        .select();
-
-      const { data, error } = await strapi.get();
-
-      if (error) {
-        return null;
-      }
-
-      return data || null;
-    }
-
-    // For production API, use the direct Strapi client
-    const strapi = strapiClient
+    const client = getStrapiClient(apiVersion);
+    const strapi = client
       .from<Data>(
         `stats/average?character=${encodeURIComponent(character)}&user=${encodeURIComponent(player)}${map !== 'All Maps' ? `&map=${encodeURIComponent(map)}` : ''}`,
       )

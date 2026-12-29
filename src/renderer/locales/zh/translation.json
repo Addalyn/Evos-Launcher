@@ -288,7 +288,8 @@
       "logsFolderPlaceholder": "根据游戏可执行文件目录自动检测",
       "selectLogsFolder": "选择日志/存档文件夹",
       "resetAuto": "重置为自动"
-    }
+    },
+    "branchUnavailable": "服务器上暂无可用的分支。"
   },
   "titles": {
     "5": "O.G.",
@@ -883,6 +884,58 @@
       "stopButton": "停止中继服务器",
       "missingCreds": "请在设置中输入您的 Atlas Rogues 用户名和密码以启动合作中继服务器。",
       "missingBinary": "在 assets/rogues-server 中未找到 AtlasRoguesServer.exe。"
+    },
+    "coop": {
+      "title": "合作模式房间",
+      "activeCount": "{{count}} 个活跃",
+      "refresh": "刷新房间",
+      "loading": "正在加载合作模式房间...",
+      "empty": "当前没有活跃的合作模式房间。请创建游戏或点击刷新重新检查。",
+      "loadError": "目前无法加载合作模式房间。",
+      "retry": "重试",
+      "joinButton": "加入",
+      "players": "{{players}} / {{maxPlayers}} 名玩家",
+      "relayed": "中继",
+      "locked": "已锁定",
+      "open": "开放",
+      "full": "已满",
+      "copyLink": "复制加入链接",
+      "copied": "已复制！",
+      "alreadyRunning": "加入其他房间前请先关闭 Atlas Rogues",
+      "sessionLocked": "该房间已锁定",
+      "sessionFull": "该房间已满",
+      "updatedAt": "更新于 {{time}}"
+    },
+    "lfg": {
+      "title": "寻找队友 (LFG)",
+      "activeCount": "{{count}} 个招募中",
+      "createButton": "发布 LFG",
+      "refresh": "刷新 LFG 列表",
+      "loading": "正在加载 LFG 列表...",
+      "empty": "目前还没有 LFG 队伍。点击「发布 LFG」开始组建小队吧！",
+      "loadError": "目前无法加载 LFG 列表。",
+      "retry": "重试",
+      "joinGroup": "加入队伍",
+      "leaveGroup": "退出队伍",
+      "launchSession": "启动并加入",
+      "bumpButton": "续期 (+12小时)",
+      "deleteButton": "关闭",
+      "attachSession": "关联房间",
+      "hostBadge": "房主",
+      "open": "招募中",
+      "full": "已满",
+      "membersCount": "{{current}} / {{max}} 名玩家",
+      "expiresIn": "{{time}} 后过期",
+      "dialogTitle": "发布 Atlas Rogues 组队招募",
+      "titleLabel": "队伍标题 / 目标",
+      "titlePlaceholder": "例如：合作战役速通 - 缺辅助",
+      "sessionLabel": "关联活跃的合作房间（可选）",
+      "sessionNone": "暂不关联（先组队）",
+      "cancel": "取消",
+      "submit": "发布 LFG",
+      "posting": "发布中...",
+      "alreadyHosting": "你已有一个活跃的 LFG 招募 — 请先关闭它再创建新的。",
+      "sessionLinked": "已关联房间"
     }
   }
 }

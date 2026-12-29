@@ -437,7 +437,8 @@
       "logsFolderPlaceholder": "Automatisch gedetecteerd vanuit de spelmap",
       "selectLogsFolder": "Selecteer Logs/Saves-map",
       "resetAuto": "Herstellen naar Auto"
-    }
+    },
+    "branchUnavailable": "Er zijn nog geen branches beschikbaar op de server."
   },
   "maps": {
     "map": "Map",
@@ -879,6 +880,58 @@
       "stopButton": "Relayserver stoppen",
       "missingCreds": "Vul je Atlas Rogues-gebruikersnaam en -wachtwoord in bij Instellingen om de Co-op Relayserver te starten.",
       "missingBinary": "AtlasRoguesServer.exe is niet gevonden in assets/rogues-server."
+    },
+    "coop": {
+      "title": "Co-op Sessies",
+      "activeCount": "{{count}} actief",
+      "refresh": "Sessies vernieuwen",
+      "loading": "Co-op sessies laden...",
+      "empty": "Momenteel geen actieve co-op sessies. Host een spel of klik op vernieuwen om opnieuw te controleren.",
+      "loadError": "Kon de co-op sessies momenteel niet laden.",
+      "retry": "Opnieuw proberen",
+      "joinButton": "Deelnemen",
+      "players": "{{players}} / {{maxPlayers}} spelers",
+      "relayed": "Relay",
+      "locked": "Vergrendeld",
+      "open": "Open",
+      "full": "Vol",
+      "copyLink": "Kopieer uitnodigingslink",
+      "copied": "Gekopieerd!",
+      "alreadyRunning": "Sluit Atlas Rogues voordat je deelneemt aan een andere sessie",
+      "sessionLocked": "Deze sessie is vergrendeld",
+      "sessionFull": "Deze sessie is vol",
+      "updatedAt": "Bijgewerkt {{time}}"
+    },
+    "lfg": {
+      "title": "Groep Zoeken (LFG)",
+      "activeCount": "{{count}} open",
+      "createButton": "LFG Plaatsen",
+      "refresh": "LFG-bord vernieuwen",
+      "loading": "LFG-berichten laden...",
+      "empty": "Nog geen LFG-groepen geplaatst. Klik op LFG Plaatsen om een team te vormen!",
+      "loadError": "Kon de LFG-berichten momenteel niet laden.",
+      "retry": "Opnieuw proberen",
+      "joinGroup": "Groep Joinen",
+      "leaveGroup": "Groep Verlaten",
+      "launchSession": "Starten & Joinen",
+      "bumpButton": "Verlengen (+12u)",
+      "deleteButton": "Sluiten",
+      "attachSession": "Sessie Koppelen",
+      "hostBadge": "Host",
+      "open": "Open",
+      "full": "Vol",
+      "membersCount": "{{current}} / {{max}} spelers",
+      "expiresIn": "Verloopt over {{time}}",
+      "dialogTitle": "Atlas Rogues LFG Plaatsen",
+      "titleLabel": "Groepstitel / Doel",
+      "titlePlaceholder": "bijv. Co-op Campagne - Support gezocht",
+      "sessionLabel": "Actieve Co-op Sessie Koppelen (Optioneel)",
+      "sessionNone": "Geen (eerst groep vormen)",
+      "cancel": "Annuleren",
+      "submit": "LFG Plaatsen",
+      "posting": "Plaatsen...",
+      "alreadyHosting": "Je hebt al een actief LFG-bericht — sluit deze eerst voordat je een nieuwe maakt.",
+      "sessionLinked": "Sessie Gekoppeld"
     }
   },
   "GroupChatRoom": "Groepschat"

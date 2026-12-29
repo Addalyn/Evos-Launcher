@@ -10,7 +10,7 @@ import {
 import { useEffect, useState } from 'react';
 
 import { Bar } from 'react-chartjs-2';
-import { strapiClient, strapiClientv1 } from 'renderer/lib/strapi';
+import { getStrapiClient, StatsApiVersion } from 'renderer/lib/strapi';
 import { useTranslation } from 'react-i18next';
 import { Skeleton } from '@mui/material';
 
@@ -26,7 +26,7 @@ ChartJS.register(
 interface Props {
   map: string;
   player: string;
-  apiVersion?: 'v1' | 'production';
+  apiVersion?: StatsApiVersion;
 }
 
 const names = [
@@ -114,10 +114,10 @@ const fetchInfo = async (
   character: string,
   map: string,
   player: string,
-  apiVersion: 'v1' | 'production' = 'production',
+  apiVersion: StatsApiVersion = 'production',
 ) => {
   try {
-    const client = apiVersion === 'v1' ? strapiClientv1 : strapiClient;
+    const client = getStrapiClient(apiVersion);
     const strapi = client.from('stats/count').select(['id']);
 
     strapi.equalTo('character', character);

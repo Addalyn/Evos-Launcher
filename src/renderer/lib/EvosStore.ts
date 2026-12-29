@@ -206,8 +206,8 @@ export interface EvosStoreState {
   setNoBranchDownload: (nodownload: boolean) => void;
   stats: string;
   setStats: (stats: string) => void;
-  apiVersion: 'v1' | 'production';
-  setApiVersion: (apiVersion: 'v1' | 'production') => void;
+  apiVersion: 'v1' | 'v2' | 'production';
+  setApiVersion: (apiVersion: 'v1' | 'v2' | 'production') => void;
   followedPlayers: string[];
   setFollowedPlayers: (players: string[]) => Promise<void>;
   addFollowedPlayer: (player: string) => Promise<void>;
@@ -492,7 +492,7 @@ const EvosStore = create<EvosStoreState>((set, get) => ({
       get().getFromStorage('colorText') as string,
       get().getFromStorage('colorScrollBar') as string,
       get().getFromStorage('colorPaper') as string,
-      get().getFromStorage('apiVersion') as 'v1' | 'production',
+      get().getFromStorage('apiVersion') as 'v1' | 'v2' | 'production',
       get().getFromStorage('followedPlayers') as string[],
       get().getFromStorage('blockedPlayers') as string[],
       get().getFromStorage('disableAllNotifications') as string,
@@ -813,7 +813,7 @@ const EvosStore = create<EvosStoreState>((set, get) => ({
     await get().setToStorage('selectedArguments', selectedArguments);
   },
 
-  setApiVersion: async (apiVersion: 'v1' | 'production') => {
+  setApiVersion: async (apiVersion: 'v1' | 'v2' | 'production') => {
     set({ apiVersion });
     await get().setToStorage('apiVersion', apiVersion);
   },
