@@ -67,7 +67,7 @@ function StandardLayout({ children }: { children: React.ReactNode }) {
   return (
     <>
       <NavBar />
-      <Box component="main" sx={{ flexGrow: 1, p: 0 }}>
+      <Box component="main" sx={{ flexGrow: 1, minWidth: 0, p: 0 }}>
         {isAuthenticated() && <LinkDiscord />}
         <NotificationMessage />
         <AdminMessage />
@@ -90,7 +90,7 @@ function AuthLayout({ children }: { children: React.ReactNode }) {
   return (
     <>
       <NavBar />
-      <Box component="main" sx={{ flexGrow: 1, p: 0 }}>
+      <Box component="main" sx={{ flexGrow: 1, minWidth: 0, p: 0 }}>
         <Box
           sx={{
             marginTop: 8,
@@ -117,7 +117,7 @@ function MinimalLayout({ children }: { children: React.ReactNode }) {
   return (
     <>
       <NavBar />
-      <Box component="main" sx={{ flexGrow: 1, p: 0 }}>
+      <Box component="main" sx={{ flexGrow: 1, minWidth: 0, p: 0 }}>
         {children}
       </Box>
     </>

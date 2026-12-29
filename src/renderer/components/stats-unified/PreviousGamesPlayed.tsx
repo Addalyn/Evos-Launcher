@@ -30,7 +30,11 @@ import React, { useCallback, useEffect, useState } from 'react';
 // eslint-disable-next-line import/no-cycle
 import { ReplayDialog, ReplayFile } from '../pages/ReplaysPage';
 import { ability, abilityIcon, catalystsIcon } from 'renderer/lib/Resources';
-import { strapiClient, strapiClientv1 } from 'renderer/lib/strapi';
+import {
+  getStrapiClient,
+  StatsApiVersion,
+  strapiClient,
+} from 'renderer/lib/strapi';
 
 import AdvancedDialog from '../pages/AdvancedPage';
 import { BsShield } from 'react-icons/bs';
@@ -186,10 +190,10 @@ const fetchInfo = async (
   searchByTurns: string,
   score: string,
   curentTeam: string,
-  apiVersion: 'v1' | 'production',
+  apiVersion: StatsApiVersion,
 ) => {
   try {
-    const client = apiVersion === 'v1' ? strapiClientv1 : strapiClient;
+    const client = getStrapiClient(apiVersion);
     const strapi = client.from('games').select();
 
     if (gameServerProcessCode !== '') {
@@ -239,10 +243,10 @@ const fetchCount = async (
   searchByTurns: string,
   score: string,
   curentTeam: string,
-  apiVersion: 'v1' | 'production',
+  apiVersion: StatsApiVersion,
 ) => {
   try {
-    const client = apiVersion === 'v1' ? strapiClientv1 : strapiClient;
+    const client = getStrapiClient(apiVersion);
     const strapi = client.from('games/count').select();
 
     if (gameServerProcessCode !== '') {
@@ -1100,7 +1104,7 @@ export function Games({
 }
 
 interface Props {
-  apiVersion?: 'v1' | 'production';
+  apiVersion?: StatsApiVersion;
   initialType?: string;
 }
 

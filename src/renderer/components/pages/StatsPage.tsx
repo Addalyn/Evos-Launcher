@@ -22,7 +22,6 @@ import TopGamesPlayedBy from '../stats-unified/TopGamesPlayedBy';
 import TopGamesTakeDowns from '../stats-unified/TopGamesTakeDowns';
 import TopGamesTakeDownsByAvg from '../stats-unified/TopGamesTakeDownsByAvg';
 import { useTranslation } from 'react-i18next';
-import useWindowDimensions from 'renderer/lib/useWindowDimensions';
 import EvosStore from 'renderer/lib/EvosStore';
 import DiscordPage from './DiscordPage';
 import TopGamesHealRecieved from '../stats-unified/TopGamesHealRecieved';
@@ -108,18 +107,12 @@ const MAP_TABS = [
 export default function StatsPage(): React.ReactElement {
   const [value, setValue] = useState<number>(0);
   const [value1, setValue1] = useState<number>(0);
-  const { width } = useWindowDimensions();
   const { t } = useTranslation();
   const { discordId, apiVersion } = EvosStore();
 
   if (discordId === 0) {
     return <DiscordPage />;
   }
-
-  const drawerWidth: number =
-    width !== null && width < 916
-      ? window.innerWidth - 100
-      : window.innerWidth - 300;
 
   /**
    * Handles tab change for the first tab group (monthly games)
@@ -186,7 +179,7 @@ export default function StatsPage(): React.ReactElement {
         aria-label="Map Tabs"
         variant="scrollable"
         scrollButtons="auto"
-        sx={{ width: drawerWidth }}
+        sx={{ maxWidth: '100%' }}
       >
         {mapTabs.map((label, index) => (
           <Tab label={t(`maps.${label}`)} key={index} {...a11yProps(index)} />

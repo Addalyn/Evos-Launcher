@@ -437,7 +437,8 @@
       "logsFolderPlaceholder": "Detectado automaticamente pela pasta do executável",
       "selectLogsFolder": "Selecionar Pasta de Logs/Saves",
       "resetAuto": "Redefinir para Auto"
-    }
+    },
+    "branchUnavailable": "Nenhuma branch está disponível no servidor ainda."
   },
   "maps": {
     "map": "Mapa",
@@ -882,6 +883,58 @@
       "stopButton": "Parar Servidor Relay",
       "missingCreds": "Informe seu Usuário e Senha do Atlas Rogues nas Configurações para iniciar o Servidor Relay Co-op.",
       "missingBinary": "AtlasRoguesServer.exe não foi encontrado em assets/rogues-server."
+    },
+    "coop": {
+      "title": "Sessões Co-op",
+      "activeCount": "{{count}} ativas",
+      "refresh": "Atualizar sessões",
+      "loading": "Carregando sessões co-op...",
+      "empty": "Nenhuma sessão co-op ativa no momento. Crie uma partida ou clique em atualizar para verificar novamente.",
+      "loadError": "Não foi possível carregar as sessões co-op agora.",
+      "retry": "Tentar novamente",
+      "joinButton": "Entrar",
+      "players": "{{players}} / {{maxPlayers}} jogadores",
+      "relayed": "Relay",
+      "locked": "Trancada",
+      "open": "Aberta",
+      "full": "Cheia",
+      "copyLink": "Copiar link de convite",
+      "copied": "Copiado!",
+      "alreadyRunning": "Feche o Atlas Rogues antes de entrar em outra sessão",
+      "sessionLocked": "Esta sessão está trancada",
+      "sessionFull": "Esta sessão está cheia",
+      "updatedAt": "Atualizado às {{time}}"
+    },
+    "lfg": {
+      "title": "Procurando Grupo (LFG)",
+      "activeCount": "{{count}} abertos",
+      "createButton": "Criar LFG",
+      "refresh": "Atualizar quadro LFG",
+      "loading": "Carregando grupos LFG...",
+      "empty": "Nenhum grupo LFG publicado ainda. Clique em Criar LFG para começar a formar uma equipe!",
+      "loadError": "Não foi possível carregar os grupos LFG agora.",
+      "retry": "Tentar novamente",
+      "joinGroup": "Entrar no Grupo",
+      "leaveGroup": "Sair do Grupo",
+      "launchSession": "Iniciar e Entrar",
+      "bumpButton": "Renovar (+12h)",
+      "deleteButton": "Fechar",
+      "attachSession": "Vincular Sessão",
+      "hostBadge": "Host",
+      "open": "Aberto",
+      "full": "Cheio",
+      "membersCount": "{{current}} / {{max}} jogadores",
+      "expiresIn": "Expira em {{time}}",
+      "dialogTitle": "Publicar LFG de Atlas Rogues",
+      "titleLabel": "Título / Objetivo do Grupo",
+      "titlePlaceholder": "ex.: Campanha Co-op - Preciso de Suporte",
+      "sessionLabel": "Vincular Sessão Co-op Ativa (Opcional)",
+      "sessionNone": "Nenhuma (formando o grupo primeiro)",
+      "cancel": "Cancelar",
+      "submit": "Publicar LFG",
+      "posting": "Publicando...",
+      "alreadyHosting": "Você já possui um LFG ativo — feche-o antes de criar outro.",
+      "sessionLinked": "Sessão Vinculada"
     }
   }
 }

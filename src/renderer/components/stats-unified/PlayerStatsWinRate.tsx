@@ -1,7 +1,7 @@
 /* eslint-disable react/require-default-props */
 import { useEffect, useState } from 'react';
 import { Grid, Skeleton } from '@mui/material';
-import { strapiClient, strapiClientv1 } from 'renderer/lib/strapi';
+import { getStrapiClient, StatsApiVersion } from 'renderer/lib/strapi';
 import { useTranslation } from 'react-i18next';
 import EvosStore from 'renderer/lib/EvosStore';
 import useDevStatus from 'renderer/lib/useDevStatus';
@@ -10,7 +10,7 @@ interface Props {
   player: string;
   characterName?: string;
   map?: string;
-  apiVersion: 'v1' | 'production';
+  apiVersion: StatsApiVersion;
 }
 
 interface DataSubItem {
@@ -33,10 +33,10 @@ export async function fetchGameInfo(
   playerName: string,
   characterName?: string,
   map?: string,
-  apiVersion: 'v1' | 'production' = 'production',
+  apiVersion: StatsApiVersion = 'production',
 ) {
   try {
-    const client = apiVersion === 'v1' ? strapiClientv1 : strapiClient;
+    const client = getStrapiClient(apiVersion);
     const strapi = client
       .from<DataItem>(`games`)
       .select(['winrate'])

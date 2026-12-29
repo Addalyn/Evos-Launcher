@@ -288,7 +288,8 @@
       "logsFolderPlaceholder": "Oyun dosyasının klasöründen otomatik algılanır",
       "selectLogsFolder": "Günlük/Kayıt Klasörü Seç",
       "resetAuto": "Otomatiğe Sıfırla"
-    }
+    },
+    "branchUnavailable": "Sunucuda henüz kullanılabilir bir dal bulunmuyor."
   },
   "titles": {
     "5": "O.G.",
@@ -880,6 +881,58 @@
       "stopButton": "Relay Sunucusunu Durdur",
       "missingCreds": "Co-op Relay Sunucusunu başlatmak için Ayarlar bölümüne Atlas Rogues Kullanıcı Adı ve Şifrenizi girin.",
       "missingBinary": "AtlasRoguesServer.exe dosyası assets/rogues-server içinde bulunamadı."
+    },
+    "coop": {
+      "title": "Eşli (Co-op) Oturumlar",
+      "activeCount": "{{count}} aktif",
+      "refresh": "Oturumları yenile",
+      "loading": "Co-op oturumları yükleniyor...",
+      "empty": "Şu anda aktif co-op oturumu yok. Bir oyun kurun veya tekrar kontrol etmek için yenileyin.",
+      "loadError": "Co-op oturumları şu anda yüklenemedi.",
+      "retry": "Tekrar Dene",
+      "joinButton": "Katıl",
+      "players": "{{players}} / {{maxPlayers}} oyuncu",
+      "relayed": "Röle",
+      "locked": "Kilitli",
+      "open": "Açık",
+      "full": "Dolu",
+      "copyLink": "Katılım bağlantısını kopyala",
+      "copied": "Kopyalandı!",
+      "alreadyRunning": "Başka bir oturuma katılmadan önce Atlas Rogues’u kapatın",
+      "sessionLocked": "Bu oturum kilitli",
+      "sessionFull": "Bu oturum dolu",
+      "updatedAt": "Güncellendi {{time}}"
+    },
+    "lfg": {
+      "title": "Grup Arama (LFG)",
+      "activeCount": "{{count}} açık",
+      "createButton": "LFG Oluştur",
+      "refresh": "LFG panosunu yenile",
+      "loading": "LFG ilanları yükleniyor...",
+      "empty": "Henüz LFG grubu oluşturulmadı. Ekip kurmak için LFG Oluştur’a tıklayın!",
+      "loadError": "LFG ilanları şu anda yüklenemedi.",
+      "retry": "Tekrar Dene",
+      "joinGroup": "Gruba Katıl",
+      "leaveGroup": "Gruptan Ayrıl",
+      "launchSession": "Başlat ve Katıl",
+      "bumpButton": "Uzat (+12s)",
+      "deleteButton": "Kapat",
+      "attachSession": "Oturum Bağla",
+      "hostBadge": "Kurucu",
+      "open": "Açık",
+      "full": "Dolu",
+      "membersCount": "{{current}} / {{max}} oyuncu",
+      "expiresIn": "{{time}} içinde sona erer",
+      "dialogTitle": "Atlas Rogues LFG İlanı Oluştur",
+      "titleLabel": "Grup Başlığı / Hedefi",
+      "titlePlaceholder": "örn. Co-op Hikaye Turu - Destek Aranıyor",
+      "sessionLabel": "Aktif Co-op Oturumu Bağla (İsteğe Bağlı)",
+      "sessionNone": "Yok (önce grup kur)",
+      "cancel": "İptal",
+      "submit": "LFG Yayınla",
+      "posting": "Yayınlanıyor...",
+      "alreadyHosting": "Zaten aktif bir LFG ilanınız var — yenisini oluşturmadan önce mevcut olanı kapatın.",
+      "sessionLinked": "Oturum Bağlandı"
     }
   }
 }

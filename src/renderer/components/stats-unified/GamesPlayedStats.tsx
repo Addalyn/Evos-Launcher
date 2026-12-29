@@ -10,6 +10,7 @@ import {
   Legend,
 } from 'chart.js';
 import axios from 'axios';
+import { getStatsBaseUrl, StatsApiVersion } from 'renderer/lib/strapi';
 import CharacterStatsChart from './CharacterStatsChart';
 import { Skeleton } from '@mui/material';
 
@@ -25,13 +26,10 @@ ChartJS.register(
 const fetchInfo = async (
   map: string,
   player: string,
-  apiVersion: 'v1' | 'production',
+  apiVersion: StatsApiVersion,
 ) => {
   try {
-    const baseUrl =
-      apiVersion === 'v1'
-        ? 'https://stats-v1.evos.live/'
-        : 'https://stats-production.evos.live/';
+    const baseUrl = getStatsBaseUrl(apiVersion);
     const apiUrl = `${baseUrl}api/stats/playerstats?user=${encodeURIComponent(
       player,
     )}${map === 'All Maps' ? '' : `&map=${encodeURIComponent(map)}`}`;
@@ -55,7 +53,7 @@ const fetchInfo = async (
 interface Props {
   map: string;
   player: string;
-  apiVersion: 'v1' | 'production';
+  apiVersion: StatsApiVersion;
 }
 
 export default function GamesPlayedStats({

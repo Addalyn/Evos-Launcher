@@ -1,4 +1,5 @@
 import axios from 'axios';
+import { getStatsBaseUrl, StatsApiVersion } from 'renderer/lib/strapi';
 
 export interface DataItem {
   total: string;
@@ -6,17 +7,14 @@ export interface DataItem {
 }
 
 /**
- * Unified fetch function for game info that supports both API versions
+ * Unified fetch function for game info that supports all stats API versions
  */
 export const fetchGameInfoUnified = async (
   action: string,
-  apiVersion: 'v1' | 'production',
+  apiVersion: StatsApiVersion,
   signal?: AbortSignal,
 ) => {
-  const baseUrl =
-    apiVersion === 'v1'
-      ? 'https://stats-v1.evos.live/'
-      : 'https://stats-production.evos.live/';
+  const baseUrl = getStatsBaseUrl(apiVersion);
   const url = `${baseUrl}api/stats/${action}`;
 
   try {
@@ -34,5 +32,5 @@ export const fetchGameInfoUnified = async (
  * Common props interface for unified components
  */
 export interface UnifiedProps {
-  apiVersion: 'v1' | 'production';
+  apiVersion: StatsApiVersion;
 }

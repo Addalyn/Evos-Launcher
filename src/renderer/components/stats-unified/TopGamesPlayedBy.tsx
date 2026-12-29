@@ -11,6 +11,7 @@ import React, { useEffect, useState } from 'react';
 
 import { Bar } from 'react-chartjs-2';
 import axios from 'axios';
+import { getStatsBaseUrl, StatsApiVersion } from 'renderer/lib/strapi';
 import { useTranslation } from 'react-i18next';
 import EvosStore from 'renderer/lib/EvosStore';
 import { Skeleton } from '@mui/material';
@@ -26,18 +27,15 @@ ChartJS.register(
 );
 
 interface Props {
-  apiVersion: 'v1' | 'production';
+  apiVersion: StatsApiVersion;
 }
 
 const fetchGameInfoUnified = async (
   action: string,
-  apiVersion: 'v1' | 'production',
+  apiVersion: StatsApiVersion,
   signal?: AbortSignal,
 ) => {
-  const baseUrl =
-    apiVersion === 'v1'
-      ? 'https://stats-v1.evos.live/'
-      : 'https://stats-production.evos.live/';
+  const baseUrl = getStatsBaseUrl(apiVersion);
   const url = `${baseUrl}api/stats/${action}`;
 
   try {

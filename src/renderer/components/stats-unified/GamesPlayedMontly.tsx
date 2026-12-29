@@ -10,7 +10,7 @@ import {
   Legend,
 } from 'chart.js';
 import { Bar } from 'react-chartjs-2';
-import { strapiClient, strapiClientv1 } from 'renderer/lib/strapi';
+import { getStrapiClient, StatsApiVersion } from 'renderer/lib/strapi';
 import { useTranslation } from 'react-i18next';
 import { Skeleton } from '@mui/material';
 
@@ -61,10 +61,10 @@ const fetchInfo = async (
   player: string,
   startDate: string,
   endDate: string,
-  apiVersion: 'v1' | 'production' = 'production',
+  apiVersion: StatsApiVersion = 'production',
 ) => {
   try {
-    const client = apiVersion === 'v1' ? strapiClientv1 : strapiClient;
+    const client = getStrapiClient(apiVersion);
     const strapi = client
       .from('games/count')
       .select(['id'])
@@ -94,7 +94,7 @@ const fetchInfo = async (
 interface Props {
   map: string;
   player: string;
-  apiVersion: 'v1' | 'production';
+  apiVersion: StatsApiVersion;
 }
 
 export default function GamesPlayedMonthly({

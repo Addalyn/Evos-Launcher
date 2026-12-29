@@ -1,5 +1,26 @@
 # Evos Launcher Changelog
 
+# [4.1.6] - 2026-12-29
+
+## Features & Improvements
+
+- **Atlas Rogues Looking For Group (LFG)**:
+  - Added a **Looking For Group (LFG)** board (`RoguesLfgPanel`) to the Atlas Rogues Overview page backed by Strapi (`rogues-lfgs`), replacing the standalone Co-op Sessions list while integrating live active co-op sessions (`http://rouges.evos.live/join/api.json`) directly into LFG posts.
+  - Supports **Post LFG**, **Join / Leave Group** (4-player squad cap with automatic `Open` / `Full` status), automatic 20-second polling, 12-hour listing expiration, **Bump (+12h)**, **Close**, and linking an active co-op session for 1-click **Launch & Join** (`-o CoOpAutoLaunchSessionId=<sessionId>`).
+- **Stats API v2 Support (`2025-2026` Archive)**:
+  - Added `v2` (`https://stats-v2.evos.live/`) alongside `production` (`2027 (Current)`) and `v1` (`2023-2024 (Legacy)`) across the **Stats Version** switcher (`ApiVersionToggle`), `EvosStore`, `strapi.tsx`, and all unified stats components.
+  - Centralized stats URL and Strapi client resolution via `getStatsBaseUrl()` and `getStrapiClient()`.
+- **Localization & Packaging**:
+  - Translated and synced all new Atlas Rogues LFG, co-op, and branch localization keys across all 10 supported languages (`en`, `br`, `de`, `es`, `fr`, `it`, `nl`, `ru`, `tr`, `zh`).
+  - Replaced loose .NET runtime DLLs in `assets/rogues-server/` with a single self-contained `AtlasRoguesServer.exe` binary.
+  - Updated splash screen version badge to `v4.1.6`.
+
+## Bug Fixes
+
+- **Stats Page Layout & Right-Side Spacing**:
+  - Fixed horizontal overflow clipping the right margin and cards on Global Stats (`StatsPage`) and Personal Stats (`PlayerStatsPage`) caused by the `GameRail` width combined with hardcoded tab widths; added `minWidth: 0` to `<main>` layouts in `routes.config.tsx` and switched map `<Tabs>` to `maxWidth: '100%'`.
+
+
 # [4.1.5] - 2026-12-27
 
 ## Features & Improvements
