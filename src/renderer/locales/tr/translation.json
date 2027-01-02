@@ -28,7 +28,8 @@
     "quests": "Görevler",
     "viewQuests": "Görevleri Gör",
     "roguesOverview": "Genel Bakış",
-    "roguesLogs": "Günlükler ve Kayıtlar"
+    "roguesLogs": "Günlükler ve Kayıtlar",
+    "seasonReport": "Sezon Raporu"
   },
   "tournament": {
     "title": "Turnuvalar",
@@ -934,5 +935,9 @@
       "alreadyHosting": "Zaten aktif bir LFG ilanınız var — yenisini oluşturmadan önce mevcut olanı kapatın.",
       "sessionLinked": "Oturum Bağlandı"
     }
+  },
+  "seasonReport": {
+    "title": "{{season}} Sezon Raporu",
+    "subtitle": "Seçili istatistik veritabanının canlı özeti: en çok seçilen kahramanlar, en çok kullanılan yetenekler ve sezonun en büyük anları."
   }
 }

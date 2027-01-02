@@ -2,6 +2,7 @@
   "menuOptions": {
     "status": "Status",
     "gstats": "Global Stats",
+    "seasonReport": "Season Report",
     "pstats": "Personal Stats",
     "previousGames": "Previous Games",
     "tournamentGames": "Tournament Games",
@@ -934,5 +935,9 @@
     "emptyState": "No players currently interested. Use the toggle above to start!",
     "notificationTitle": "Matchmaking Ready!",
     "notificationBody": "{{count}} players are now interested in playing!"
+  },
+  "seasonReport": {
+    "title": "{{season}} Season Report",
+    "subtitle": "Live breakdown of the selected Strapi stats database: who everyone loved to pick, what they brought, and the biggest moments of the season."
   }
 }

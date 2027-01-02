@@ -1,5 +1,29 @@
 # Evos Launcher Changelog
 
+# [4.1.7] - 2027-01-02
+
+## Features & Improvements
+
+- **Atlas Reactor Season Report**:
+  - Added a new **Season Report** page (`/season-report`) right below **Global Stats** in the Atlas Reactor navigation menu, styled dynamically with the launcher's configured theme colors and dark/light mode.
+  - Added a personalized **My Season Snapshot** card highlighting the logged-in player's season matches, PvP win rate, KDA, average damage/healing/deaths, personal bests, four-honor count, top 3 heroes, and favorite catalyst loadout, complete with a **Snapshot Handle** lookup input to view past handles across seasons.
+  - Added 12 interactive report sections with quick jump navigation:
+    - **Overview** & mode breakdown (PvP, Co-op, 4-Lancer, Custom) with turn-length records and four-honor stats.
+    - **Season Timeline** with monthly games/active-players toggle, busiest day, **Weekly Rhythm**, and a **Log-on Clock (GMT+1)** featuring a live current-hour indicator (`Now: HH:MM GMT+1`) and peak status badge (`Peak time now!` / `Peak in Xh`).
+    - **Hero Popularity** with role share breakdowns and a role-filterable roster (`All`, `Firepower`, `Support`, `Frontline`).
+    - **18 Hero Titles** with top-3 podiums (including Shield Master, Cover Tactician, Crowd Control King, Master Scout, Might Maximizer, Debuff Specialist, and Four-Honor Collector).
+    - **Catalysts & Catalyst Habits** with interactive hover donuts for Dash, Combat, and Prep slots, usage rates, top 3-catalyst loadouts, and most forgetful heroes.
+    - **Skill Picks** across 8 ability tabs (Most Cast, Avg Damage, Avg Healing, Avg Shield, Shield Efficiency, Avg Energy, Avg Targets, and Taunts).
+    - **Maps**, **Big Moments** (single-game records, 1,000+ Damage Club, Four-Honor Club), and **Playstyle Distributions** (Damage, Healing, Damage Taken, Deaths).
+    - **Match Outcomes & Balance** (Team A vs Team B overall and per map, nail-biters/decisive/shutouts, turn distribution, and server share), **Meta & Synergy** (hero win rates/KDA/finisher rate, role win rates, top duos, and top team comps), and **Community Tiers** (Casual, Regular, Veteran, Legend).
+- **Stats Backend Aggregation & Caching (`seasonReportApi.ts`)**:
+  - Supports switching across `2027 (Current)`, `2025-2026 (Legacy)`, and `2023-2024 (Legacy)` databases via the **Stats Version** selector.
+  - Uses `GET /api/stats/season-report` for fast server-side aggregation on large archives (45,000+ games), with automatic live client-side aggregation fallback for smaller databases (`<= 3,000` games) when the endpoint is unavailable.
+  - Added persistent 24-hour `localStorage` caching for archived seasons (`v2` / `v1`), `?refresh=1` manual cache refresh support, improved timeout/server error handling, and standardized all Season Report timestamps to **GMT+1**.
+- **Localization**:
+  - Added and translated Season Report navigation and page keys across all 10 supported languages (`en`, `br`, `de`, `es`, `fr`, `it`, `nl`, `ru`, `tr`, `zh`).
+
+
 # [4.1.6] - 2026-12-29
 
 ## Features & Improvements

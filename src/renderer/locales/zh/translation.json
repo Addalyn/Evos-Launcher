@@ -28,7 +28,8 @@
     "quests": "任务",
     "viewQuests": "查看任务",
     "roguesOverview": "概览",
-    "roguesLogs": "日志与存档"
+    "roguesLogs": "日志与存档",
+    "seasonReport": "赛季报告"
   },
   "tournament": {
     "title": "锦标赛",
@@ -937,5 +938,9 @@
       "alreadyHosting": "你已有一个活跃的 LFG 招募 — 请先关闭它再创建新的。",
       "sessionLinked": "已关联房间"
     }
+  },
+  "seasonReport": {
+    "title": "{{season}} 赛季报告",
+    "subtitle": "当前所选统计数据库的实时总览：大家最爱选的英雄、携带的催化剂与技能，以及本赛季的高光时刻。"
   }
 }

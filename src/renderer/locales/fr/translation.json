@@ -28,7 +28,8 @@
     "quests": "Quêtes",
     "viewQuests": "Voir les Quêtes",
     "roguesOverview": "Aperçu",
-    "roguesLogs": "Journaux et Sauvegardes"
+    "roguesLogs": "Journaux et Sauvegardes",
+    "seasonReport": "Bilan de Saison"
   },
   "tournament": {
     "title": "Tournois",
@@ -934,5 +935,9 @@
       "sessionLinked": "Session Liée"
     }
   },
-  "GroupChatRoom": "Chat de Groupe"
+  "GroupChatRoom": "Chat de Groupe",
+  "seasonReport": {
+    "title": "Bilan de Saison {{season}}",
+    "subtitle": "Aperçu en direct de la base de statistiques sélectionnée : les héros les plus choisis, les équipements préférés et les grands moments de la saison."
+  }
 }

@@ -28,7 +28,8 @@
     "tournamentAdmin": "Turnier-Admin",
     "quests": "Quests",
     "roguesOverview": "Übersicht",
-    "roguesLogs": "Logs & Spielstände"
+    "roguesLogs": "Logs & Spielstände",
+    "seasonReport": "Saisonbericht"
   },
   "tournament": {
     "title": "Turniere",
@@ -935,5 +936,9 @@
       "alreadyHosting": "Du hast bereits einen aktiven LFG-Eintrag — schließe ihn, bevor du einen neuen erstellst.",
       "sessionLinked": "Sitzung verknüpft"
     }
+  },
+  "seasonReport": {
+    "title": "Saisonbericht {{season}}",
+    "subtitle": "Live-Auswertung der gewählten Statistik-Datenbank: welche Helden am beliebtesten waren, was gespielt wurde und die größten Momente der Saison."
   }
 }
