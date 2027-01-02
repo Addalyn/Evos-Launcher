@@ -35,6 +35,7 @@ import ReplaysPage from '../components/pages/ReplaysPage';
 import RoguesDownloadPage from '../components/pages/RoguesDownloadPage';
 import RoguesHomePage from '../components/pages/RoguesHomePage';
 import RoguesLogsPage from '../components/pages/RoguesLogsPage';
+import SeasonReportPage from '../components/pages/SeasonReportPage';
 import SettingsPage from '../components/pages/SettingsPage';
 import StatsPage from '../components/pages/StatsPage';
 import StatusPage from '../components/pages/StatusPage';
@@ -201,6 +202,12 @@ const allRoutes = [
     element: <StatsPage />,
     layout: 'standard',
     title: 'gstats',
+  },
+  {
+    path: '/season-report',
+    element: <SeasonReportPage />,
+    layout: 'standard',
+    title: 'seasonReport',
   },
   {
     path: '/playerstats',

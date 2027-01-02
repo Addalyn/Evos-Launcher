@@ -18,6 +18,7 @@ import {
   History,
   Home,
   Info,
+  Insights,
   People,
   PriceChange,
   Replay,
@@ -181,6 +182,12 @@ const createNavigationPages = (
             href: '/stats',
             icon: React.createElement(BarChart),
             authentication: true, // Requires authentication for game stats
+          },
+          {
+            title: t('menuOptions.seasonReport', 'Season Report'),
+            href: '/season-report',
+            icon: React.createElement(Insights),
+            authentication: true, // Requires authentication for season report
           },
           {
             title: t('menuOptions.pstats'),

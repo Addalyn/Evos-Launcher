@@ -28,7 +28,8 @@
     "quests": "Misiones",
     "viewQuests": "Ver Misiones",
     "roguesOverview": "Resumen",
-    "roguesLogs": "Registros y Partidas"
+    "roguesLogs": "Registros y Partidas",
+    "seasonReport": "Informe de Temporada"
   },
   "tournament": {
     "title": "Torneos",
@@ -935,5 +936,9 @@
       "alreadyHosting": "Ya tienes una publicación LFG activa — ciérrala antes de crear otra.",
       "sessionLinked": "Sesión Vinculada"
     }
+  },
+  "seasonReport": {
+    "title": "Informe de Temporada {{season}}",
+    "subtitle": "Resumen en vivo de la base de datos de estadísticas seleccionada: los héroes más elegidos, qué llevaron y los mejores momentos de la temporada."
   }
 }

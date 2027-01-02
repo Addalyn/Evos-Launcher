@@ -28,7 +28,8 @@
     "quests": "Missões",
     "viewQuests": "Ver Missões",
     "roguesOverview": "Visão Geral",
-    "roguesLogs": "Logs e Saves"
+    "roguesLogs": "Logs e Saves",
+    "seasonReport": "Relatório da Temporada"
   },
   "tournament": {
     "title": "Torneios",
@@ -936,5 +937,9 @@
       "alreadyHosting": "Você já possui um LFG ativo — feche-o antes de criar outro.",
       "sessionLinked": "Sessão Vinculada"
     }
+  },
+  "seasonReport": {
+    "title": "Relatório da Temporada {{season}}",
+    "subtitle": "Resumo ao vivo do banco de estatísticas selecionado: quem todos mais escolheram, o que trouxeram e os maiores momentos da temporada."
   }
 }

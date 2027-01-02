@@ -28,7 +28,8 @@
     "quests": "Quests",
     "viewQuests": "Quests bekijken",
     "roguesOverview": "Overzicht",
-    "roguesLogs": "Logs & Saves"
+    "roguesLogs": "Logs & Saves",
+    "seasonReport": "Seizoensrapport"
   },
   "tournament": {
     "title": "Toernooien",
@@ -934,5 +935,9 @@
       "sessionLinked": "Sessie Gekoppeld"
     }
   },
-  "GroupChatRoom": "Groepschat"
+  "GroupChatRoom": "Groepschat",
+  "seasonReport": {
+    "title": "Seizoensrapport {{season}}",
+    "subtitle": "Live overzicht van de geselecteerde statistiekendatabase: wie het populairst was, wat spelers meenamen en de grootste momenten van het seizoen."
+  }
 }
